@@ -1,0 +1,71 @@
+import type { CSSProperties } from "react";
+import type { PageContent, SectionKey } from "@/lib/tiers";
+import { Archetypes } from "./Archetypes";
+import { Header } from "./Header";
+import { Hero } from "./Hero";
+import { RevealObserver } from "./motion";
+import { Showcase } from "./Showcase";
+import { TypePicker } from "./TypePicker";
+import {
+  Cta,
+  Dimensions,
+  Footer,
+  ForYou,
+  HowItWorks,
+  Problem,
+  Testimonial,
+} from "./Sections";
+
+/**
+ * The one landing page layout. `content` (general or per-tier) decides the
+ * copy, the colours, the hero visual and which sections appear in what order.
+ */
+export function LandingPage({ content }: { content: PageContent }) {
+  const t = content.theme;
+  const themeVars = {
+    "--tier-accent": t.accent,
+    "--tier-accent-ink": t.accentInk,
+    "--tier-tint": t.tint,
+    "--hero-bg": t.heroBg,
+    "--hero-fg": t.heroFg,
+    "--hero-muted": t.heroMuted,
+    "--hero-btn-bg": t.heroBtnBg,
+    "--hero-btn-fg": t.heroBtnFg,
+  } as CSSProperties;
+
+  return (
+    <div style={themeVars} className="flex flex-1 flex-col">
+      <Header active={content.slug} />
+      <main className="flex-1">
+        <Hero content={content} />
+        {content.layout.map((key) => (
+          <Section key={key} name={key} content={content} />
+        ))}
+        <Cta content={content} />
+      </main>
+      <Footer />
+      <RevealObserver />
+      {/* Visitors with a known tier never see the general page, so the picker only lives here. */}
+      {content.slug === null && <TypePicker />}
+    </div>
+  );
+}
+
+function Section({ name, content }: { name: SectionKey; content: PageContent }) {
+  switch (name) {
+    case "showcase":
+      return <Showcase content={content} />;
+    case "problem":
+      return <Problem />;
+    case "forYou":
+      return <ForYou content={content} />;
+    case "dimensions":
+      return <Dimensions />;
+    case "howItWorks":
+      return <HowItWorks />;
+    case "archetypes":
+      return <Archetypes active={content.slug} />;
+    case "testimonial":
+      return <Testimonial content={content} />;
+  }
+}

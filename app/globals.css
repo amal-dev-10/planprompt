@@ -1,26 +1,165 @@
 @import "tailwindcss";
 
+/*
+ * Brand tokens. Tier pages override the --tier-* variables on the page
+ * wrapper (see lib/tiers.ts → theme), so every section picks up the
+ * visitor's accent colour without per-tier components.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #1d1640;
+  --ink-muted: #5b5672;
+  --brand: #5b34d6;
+  --brand-deep: #2a1b54;
+  --gold: #c1912a;
+  --gold-deep: #a27a18;
+  --lavender: #eeeafc;
+  --line: #e7e4f0;
+  --paper: #ffffff;
+  --paper-soft: #f8f7fc;
+
+  /* Defaults, replaced per tier */
+  --tier-accent: var(--brand);
+  --tier-accent-ink: var(--brand);
+  --tier-tint: var(--lavender);
+  --hero-bg: var(--brand-deep);
+  --hero-fg: #ffffff;
+  --hero-muted: #cbc4e8;
+  --hero-btn-bg: #ffffff;
+  --hero-btn-fg: var(--brand);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-lavender: var(--lavender);
+  --color-line: var(--line);
+  --color-paper: var(--paper);
+  --color-paper-soft: var(--paper-soft);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-fraunces);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* Placeholder animal icons: emoji rendered as flat silhouettes. Replace with the real SVG set. */
+.icon-silhouette-light {
+  filter: brightness(0) invert(1);
+}
+.icon-silhouette-dark {
+  filter: brightness(0);
+  opacity: 0.85;
+}
+
+/* ------------------------------------------------------------------------
+ * Motion
+ * Everything below is switched off for visitors who ask for reduced motion.
+ * --------------------------------------------------------------------- */
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(4%, -6%) scale(1.08); }
+  66% { transform: translate(-5%, 4%) scale(0.95); }
+}
+@keyframes gradient-pan {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0) scale(1); }
+  30% { transform: rotate(-8deg) scale(1.12); }
+  60% { transform: rotate(6deg) scale(1.12); }
+}
+@keyframes grow-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgb(193 145 42 / 0.55); }
+  70% { box-shadow: 0 0 0 14px rgb(193 145 42 / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(193 145 42 / 0); }
+}
+
+/* Hero entrance: children with .enter fade up in sequence (set --i per child). */
+.enter {
+  animation: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 110ms + 80ms);
+}
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-drift { animation: drift 18s ease-in-out infinite; }
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-pan 12s ease infinite;
+}
+.grow-x { transform-origin: left; animation: grow-x 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.group:hover .hover-wiggle { animation: wiggle 0.6s ease-in-out; }
+.animate-pulse-ring { animation: pulse-ring 2.4s ease-out infinite; }
+
+/* Decision-style marker slides from the middle to its value (set --to). */
+@keyframes slide-marker {
+  from { left: 50%; opacity: 0; }
+  to { left: var(--to); opacity: 1; }
+}
+.scale-marker {
+  left: var(--to);
+  margin-left: -0.5rem;
+  animation: slide-marker 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Welcome quiz: panel slides up (bottom sheet on phones, pop on desktop). */
+@keyframes quiz-pop {
+  from { opacity: 0; transform: translateY(40px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.quiz-pop { animation: quiz-pop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.quiz-dialog::backdrop { animation: backdrop-in 0.4s ease both; }
+@keyframes backdrop-in { from { opacity: 0; } }
+
+/*
+ * Scroll reveal: elements with [data-reveal] start hidden and are shown by
+ * <RevealObserver/>. Only hidden when scripting is on, so content is never
+ * lost without JavaScript. Stagger with style="--d: 2" (steps of 90ms).
+ */
+@media (scripting: enabled) {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: calc(var(--d, 0) * 90ms);
+  }
+  [data-reveal="scale"] { transform: scale(0.92); }
+  [data-reveal="left"] { transform: translateX(-28px); }
+  [data-reveal="draw"] { opacity: 1; transform: scaleX(0); transform-origin: left; transition-duration: 1.2s; }
+  [data-reveal][data-shown] { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
 }
