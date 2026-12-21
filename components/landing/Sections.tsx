@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { RESEARCH } from "@/lib/research";
 import { SIGNUP_URL, STEPS, type PageContent } from "@/lib/tiers";
 import { DimensionExplorer } from "./DimensionExplorer";
 import { Logo } from "./Header";
@@ -49,7 +50,7 @@ export function Problem() {
         <SectionIntro eyebrow="The problem" heading="A risk score tells you how much risk. Not why.">
           Two clients with the same score can want completely different things
           from their money, and react in opposite ways when the Sensex falls 10%.
-          Try it:
+          Watch what the score leaves out.
         </SectionIntro>
         <div className="mt-12" data-reveal style={d(2)}>
           <SameScoreDemo />
@@ -198,17 +199,60 @@ export function Cta({ content }: { content: PageContent }) {
   );
 }
 
+const FOOTER_LINKS = [
+  {
+    heading: "PlanPrompt",
+    links: [
+      { href: "/#how-it-works", label: "How it works" },
+      { href: "/#archetypes", label: "Archetypes" },
+      { href: "/get-started", label: "Get started" },
+    ],
+  },
+  {
+    heading: "Research",
+    links: [
+      { href: "/research", label: "All research" },
+      { href: "/research-call", label: "Book a research call" },
+      ...RESEARCH.slice(0, 2).map((p) => ({ href: `/research/${p.slug}`, label: p.title })),
+    ],
+  },
+  {
+    heading: "Events",
+    links: [
+      { href: "/events", label: "Upcoming events" },
+      { href: "/events#past", label: "Past events" },
+      { href: "/events#updates", label: "Get event updates" },
+    ],
+  },
+];
+
 export function Footer() {
   return (
     <footer className="border-t border-line bg-paper-soft">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 md:flex-row md:items-start md:justify-between">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 pt-12 pb-6 md:grid-cols-[1.2fr_repeat(3,1fr)]">
         <div>
           <Logo />
-          <p className="mt-3 max-w-sm text-sm text-ink-muted">
+          <p className="mt-3 max-w-xs text-sm text-ink-muted">
             Behavioural finance for Indian financial advisers.
           </p>
         </div>
-        <p className="max-w-md text-xs leading-relaxed text-ink-muted">
+        {FOOTER_LINKS.map((col) => (
+          <div key={col.heading}>
+            <p className="text-sm font-semibold text-ink">{col.heading}</p>
+            <ul className="mt-3 space-y-2 text-sm">
+              {col.links.map((l) => (
+                <li key={l.href}>
+                  <a href={l.href} className="text-ink-muted transition hover:text-ink">
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div className="mx-auto max-w-6xl px-5 pb-10">
+        <p className="max-w-2xl border-t border-line pt-6 text-xs leading-relaxed text-ink-muted">
           PlanPrompt is a client-profiling tool for financial professionals. It
           does not provide investment advice. Recommendations remain the
           responsibility of the registered adviser.

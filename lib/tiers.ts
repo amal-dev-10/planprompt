@@ -29,8 +29,8 @@ export function isTierSlug(value: unknown): value is TierSlug {
 
 /** Where "Discover your financial personality" points. Swap for the real quiz URL. */
 export const QUIZ_URL = "/#archetypes";
-/** Where "Get started" / "Book a demo" points. Swap for the real sign-up or demo URL. */
-export const SIGNUP_URL = "#get-started";
+/** Where "Get started" / "Book a demo" point: the page with both the self-serve and talk-to-us paths. */
+export const SIGNUP_URL = "/get-started";
 
 // ---------------------------------------------------------------------------
 // Archetypes (the 16 personalities, grouped into the 4 tiers)
@@ -673,6 +673,8 @@ export const SAME_SCORE_DEMO = {
         { label: "Decision style", value: "Fast, acts on peer tips" },
         { label: "If markets fall 10%", value: "Wants to buy more" },
       ],
+      /** Which way they move when markets fall: drives the arrow in the demo */
+      reaction: "up",
       advice: "Agree guardrails before adding equity.",
     },
     {
@@ -684,6 +686,7 @@ export const SAME_SCORE_DEMO = {
         { label: "Decision style", value: "Slow, consults family" },
         { label: "If markets fall 10%", value: "Wants to sell everything" },
       ],
+      reaction: "down",
       advice: "Build a safety buffer before growth assets.",
     },
   ],

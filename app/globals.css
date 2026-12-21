@@ -130,6 +130,16 @@ body {
   from { opacity: 0; transform: translateY(40px) scale(0.98); }
   to { opacity: 1; transform: none; }
 }
+/* Same-score demo: the current step's bar fills over the step's duration (set inline). */
+@keyframes step-fill { from { width: 0; } to { width: 100%; } }
+.step-fill { animation: step-fill 2s linear both; }
+/* Small pop for the "under pressure" arrow when it appears. */
+@keyframes bounce-in {
+  0% { transform: scale(0); }
+  60% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+.bounce-in { animation: bounce-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .quiz-pop { animation: quiz-pop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .quiz-dialog::backdrop { animation: backdrop-in 0.4s ease both; }
 @keyframes backdrop-in { from { opacity: 0; } }
