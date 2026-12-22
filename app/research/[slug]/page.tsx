@@ -36,8 +36,8 @@ export default async function PaperPage({ params }: PageProps<"/research/[slug]"
             <Link href="/research" className="text-sm font-medium text-ink-muted transition hover:text-ink">
               ← All research
             </Link>
-            <p className="enter mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-gold-deep">{paper.kind}</p>
-            <h1 className="enter mt-3 font-serif text-4xl leading-[1.1] font-semibold text-ink md:text-5xl" style={{ "--i": 1 } as React.CSSProperties}>
+            <p className="enter mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-gold-ink">{paper.kind}</p>
+            <h1 className="enter mt-3 font-heading text-4xl leading-[1.1] font-medium text-ink md:text-5xl" style={{ "--i": 1 } as React.CSSProperties}>
               {paper.title}
             </h1>
             <p className="enter mt-4 text-xl leading-relaxed text-ink-muted" style={{ "--i": 2 } as React.CSSProperties}>
@@ -46,7 +46,7 @@ export default async function PaperPage({ params }: PageProps<"/research/[slug]"
             {/* Phones: the download form sits below the article, so offer a shortcut. */}
             <a
               href="#download"
-              className="mt-6 inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-3 font-semibold text-white shadow-sm lg:hidden"
+              className="mt-6 inline-flex items-center gap-2 rounded-lg bg-brand-deep px-5 py-3 font-semibold text-white shadow-sm lg:hidden"
             >
               Download the full paper <span aria-hidden="true">↓</span>
             </a>
@@ -63,7 +63,7 @@ export default async function PaperPage({ params }: PageProps<"/research/[slug]"
                 <ul className="mt-4 space-y-3">
                   {paper.points.map((pt) => (
                     <li key={pt} className="flex gap-3 leading-relaxed text-ink">
-                      <span aria-hidden="true" className="mt-2 size-2 shrink-0 rounded-full bg-gold" />
+                      <span aria-hidden="true" className="mt-2 size-2 shrink-0 rounded-full bg-gold-deep" />
                       {pt}
                     </li>
                   ))}

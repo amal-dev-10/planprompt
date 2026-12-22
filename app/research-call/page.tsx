@@ -24,17 +24,13 @@ export default function ResearchCallPage() {
   return (
     <SiteShell current="/research-call">
       <section className="relative isolate overflow-hidden bg-brand-deep text-white">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-          <div className="animate-drift absolute -top-32 right-[-10%] size-[460px] rounded-full bg-violet-500/30 blur-3xl" />
-          <div className="animate-drift absolute -bottom-40 left-[-8%] size-[380px] rounded-full bg-amber-500/15 blur-3xl [animation-delay:-6s]" />
-        </div>
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:py-20 lg:grid-cols-[1fr_1.05fr] lg:items-start">
           <div className="lg:pt-6">
             <p className="enter text-xs font-semibold uppercase tracking-[0.2em] text-gold">Research call</p>
-            <h1 className="enter mt-4 font-serif text-4xl leading-[1.1] font-semibold md:text-5xl" style={{ "--i": 1 } as React.CSSProperties}>
+            <h1 className="enter mt-4 font-heading text-4xl leading-[1.1] font-medium md:text-5xl" style={{ "--i": 1 } as React.CSSProperties}>
               A conversation worth having.
             </h1>
-            <p className="enter mt-5 max-w-xl text-lg leading-relaxed text-[#cbc4e8]" style={{ "--i": 2 } as React.CSSProperties}>
+            <p className="enter mt-5 max-w-xl text-lg leading-relaxed text-heather" style={{ "--i": 2 } as React.CSSProperties}>
               Share your perspective on investor behaviour and financial advice in India. Your experience with clients
               shapes the research behind PlanPrompt.
             </p>
@@ -58,14 +54,14 @@ export default function ResearchCallPage() {
         <div className="mx-auto max-w-6xl px-5">
           <div className="max-w-2xl" data-reveal>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-(--tier-accent-ink)">What we&apos;ll discuss</p>
-            <h2 className="mt-3 font-serif text-3xl leading-tight font-semibold text-ink md:text-[42px]">
+            <h2 className="mt-3 font-heading text-3xl leading-tight font-medium text-ink md:text-[42px]">
               Your clients, your conversations, your view.
             </h2>
           </div>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {RESEARCH_CALL.topics.map((t, i) => (
               <div key={t.title} data-reveal style={{ "--d": i * 2 } as React.CSSProperties} className="rounded-2xl bg-paper-soft p-6 ring-1 ring-line">
-                <span className="flex size-9 items-center justify-center rounded-full bg-lavender font-serif font-semibold text-brand">
+                <span className="flex size-9 items-center justify-center rounded-full bg-lavender font-heading font-medium text-brand">
                   {i + 1}
                 </span>
                 <h3 className="mt-4 text-lg font-semibold text-ink">{t.title}</h3>
@@ -79,7 +75,7 @@ export default function ResearchCallPage() {
       <section className="bg-paper-soft py-16 md:py-20">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-[0.8fr_1.2fr]">
           <div data-reveal>
-            <h2 className="font-serif text-3xl font-semibold text-ink">Questions</h2>
+            <h2 className="font-heading text-3xl font-medium text-ink">Questions</h2>
             <p className="mt-3 text-ink-muted">
               Anything else?{" "}
               <a href="#book" className="font-medium text-brand underline underline-offset-4">

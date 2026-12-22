@@ -52,7 +52,7 @@ export const RESEARCH: ResearchPaper[] = [
       "This guide is educational and illustrative. It does not constitute investment advice, a forecast or a product recommendation. Past performance does not guarantee future results. All data are drawn from credible Indian and global sources including NSE, RBI, SEBI and Raju (2025).",
     audience: "RIAs, MFDs and institutions",
     file: "india-risk-return-guide.pdf",
-    color: "#3b2b6e",
+    color: "#4a1a6b",
     spineTitle: "India Risk & Return",
   },
   {
@@ -75,7 +75,7 @@ export const RESEARCH: ResearchPaper[] = [
     ],
     audience: "advisers, distributors, platforms and institutions",
     file: "cultural-variations-financial-behaviour.pdf",
-    color: "#9a7215",
+    color: "#947231",
     spineTitle: "Cultural Variations",
   },
   {
@@ -89,7 +89,7 @@ export const RESEARCH: ResearchPaper[] = [
     ],
     audience: "platforms, institutions and advisers",
     file: "tokenisation-future-of-advice.pdf",
-    color: "#1d5e73",
+    color: "#7b3fa0",
     spineTitle: "Tokenisation & Advice",
   },
 ];

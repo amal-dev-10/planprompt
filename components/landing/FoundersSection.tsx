@@ -9,14 +9,14 @@ export function FoundersSection() {
       <div className="mx-auto max-w-6xl px-5">
         <div className="max-w-2xl" data-reveal>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-(--tier-accent-ink)">Our founders</p>
-          <h2 className="mt-3 font-serif text-3xl leading-tight font-semibold text-ink md:text-[42px]">
+          <h2 className="mt-3 font-heading text-3xl leading-tight font-medium text-ink md:text-[42px]">
             Built by the people who defined risk profiling.
           </h2>
         </div>
         <div className="mt-12 grid gap-12 md:grid-cols-2">
           {FOUNDERS.map((f, i) => (
             <figure key={f.name} data-reveal style={{ "--d": 1 + i * 2 } as React.CSSProperties} className="flex flex-col">
-              <blockquote className="font-serif text-xl leading-snug text-ink md:text-2xl">“{f.quote}”</blockquote>
+              <blockquote className="font-heading text-xl leading-snug text-ink md:text-2xl">“{f.quote}”</blockquote>
               <figcaption className="mt-6 flex items-center gap-4">
                 <Portrait founder={f} className="size-20" />
                 <span>

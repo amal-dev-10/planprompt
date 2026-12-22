@@ -46,7 +46,7 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
               {past && <span className="rounded-full bg-line px-2.5 py-1 text-xs font-semibold text-ink-muted">Past event</span>}
               {event.sample && <SampleBadge />}
             </div>
-            <h1 className="enter mt-4 font-serif text-4xl leading-[1.1] font-semibold text-ink md:text-5xl" style={{ "--i": 1 } as React.CSSProperties}>
+            <h1 className="enter mt-4 font-heading text-4xl leading-[1.1] font-medium text-ink md:text-5xl" style={{ "--i": 1 } as React.CSSProperties}>
               {event.title}
             </h1>
             <p className="enter mt-4 text-xl leading-relaxed text-ink-muted" style={{ "--i": 2 } as React.CSSProperties}>
@@ -90,7 +90,7 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
                 <ul className="mt-4 space-y-3">
                   {event.takeaways.map((t) => (
                     <li key={t} className="flex gap-3 text-ink">
-                      <span aria-hidden="true" className="mt-2 size-2 shrink-0 rounded-full bg-gold" />
+                      <span aria-hidden="true" className="mt-2 size-2 shrink-0 rounded-full bg-gold-deep" />
                       {t}
                     </li>
                   ))}
@@ -120,7 +120,7 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
             <div className="rounded-2xl bg-white p-6 shadow-xl shadow-brand/10 ring-1 ring-line md:p-7">
               {past ? (
                 <div>
-                  <h2 className="font-serif text-2xl font-semibold text-ink">This event has finished</h2>
+                  <h2 className="font-heading text-2xl font-medium text-ink">This event has finished</h2>
                   <p className="mt-2 text-sm leading-relaxed text-ink-muted">
                     {event.recordingUrl
                       ? "Watch the recording, then join the next session."
@@ -128,7 +128,7 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
                   </p>
                   <a
                     href={event.recordingUrl ?? "/events#updates"}
-                    className="mt-5 inline-flex w-full items-center justify-center rounded-lg bg-brand px-6 py-3.5 font-semibold text-white transition hover:brightness-110"
+                    className="mt-5 inline-flex w-full items-center justify-center rounded-lg bg-brand-deep px-6 py-3.5 font-semibold text-white transition hover:brightness-110"
                   >
                     {event.recordingUrl ? "Watch the recording" : "Get event updates"}
                   </a>

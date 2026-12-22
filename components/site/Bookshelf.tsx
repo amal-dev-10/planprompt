@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { LogoMark } from "@/components/Brand";
 import { useRef, useState } from "react";
 
 export type ShelfBook = {
@@ -82,10 +83,10 @@ export function Bookshelf({ books }: { books: ShelfBook[] }) {
                   <span className="mt-4 text-[10px] font-semibold tracking-[0.25em] text-white/70 uppercase [writing-mode:vertical-rl]">
                     {book.kind}
                   </span>
-                  <span className="mt-4 min-h-0 flex-1 overflow-hidden font-serif text-[15px] font-semibold text-ellipsis whitespace-nowrap [writing-mode:vertical-rl] sm:text-base">
+                  <span className="mt-4 min-h-0 flex-1 overflow-hidden font-heading text-[15px] font-medium text-ellipsis whitespace-nowrap [writing-mode:vertical-rl] sm:text-base">
                     {book.spineTitle ?? book.title}
                   </span>
-                  <SpineMark />
+                  <LogoMark reversed className="mt-3 w-5 shrink-0" />
                 </button>
 
                 {/* Cover: shown once the book is pulled out */}
@@ -95,14 +96,10 @@ export function Bookshelf({ books }: { books: ShelfBook[] }) {
                   className={`absolute inset-0 flex flex-col overflow-hidden rounded-r-md rounded-l-[3px] p-5 text-white shadow-2xl shadow-black/30 transition duration-500 sm:p-7 ${EASE} ${
                     isActive ? "translate-y-0 opacity-100 delay-150" : "pointer-events-none translate-y-2 opacity-0"
                   }`}
-                  style={{
-                    backgroundColor: book.color,
-                    backgroundImage:
-                      "linear-gradient(90deg, rgba(0,0,0,.35) 0, rgba(0,0,0,.1) 14px, rgba(255,255,255,.08) 16px, transparent 22px), radial-gradient(120% 80% at 100% 0%, rgba(255,255,255,.14), transparent 60%)",
-                  }}
+                  style={{ backgroundColor: book.color }}
                 >
                   <p className="pl-2 text-[11px] font-semibold tracking-[0.25em] text-white/70 uppercase">{book.kind}</p>
-                  <h3 className="mt-3 pl-2 font-serif text-xl leading-tight font-semibold sm:text-[28px]">{book.title}</h3>
+                  <h3 className="mt-3 pl-2 font-heading text-xl leading-tight font-medium sm:text-[28px]">{book.title}</h3>
                   <p className="mt-3 line-clamp-3 pl-2 text-sm leading-relaxed text-white/80 sm:line-clamp-none">{book.subtitle}</p>
                   <div className="mt-auto pt-4 pl-2">
                     <p className="hidden text-xs text-white/70 sm:block">For {book.audience}</p>
@@ -126,22 +123,11 @@ export function Bookshelf({ books }: { books: ShelfBook[] }) {
           })}
         </ul>
         {/* The shelf the books stand on */}
-        <div aria-hidden="true" className="mx-auto h-3 max-w-xl rounded-sm bg-linear-to-b from-[#d6cdf2] to-[#b9ace3] shadow-[0_10px_18px_-8px_rgba(42,27,84,.45)]" />
+        <div aria-hidden="true" className="mx-auto h-3 max-w-xl rounded-sm bg-heather" />
       </div>
       <p className="mt-6 text-center text-sm text-ink-muted">
         Pick a paper from the shelf. On a keyboard, use the arrow keys to browse.
       </p>
     </div>
-  );
-}
-
-/** Small PlanPrompt mark at the foot of each spine, like a publisher's logo. */
-function SpineMark() {
-  return (
-    <svg aria-hidden="true" width="18" height="16" viewBox="0 0 34 30" className="mt-3 shrink-0 opacity-70">
-      <circle cx="5" cy="5" r="4" fill="currentColor" />
-      <path d="M2 16 L28 2 L32 8 L6 22 Z" fill="currentColor" />
-      <path d="M2 26 L28 12 L32 18 L6 32 Z" fill="currentColor" />
-    </svg>
   );
 }

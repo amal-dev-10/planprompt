@@ -39,8 +39,8 @@ export function EventRegistration({ event }: { event: PlanPromptEvent }) {
   if (state.ok) {
     return (
       <div aria-live="polite">
-        <p className="text-sm font-semibold uppercase tracking-wider text-emerald-700">You&apos;re registered</p>
-        <h2 className="mt-2 font-serif text-2xl font-semibold text-ink">See you there</h2>
+        <p className="text-sm font-semibold uppercase tracking-wider text-success">You&apos;re registered</p>
+        <h2 className="mt-2 font-heading text-2xl font-medium text-ink">See you there</h2>
         <p className="mt-2 text-sm leading-relaxed text-ink-muted">
           The PlanPrompt team will send you the joining details before the event. Add it to your calendar now so it
           doesn&apos;t slip.
@@ -48,7 +48,7 @@ export function EventRegistration({ event }: { event: PlanPromptEvent }) {
         <a
           href={calendarHref(event)}
           download={`${event.slug}.ics`}
-          className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand px-6 py-3.5 font-semibold text-white shadow-sm transition hover:brightness-110"
+          className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand-deep px-6 py-3.5 font-semibold text-white shadow-sm transition hover:brightness-110"
         >
           Add to calendar
         </a>
@@ -60,7 +60,7 @@ export function EventRegistration({ event }: { event: PlanPromptEvent }) {
   return (
     <form key={JSON.stringify(state.values ?? {})} action={formAction} className="relative">
       <p className="text-sm font-semibold uppercase tracking-wider text-(--tier-accent-ink)">Free to attend</p>
-      <h2 className="mt-2 font-serif text-2xl font-semibold text-ink">Register</h2>
+      <h2 className="mt-2 font-heading text-2xl font-medium text-ink">Register</h2>
       <p className="mt-1 text-sm text-ink-muted">
         {event.dateLabel} · {event.timeLabel}
       </p>
@@ -128,7 +128,7 @@ export function EventUpdates() {
       <button
         type="submit"
         disabled={pending}
-        className="rounded-lg bg-gold px-6 py-2.5 font-semibold whitespace-nowrap text-ink transition hover:brightness-110 disabled:opacity-70"
+        className="rounded-lg bg-white px-6 py-2.5 font-semibold whitespace-nowrap text-brand-deep transition hover:bg-lavender disabled:opacity-70"
       >
         {pending ? "Saving…" : "Notify me"}
       </button>

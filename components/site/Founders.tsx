@@ -8,7 +8,7 @@ export function Portrait({ founder, className = "" }: { founder: Founder; classN
       {founder.photo ? (
         <Image src={founder.photo} alt={founder.name} fill sizes="(max-width: 640px) 50vw, 240px" className="object-cover" />
       ) : (
-        <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center font-serif text-4xl font-semibold text-gold">
+        <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center font-heading text-4xl font-medium text-gold">
           {founder.initials}
         </span>
       )}
@@ -22,10 +22,10 @@ export function FounderProfile({ founder }: { founder: Founder }) {
     <article className="grid gap-6 py-12 sm:grid-cols-[11rem_1fr] sm:gap-10 lg:grid-cols-[15rem_1fr]">
       <Portrait founder={founder} className="size-36 sm:size-44 lg:size-60" />
       <div className="max-w-2xl">
-        <h3 className="font-serif text-2xl font-semibold text-ink md:text-3xl">{founder.name}</h3>
+        <h3 className="font-heading text-2xl font-medium text-ink md:text-3xl">{founder.name}</h3>
         <p className="mt-1 font-medium text-(--tier-accent-ink)">{founder.role}</p>
         <p className="mt-4 text-lg leading-relaxed text-ink-muted">{founder.bio}</p>
-        <blockquote className="mt-6 border-l-2 border-gold pl-5 font-serif text-xl leading-snug text-ink">
+        <blockquote className="mt-6 border-l-2 border-gold-deep pl-5 font-heading text-xl leading-snug text-ink">
           “{founder.quote}”
         </blockquote>
       </div>

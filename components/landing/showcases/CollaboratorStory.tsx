@@ -6,8 +6,8 @@ import { usePrefersReducedMotion } from "../motion";
 
 const PEOPLE = {
   adviser: { name: "You", initial: "Y", bg: "bg-(--tier-accent)", fg: "text-white" },
-  meera: { name: "Meera", initial: "M", bg: "bg-[#f6d6b8]", fg: "text-ink" },
-  arjun: { name: "Arjun", initial: "A", bg: "bg-[#c9e4dc]", fg: "text-ink" },
+  meera: { name: "Meera", initial: "M", bg: "bg-gold-tint", fg: "text-ink" },
+  arjun: { name: "Arjun", initial: "A", bg: "bg-heather", fg: "text-ink" },
 } as const;
 
 const MESSAGE_MS = 1500;

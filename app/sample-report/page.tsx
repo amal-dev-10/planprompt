@@ -47,12 +47,12 @@ export default function SampleReportPage() {
 
       <section id="next-meeting" className="scroll-mt-32 bg-white py-16 md:py-20">
         <div className="mx-auto max-w-6xl px-5">
-          <h2 className="max-w-2xl font-serif text-3xl leading-tight font-semibold text-ink md:text-[42px]" data-reveal>
+          <h2 className="max-w-2xl font-heading text-3xl leading-tight font-medium text-ink md:text-[42px]" data-reveal>
             What you&apos;d take into {SAMPLE_REPORT.client.split(" ")[0]}&apos;s next meeting
           </h2>
           <ul className="mt-10 grid gap-8 md:grid-cols-3">
             {SAMPLE_REPORT.takeaways.map((t, i) => (
-              <li key={t.title} data-reveal style={{ "--d": i * 2 } as React.CSSProperties} className="border-t-2 border-gold pt-5">
+              <li key={t.title} data-reveal style={{ "--d": i * 2 } as React.CSSProperties} className="border-t-2 border-gold-deep pt-5">
                 <h3 className="text-xl font-semibold text-ink">{t.title}</h3>
                 <p className="mt-2 leading-relaxed text-ink-muted">{t.body}</p>
               </li>
@@ -60,7 +60,7 @@ export default function SampleReportPage() {
           </ul>
           <Link
             href={SIGNUP_URL}
-            className="mt-10 inline-block rounded-lg bg-brand px-6 py-3.5 font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:shadow-lg"
+            className="mt-10 inline-block rounded-lg bg-brand-deep px-6 py-3.5 font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:shadow-lg"
           >
             Get started
           </Link>

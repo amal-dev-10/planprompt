@@ -1,3 +1,4 @@
+import { AnimalIcon } from "@/components/Brand";
 import Link from "next/link";
 import { LEVELS, SAMPLE_REPORT, type Level, type ReportTrait } from "@/lib/sampleReport";
 import { SIGNUP_URL } from "@/lib/tiers";
@@ -29,8 +30,8 @@ function Row({ children, note }: { children: React.ReactNode; note?: string }) {
       <div className="px-5 py-6 sm:px-9">{children}</div>
       <div className={`lg:border-l lg:border-line lg:bg-(--tier-tint)/50 lg:px-6 lg:py-6 ${note ? "px-5 pb-6 sm:px-9" : "hidden lg:block"}`}>
         {note && (
-          <div className="border-l-2 border-gold pl-4">
-            <p className="text-xs font-semibold text-[#7a590d]">Adviser note</p>
+          <div className="border-l-2 border-gold-deep pl-4">
+            <p className="text-xs font-semibold text-gold-ink">Adviser note</p>
             <p className="mt-1 text-[15px] leading-relaxed text-ink">{note}</p>
           </div>
         )}
@@ -58,11 +59,11 @@ export function SampleReport() {
     <article aria-label={`Sample report: ${R.title}`} className="overflow-hidden rounded-2xl bg-white shadow-xl shadow-brand-deep/10 ring-1 ring-line">
       <div className="hidden border-b border-line text-sm font-semibold lg:grid lg:grid-cols-[1fr_19rem]">
         <p className="px-9 py-3 text-ink-muted">What your client receives</p>
-        <p className="border-l border-line bg-(--tier-tint)/50 px-6 py-3 text-[#7a590d]">How you could use it</p>
+        <p className="border-l border-line bg-(--tier-tint)/50 px-6 py-3 text-gold-ink">How you could use it</p>
       </div>
 
       <header className="bg-(--tier-tint) px-5 py-8 sm:px-9">
-        <h2 className="max-w-xl font-serif text-2xl leading-tight font-semibold text-ink sm:text-3xl">{R.title}</h2>
+        <h2 className="max-w-xl font-heading text-2xl leading-tight font-medium text-ink sm:text-3xl">{R.title}</h2>
         <dl className="mt-5 flex flex-wrap gap-x-8 gap-y-2 text-[15px]">
           {[
             ["Client", R.client],
@@ -88,16 +89,16 @@ export function SampleReport() {
 
       <section id="personality" className="scroll-mt-32 border-t border-line">
         <Row note={R.personality.adviser}>
-          <h3 className="font-serif text-xl font-semibold text-ink sm:text-2xl">Your Financial Personality</h3>
+          <h3 className="font-heading text-xl font-medium text-ink sm:text-2xl">Your Financial Personality</h3>
           <div className="mt-5 flex flex-col gap-5 sm:flex-row">
-            <span aria-hidden="true" className="flex size-24 shrink-0 items-center justify-center rounded-xl bg-[#1d5e73] text-5xl">
-              <span className="icon-silhouette-light">{R.personality.icon}</span>
+            <span aria-hidden="true" className="flex size-24 shrink-0 items-center justify-center rounded-xl bg-gold-deep text-white">
+              <AnimalIcon name={R.personality.icon} className="size-16" />
             </span>
             <div>
               <p className="text-lg font-semibold text-ink">{R.personality.name}</p>
               <p className="text-sm text-ink-muted">{R.personality.symbol}</p>
-              <p className="mt-3 rounded-lg bg-[#fbf4e2] px-4 py-3 text-[15px] text-ink">
-                <span className="font-semibold text-[#7a590d]">Blessing: </span>“{R.personality.blessing}”
+              <p className="mt-3 rounded-lg bg-gold-tint px-4 py-3 text-[15px] text-ink">
+                <span className="font-semibold text-gold-ink">Blessing: </span>“{R.personality.blessing}”
               </p>
             </div>
           </div>
@@ -108,7 +109,7 @@ export function SampleReport() {
       {R.sections.map((s) => (
         <section key={s.id} id={s.id} className="scroll-mt-32">
           <div className="border-y border-line bg-(--tier-tint) px-5 py-5 sm:px-9">
-            <h3 className="font-serif text-xl font-semibold text-ink sm:text-2xl">{s.title}</h3>
+            <h3 className="font-heading text-xl font-medium text-ink sm:text-2xl">{s.title}</h3>
             {"intro" in s && <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-ink-muted">{s.intro}</p>}
           </div>
           <div className="divide-y divide-line">
@@ -121,10 +122,10 @@ export function SampleReport() {
 
       <footer className="flex flex-col gap-4 border-t border-line bg-(--tier-tint) px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-9">
         <div>
-          <h3 className="font-serif text-xl font-semibold text-ink sm:text-2xl">Next in the report: Financial Comfort Zone</h3>
+          <h3 className="font-heading text-xl font-medium text-ink sm:text-2xl">Next in the report: Financial Comfort Zone</h3>
           <p className="mt-1.5 text-[15px] text-ink-muted">This part isn&apos;t in the public sample. Get started to see the complete report.</p>
         </div>
-        <Link href={SIGNUP_URL} className="shrink-0 rounded-lg bg-brand px-5 py-3 text-center font-semibold text-white transition hover:brightness-110">
+        <Link href={SIGNUP_URL} className="shrink-0 rounded-lg bg-brand-deep px-5 py-3 text-center font-semibold text-white transition hover:brightness-110">
           Get started
         </Link>
       </footer>

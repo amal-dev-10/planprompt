@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimalIcon } from "@/components/Brand";
 import { useEffect, useRef, useState } from "react";
 import { TIER_GROUPS, type TierSlug } from "@/lib/tiers";
 
@@ -50,9 +51,9 @@ export function TypeMenu({ active }: { active: TierSlug }) {
       >
         <span
           aria-hidden="true"
-          className="flex size-7 items-center justify-center rounded-full bg-(--tier-accent) text-sm"
+          className="flex size-7 items-center justify-center rounded-full bg-(--tier-accent) text-white"
         >
-          <span className="icon-silhouette-light">{current.pick.icon}</span>
+          <AnimalIcon name={current.pick.icon} className="size-4.5" />
         </span>
         {/* Phones: icon only (the button's aria-label names the type) */}
         <span className="hidden whitespace-nowrap sm:inline">
@@ -91,8 +92,8 @@ export function TypeMenu({ active }: { active: TierSlug }) {
                       isCurrent ? "bg-(--tier-tint)" : "hover:bg-paper-soft"
                     }`}
                   >
-                    <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-full bg-lavender text-lg">
-                      <span className="icon-silhouette-dark">{g.pick.icon}</span>
+                    <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-full bg-lavender text-brand-deep">
+                      <AnimalIcon name={g.pick.icon} className="size-6" />
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block text-sm font-semibold">{g.plural}</span>

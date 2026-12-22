@@ -18,7 +18,7 @@ export default function EventsPage() {
 
       <section className="bg-white py-16 md:py-20">
         <div className="mx-auto max-w-6xl px-5">
-          <h2 className="font-serif text-2xl font-semibold text-ink md:text-3xl" data-reveal>
+          <h2 className="font-heading text-2xl font-medium text-ink md:text-3xl" data-reveal>
             Upcoming
           </h2>
           {UPCOMING_EVENTS.length > 0 ? (
@@ -40,8 +40,8 @@ export default function EventsPage() {
       <section id="updates" className="scroll-mt-28 bg-brand-deep py-14 text-white">
         <div className="mx-auto grid max-w-6xl gap-8 px-5 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div data-reveal>
-            <h2 className="font-serif text-2xl font-semibold md:text-3xl">Hear about the next event first</h2>
-            <p className="mt-2 text-[#cbc4e8]">One email when a new event is announced. Nothing else.</p>
+            <h2 className="font-heading text-2xl font-medium md:text-3xl">Hear about the next event first</h2>
+            <p className="mt-2 text-heather">One email when a new event is announced. Nothing else.</p>
           </div>
           <div data-reveal>
             <EventUpdates />
@@ -52,7 +52,7 @@ export default function EventsPage() {
       {PAST_EVENTS.length > 0 && (
         <section id="past" className="scroll-mt-28 bg-paper-soft py-16 md:py-20">
           <div className="mx-auto max-w-6xl px-5">
-            <h2 className="font-serif text-2xl font-semibold text-ink md:text-3xl" data-reveal>
+            <h2 className="font-heading text-2xl font-medium text-ink md:text-3xl" data-reveal>
               Past events
             </h2>
             <p className="mt-2 text-ink-muted" data-reveal>

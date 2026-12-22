@@ -5,7 +5,7 @@ import { ROLES } from "@/lib/site";
 /** Building blocks shared by every lead form, so they look and behave the same. */
 
 export const inputClass =
-  "mt-1.5 block w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-[15px] text-ink shadow-xs outline-none transition placeholder:text-ink-muted/60 focus:border-brand focus:ring-2 focus:ring-brand/20 aria-invalid:border-red-500";
+  "mt-1.5 block w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-[15px] text-ink shadow-xs outline-none transition placeholder:text-ink-muted/60 focus:border-brand focus:ring-2 focus:ring-brand/20 aria-invalid:border-danger";
 
 export function Field({
   label,
@@ -28,7 +28,7 @@ export function Field({
       </label>
       {children}
       {error && (
-        <p id={`f-${name}-error`} className="mt-1 text-sm text-red-600">
+        <p id={`f-${name}-error`} className="mt-1 text-sm text-danger">
           {error}
         </p>
       )}
@@ -133,7 +133,7 @@ export function SubmitButton({ pending, children }: { pending: boolean; children
     <button
       type="submit"
       disabled={pending}
-      className="group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand px-6 py-3.5 font-semibold text-white shadow-sm transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:brightness-110 disabled:translate-y-0 disabled:opacity-70"
+      className="group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand-deep px-6 py-3.5 font-semibold text-white shadow-sm transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:brightness-110 disabled:translate-y-0 disabled:opacity-70"
     >
       {pending && (
         <span className="size-4 animate-spin rounded-full border-2 border-white/30 border-t-white" aria-hidden="true" />
@@ -145,7 +145,7 @@ export function SubmitButton({ pending, children }: { pending: boolean; children
 
 export function FormMessage({ message }: { message?: string }) {
   return (
-    <p aria-live="polite" className="min-h-5 text-sm text-red-600">
+    <p aria-live="polite" className="min-h-5 text-sm text-danger">
       {message}
     </p>
   );

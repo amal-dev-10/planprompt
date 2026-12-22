@@ -38,7 +38,7 @@ export function ResearchDownload({ slug, title }: { slug: string; title: string 
         <p className="text-sm font-semibold uppercase tracking-wider text-(--tier-accent-ink)">
           {state.ok ? "Thank you" : "Welcome back"}
         </p>
-        <h2 className="mt-2 font-serif text-2xl font-semibold text-ink">
+        <h2 className="mt-2 font-heading text-2xl font-medium text-ink">
           {state.ok ? "Your download is starting" : "Download the full paper"}
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-ink-muted">
@@ -48,7 +48,7 @@ export function ResearchDownload({ slug, title }: { slug: string; title: string 
         </p>
         <a
           href={href}
-          className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand px-6 py-3.5 font-semibold text-white shadow-sm transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:brightness-110"
+          className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand-deep px-6 py-3.5 font-semibold text-white shadow-sm transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:brightness-110"
         >
           Download PDF <span aria-hidden="true">↓</span>
         </a>
@@ -64,7 +64,7 @@ export function ResearchDownload({ slug, title }: { slug: string; title: string 
   return (
     <form key={JSON.stringify(state.values ?? {})} action={formAction} className="relative">
       <p className="text-sm font-semibold uppercase tracking-wider text-(--tier-accent-ink)">Free download</p>
-      <h2 className="mt-2 font-serif text-2xl font-semibold text-ink">Get the full paper</h2>
+      <h2 className="mt-2 font-heading text-2xl font-medium text-ink">Get the full paper</h2>
       <p className="mt-2 text-sm leading-relaxed text-ink-muted">
         Tell us a little about yourself and the PDF downloads straight away.
       </p>

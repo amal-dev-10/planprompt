@@ -30,10 +30,10 @@ const DURATION = [2200, 1700, 1700, 1700, 2000, 0];
 
 /** Ring segments, in step order (steps 1–4). Colours stay the same for both clients. */
 const SEGMENTS = [
-  { name: "Values", color: "#c1912a" },
-  { name: "Priorities", color: "#8b5cf6" },
-  { name: "Decision style", color: "#1d5e73" },
-  { name: "Under pressure", color: "#d9546e" },
+  { name: "Values", color: "#947231" },
+  { name: "Priorities", color: "#7b3fa0" },
+  { name: "Decision style", color: "#4a1a6b" },
+  { name: "Under pressure", color: "#b07fd8" },
 ];
 
 export function SameScoreDemo() {
@@ -90,7 +90,7 @@ export function SameScoreDemo() {
 
   return (
     <div ref={rootRef}>
-      <p aria-live="polite" className="min-h-14 text-center font-serif text-xl font-semibold text-ink sm:min-h-0 sm:text-2xl">
+      <p aria-live="polite" className="min-h-14 text-center font-heading text-xl font-medium text-ink sm:min-h-0 sm:text-2xl">
         <span key={shown} className="enter inline-block">
           {STEPS[shown].caption(score)}
         </span>
@@ -104,7 +104,7 @@ export function SameScoreDemo() {
         {/* Between the cards: "=" while only the score is visible, then "≠" */}
         <div className="order-first col-span-2 flex items-center justify-center lg:order-2 lg:col-span-1 lg:flex-col" aria-hidden="true">
           <div
-            className={`relative flex size-11 items-center justify-center rounded-full font-serif text-2xl sm:size-14 sm:text-3xl font-semibold shadow-lg transition-all duration-500 ${
+            className={`relative flex size-11 items-center justify-center rounded-full font-heading text-2xl sm:size-14 sm:text-3xl font-semibold shadow-lg transition-all duration-500 ${
               differs ? "bg-(--tier-accent) text-white shadow-(--tier-accent)/30" : "bg-white text-ink ring-1 ring-line"
             }`}
           >
@@ -221,7 +221,7 @@ function ClientCard({ client: c, score, shown, order }: { client: Client; score:
                     <span
                       aria-hidden="true"
                       className={`inline-flex size-5 shrink-0 items-center justify-center rounded-full text-xs text-white ${
-                        c.reaction === "up" ? "bg-emerald-600" : "bg-red-600"
+                        c.reaction === "up" ? "bg-brand" : "bg-gold-deep"
                       } ${visible ? "bounce-in" : ""}`}
                     >
                       {c.reaction === "up" ? "↗" : "↘"}
@@ -295,7 +295,7 @@ function ScoreRing({ score, shown }: { score: number; shown: number }) {
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span
-          className={`font-serif font-semibold leading-none text-ink transition-all duration-700 ${scoreOnly ? "text-4xl sm:text-5xl" : "text-2xl sm:text-3xl"}`}
+          className={`font-heading font-medium leading-none text-ink transition-all duration-700 ${scoreOnly ? "text-4xl sm:text-5xl" : "text-2xl sm:text-3xl"}`}
         >
           {score}
         </span>

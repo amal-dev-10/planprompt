@@ -79,7 +79,7 @@ export function DimensionExplorer() {
             >
               <div className="flex items-start gap-4">
                 <span
-                  className={`flex size-10 shrink-0 items-center justify-center rounded-full font-serif text-lg font-semibold transition-colors duration-300 ${
+                  className={`flex size-10 shrink-0 items-center justify-center rounded-full font-heading text-lg font-semibold transition-colors duration-300 ${
                     selected ? "bg-(--tier-accent) text-white" : "bg-(--tier-tint) text-(--tier-accent-ink)"
                   }`}
                 >
@@ -116,26 +116,22 @@ export function DimensionExplorer() {
         aria-labelledby={`dim-tab-${active}`}
         className="relative overflow-hidden rounded-3xl bg-brand-deep p-7 text-white md:p-9"
       >
-        <div
-          aria-hidden="true"
-          className="animate-drift absolute -top-24 -right-24 size-72 rounded-full bg-violet-500/30 blur-3xl"
-        />
         {/* key forces a re-mount so the content animates in on every switch */}
         <div key={active} className="relative">
           <p className="enter text-xs font-semibold uppercase tracking-[0.2em] text-gold" style={{ "--i": 0 } as React.CSSProperties}>
             Sample question
           </p>
-          <p className="enter mt-3 font-serif text-2xl leading-snug md:text-[28px]" style={{ "--i": 1 } as React.CSSProperties}>
+          <p className="enter mt-3 font-heading text-2xl leading-snug md:text-[28px]" style={{ "--i": 1 } as React.CSSProperties}>
             {d.question}
           </p>
           <div className="mt-8 rounded-2xl bg-white/[0.06] p-5 ring-1 ring-white/10">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#cbc4e8]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-heather">
               What you see as the adviser
             </p>
             <Visual visual={d.visual} />
-            <p className="mt-5 text-sm text-[#cbc4e8]">{d.visual.caption}</p>
+            <p className="mt-5 text-sm text-heather">{d.visual.caption}</p>
           </div>
-          <p className="mt-4 text-xs text-[#9d95c4]">Illustrative data.</p>
+          <p className="mt-4 text-xs text-heather">Illustrative data.</p>
         </div>
       </div>
     </div>
@@ -150,7 +146,7 @@ function Visual({ visual }: { visual: DimensionVisual }) {
           <li key={b.label}>
             <div className="flex justify-between text-sm">
               <span>{b.label}</span>
-              <span className="tabular-nums text-[#cbc4e8]">{b.value}</span>
+              <span className="tabular-nums text-heather">{b.value}</span>
             </div>
             <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-white/10">
               <div
@@ -167,7 +163,7 @@ function Visual({ visual }: { visual: DimensionVisual }) {
     <ul className="mt-5 space-y-6">
       {visual.scales.map((s, i) => (
         <li key={s.left}>
-          <div className="flex justify-between text-sm text-[#cbc4e8]">
+          <div className="flex justify-between text-sm text-heather">
             <span>{s.left}</span>
             <span>{s.right}</span>
           </div>

@@ -18,7 +18,7 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 
 function Heading({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="mt-3 font-serif text-3xl leading-tight font-semibold text-ink md:text-[42px]">
+    <h2 className="mt-3 font-heading text-3xl leading-tight font-medium text-ink md:text-[42px]">
       {children}
     </h2>
   );
@@ -45,7 +45,7 @@ function SectionIntro({
 /** "A risk score isn't a person", told through the interactive demo. */
 export function Problem() {
   return (
-    <section className="bg-white py-20 md:py-28">
+    <section id="problem" className="scroll-mt-20 bg-white py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5">
         <SectionIntro eyebrow="The problem" heading="A risk score tells you how much risk. Not why.">
           Two clients with the same score can want completely different things
@@ -94,7 +94,7 @@ export function HowItWorks() {
             {STEPS.map((s, i) => (
               <li key={s.title} data-reveal style={d(2 + i * 3)}>
                 <div className="group">
-                  <span className="relative flex size-12 items-center justify-center rounded-full bg-(--tier-accent) font-serif text-lg font-semibold text-white ring-8 ring-white transition-transform duration-300 group-hover:scale-110">
+                  <span className="relative flex size-12 items-center justify-center rounded-full bg-(--tier-accent) font-heading text-lg font-medium text-white ring-8 ring-white transition-transform duration-300 group-hover:scale-110">
                     {i + 1}
                   </span>
                   <h3 className="mt-6 text-xl font-semibold">{s.title}</h3>
@@ -153,14 +153,14 @@ export function Testimonial({ content }: { content: PageContent }) {
         <span
           aria-hidden="true"
           data-reveal="scale"
-          className="block font-serif text-8xl leading-none text-gold"
+          className="block font-heading text-8xl leading-none text-gold-deep"
         >
           “
         </span>
         <blockquote
           data-reveal
           style={d(2)}
-          className="font-serif text-2xl leading-snug text-ink md:text-3xl"
+          className="font-heading text-2xl leading-snug text-ink md:text-3xl"
         >
           {t.quote}
         </blockquote>
@@ -177,18 +177,14 @@ export function Cta({ content }: { content: PageContent }) {
   return (
     <section id="get-started" className="scroll-mt-32 bg-white pb-24">
       <div className="mx-auto max-w-6xl px-5" data-reveal="scale">
-        <div className="animate-gradient relative isolate overflow-hidden rounded-3xl bg-[linear-gradient(120deg,#2a1b54,#4a2a9a,#2a1b54,#5b34d6)] px-8 py-16 text-center text-white md:px-16">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-            <div className="animate-drift absolute -top-20 -left-16 size-64 rounded-full bg-gold/25 blur-3xl" />
-            <div className="animate-drift absolute -right-10 -bottom-24 size-72 rounded-full bg-violet-400/30 blur-3xl [animation-delay:-8s]" />
-          </div>
-          <h2 className="mx-auto max-w-2xl font-serif text-3xl leading-tight font-semibold md:text-4xl">
+        <div className="rounded-2xl bg-brand-deep px-8 py-16 text-center text-white md:px-16">
+          <h2 className="mx-auto max-w-2xl font-heading text-3xl leading-tight font-medium md:text-4xl">
             {c.heading}
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-lg text-[#d9d3f2]">{c.sub}</p>
+          <p className="mx-auto mt-4 max-w-xl text-lg text-heather">{c.sub}</p>
           <a
             href={SIGNUP_URL}
-            className="group animate-pulse-ring mt-8 inline-flex items-center gap-2 rounded-lg bg-gold px-7 py-3.5 font-semibold text-ink transition duration-300 hover:-translate-y-0.5 hover:brightness-110"
+            className="group mt-8 inline-flex items-center gap-2 rounded-lg bg-white px-7 py-3.5 font-semibold text-brand-deep transition duration-300 hover:-translate-y-0.5 hover:bg-lavender"
           >
             {c.button}
             <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
@@ -205,6 +201,7 @@ const FOOTER_LINKS = [
     links: [
       { href: "/#how-it-works", label: "How it works" },
       { href: "/sample-report", label: "Sample report" },
+      { href: "/pricing", label: "Pricing" },
       { href: "/about-us", label: "About us" },
       { href: "/#archetypes", label: "Archetypes" },
       { href: "/get-started", label: "Get started" },
@@ -230,21 +227,21 @@ const FOOTER_LINKS = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-line bg-paper-soft">
+    <footer className="bg-night text-white">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 pt-12 pb-6 md:grid-cols-[1.2fr_repeat(3,1fr)]">
         <div>
-          <Logo />
-          <p className="mt-3 max-w-xs text-sm text-ink-muted">
+          <Logo reversed />
+          <p className="mt-3 max-w-xs text-sm text-white/75">
             Behavioural finance for Indian financial advisers.
           </p>
         </div>
         {FOOTER_LINKS.map((col) => (
           <div key={col.heading}>
-            <p className="text-sm font-semibold text-ink">{col.heading}</p>
+            <p className="text-sm font-semibold text-white">{col.heading}</p>
             <ul className="mt-3 space-y-2 text-sm">
               {col.links.map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} className="text-ink-muted transition hover:text-ink">
+                  <a href={l.href} className="text-white/75 transition hover:text-white">
                     {l.label}
                   </a>
                 </li>
@@ -254,7 +251,7 @@ export function Footer() {
         ))}
       </div>
       <div className="mx-auto max-w-6xl px-5 pb-10">
-        <p className="max-w-2xl border-t border-line pt-6 text-xs leading-relaxed text-ink-muted">
+        <p className="max-w-2xl border-t border-white/15 pt-6 text-xs leading-relaxed text-white/75">
           PlanPrompt is a client-profiling tool for financial professionals. It
           does not provide investment advice. Recommendations remain the
           responsibility of the registered adviser.

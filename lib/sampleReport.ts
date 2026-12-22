@@ -1,3 +1,4 @@
+import type { Animal } from "@/components/Brand";
 /**
  * The sample client report shown at /sample-report and previewed on the landing page.
  *
@@ -36,7 +37,7 @@ export const SAMPLE_REPORT = {
   personality: {
     name: "The Independent Traditionalist",
     symbol: "Elephant – Ganesha's Symbol",
-    icon: "🐘",
+    icon: "elephant" as Animal,
     blessing: "With strength and dignity, you protect what truly matters.",
     description:
       "You prefer managing your money quietly and independently, relying on familiar, stable forms of wealth that feel trustworthy. You're cautious about seeking advice and tend to trust your judgment. You plan steadily but don't overanalyse, keeping things simple and safe—ideal for building long-term stability.",

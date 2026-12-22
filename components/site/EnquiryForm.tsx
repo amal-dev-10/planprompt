@@ -22,8 +22,8 @@ export function EnquiryForm() {
   if (state.ok) {
     return (
       <div ref={doneRef} aria-live="polite" className="py-4">
-        <p className="text-sm font-semibold uppercase tracking-wider text-emerald-700">Request received</p>
-        <h3 className="mt-2 font-serif text-2xl font-semibold text-ink">Thank you. We&apos;ll be in touch.</h3>
+        <p className="text-sm font-semibold uppercase tracking-wider text-success">Request received</p>
+        <h3 className="mt-2 font-heading text-2xl font-medium text-ink">Thank you. We&apos;ll be in touch.</h3>
         <p className="mt-2 leading-relaxed text-ink-muted">
           Someone from the PlanPrompt team will contact you to understand your practice and share a plan that fits.
           In the meantime, the research and upcoming events below are a good place to start.
@@ -61,7 +61,7 @@ export function EnquiryForm() {
           ))}
         </div>
         {state.errors?.products && (
-          <p id="f-products-error" className="mt-1 text-sm text-red-600">
+          <p id="f-products-error" className="mt-1 text-sm text-danger">
             {state.errors.products}
           </p>
         )}

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   description: "Meet Paul Resnik and Stuart Erskine, the founders of PlanPrompt, and the story behind it.",
 };
 
-const headingClass = "max-w-2xl font-serif text-3xl leading-tight font-semibold text-ink md:text-[42px]";
+const headingClass = "max-w-2xl font-heading text-3xl leading-tight font-medium text-ink md:text-[42px]";
 
 export default function AboutPage() {
   return (
@@ -56,9 +56,9 @@ export default function AboutPage() {
               <li key={t.year} className="relative border-l-2 border-line pl-6 md:border-t-2 md:border-l-0 md:pt-7 md:pr-8 md:pl-0">
                 <span
                   aria-hidden="true"
-                  className="absolute top-2 -left-[9px] size-4 rounded-full bg-gold ring-4 ring-white md:-top-[9px] md:left-0"
+                  className="absolute top-2 -left-[9px] size-4 rounded-full bg-gold-deep ring-4 ring-white md:-top-[9px] md:left-0"
                 />
-                <p className="font-serif text-2xl font-semibold text-ink">{t.year}</p>
+                <p className="font-heading text-2xl font-medium text-ink">{t.year}</p>
                 <h3 className="mt-1 text-lg font-semibold text-ink">{t.title}</h3>
                 <p className="mt-1.5 leading-relaxed text-ink-muted">{t.body}</p>
               </li>

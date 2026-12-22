@@ -1,11 +1,12 @@
 import type { CSSProperties } from "react";
+import { AnimalIcon } from "@/components/Brand";
 import { QUIZ_URL, TIER_GROUPS, type TierGroup, type TierSlug } from "@/lib/tiers";
 
-const CARD_STYLES: Record<TierGroup["card"], { card: string; icon: string }> = {
-  gold: { card: "bg-[#b98b1e] text-white", icon: "icon-silhouette-light" },
-  purple: { card: "bg-[#3b2b6e] text-white", icon: "icon-silhouette-light" },
-  lavender: { card: "bg-[#eeeafc] text-ink", icon: "icon-silhouette-dark" },
-  white: { card: "bg-white text-ink", icon: "icon-silhouette-dark" },
+const CARD_STYLES: Record<TierGroup["card"], string> = {
+  gold: "bg-gold-deep text-white",
+  orchid: "bg-brand text-white",
+  white: "bg-white text-brand-deep",
+  heather: "bg-heather text-brand-deep",
 };
 
 /**
@@ -20,11 +21,11 @@ export function Archetypes({ active }: { active: TierSlug | null }) {
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
             Wealth Dharma
           </p>
-          <h2 className="mt-4 font-serif text-4xl leading-tight font-semibold md:text-5xl">
+          <h2 className="mt-4 font-heading text-4xl leading-tight font-medium md:text-5xl">
             Which financial personality are you?
           </h2>
-          <div className="mt-6 h-1 w-24 rounded bg-gold" />
-          <p className="mt-6 text-lg leading-relaxed text-[#cbc4e8]">
+          <div className="mt-6 h-0.5 w-24 bg-gold" />
+          <p className="mt-6 text-lg leading-relaxed text-heather">
             Take a 7-minute quiz and discover your financial archetype. This
             assessment covers 16 personalities to help you understand yourself
             and how your clients may decide, communicate and trust.
@@ -36,8 +37,8 @@ export function Archetypes({ active }: { active: TierSlug | null }) {
             Discover your financial personality
             <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
           </a>
-          <p className="mt-4 flex items-center gap-2 text-sm text-[#cbc4e8]">
-            <span className="text-emerald-400" aria-hidden="true">✓</span>
+          <p className="mt-4 flex items-center gap-2 text-sm text-heather">
+            <span className="text-heather" aria-hidden="true">✓</span>
             7 minutes · no sign-up required
           </p>
         </div>
@@ -78,16 +79,16 @@ function TierRow({
       <div className="mb-3 flex items-baseline justify-between gap-3 px-1">
         <p className="font-semibold">
           {group.plural}
-          <span className="ml-2 text-sm font-normal text-[#cbc4e8]">{group.tagline}</span>
+          <span className="ml-2 text-sm font-normal text-heather">{group.tagline}</span>
         </p>
         {isActive ? (
-          <span className="animate-pulse-ring rounded-full bg-gold px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-ink">
+          <span className="rounded-full bg-gold px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-ink">
             Your type
           </span>
         ) : (
           <a
             href={`/for/${group.slug}`}
-            className="group/link shrink-0 text-sm text-[#cbc4e8] underline-offset-2 hover:text-white hover:underline"
+            className="group/link shrink-0 text-sm text-heather underline-offset-2 hover:text-white hover:underline"
           >
             View page{" "}
             <span className="inline-block transition-transform duration-300 group-hover/link:translate-x-1">→</span>
@@ -100,16 +101,14 @@ function TierRow({
           <div key={a.name} data-reveal="scale" style={{ "--d": rowIndex * 2 + i } as CSSProperties}>
             <a
               href={`/for/${group.slug}`}
-              className={`group relative flex h-full min-h-32 flex-col items-center justify-center gap-3 overflow-hidden rounded-xl px-3 py-5 text-center text-sm font-semibold transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/30 ${style.card}`}
+              className={`group relative flex h-full min-h-32 flex-col items-center justify-center gap-3 overflow-hidden rounded-xl px-3 py-5 text-center text-sm font-semibold transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/30 ${style}`}
             >
               {/* Shine sweep */}
               <span
                 aria-hidden="true"
                 className="absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-white/20 transition-transform duration-700 ease-out group-hover:translate-x-[400%]"
               />
-              <span aria-hidden="true" className={`hover-wiggle text-4xl ${style.icon}`}>
-                {a.icon}
-              </span>
+              <AnimalIcon name={a.icon} className="hover-wiggle h-11 w-16" />
               {a.name}
             </a>
           </div>

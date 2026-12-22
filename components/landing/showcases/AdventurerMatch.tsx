@@ -29,7 +29,7 @@ export function AdventurerMatch() {
             <p className="text-4xl font-semibold tracking-tight sm:text-6xl">
               <CountUp value={f.value} suffix={f.suffix} duration={1100} />
             </p>
-            <p className="mt-1 text-xs text-[#cbc4e8] sm:text-sm">{f.label}</p>
+            <p className="mt-1 text-xs text-heather sm:text-sm">{f.label}</p>
           </div>
         ))}
       </div>
@@ -69,7 +69,7 @@ export function AdventurerMatch() {
                   <span
                     aria-hidden="true"
                     className="flex size-5 items-center justify-center rounded-full text-[11px] font-bold"
-                    style={{ background: meta.color, color: col === "frame" ? "#0b0b0b" : "#fff" }}
+                    style={{ background: meta.color, color: "#fff" }}
                   >
                     {meta.icon}
                   </span>

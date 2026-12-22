@@ -9,6 +9,8 @@
  * To change copy, edit this file only. Components never hard-code tier text.
  */
 
+import type { Animal } from "@/components/Brand";
+
 export const TIER_SLUGS = [
   "planners",
   "adventurers",
@@ -38,8 +40,8 @@ export const SIGNUP_URL = "/get-started";
 
 export type Archetype = {
   name: string;
-  /** Placeholder emoji, rendered as a silhouette. Replace with the real SVG icons. */
-  icon: string;
+  /** Its animal, from the brand guidelines */
+  icon: Animal;
 };
 
 export type TierGroup = {
@@ -49,10 +51,10 @@ export type TierGroup = {
   /** Plural, e.g. "Planners" */
   plural: string;
   tagline: string;
-  /** Card style in the archetype grid, matching the existing design */
-  card: "gold" | "purple" | "lavender" | "white";
-  /** Welcome picker card: first-person line, a short description and a placeholder emoji icon */
-  pick: { line: string; detail: string; icon: string };
+  /** Family colour, from the brand guidelines */
+  card: "gold" | "orchid" | "white" | "heather";
+  /** Welcome picker card: first-person line, a short description and an animal */
+  pick: { line: string; detail: string; icon: Animal };
   archetypes: Archetype[];
 };
 
@@ -61,56 +63,56 @@ export const TIER_GROUPS: TierGroup[] = [
     slug: "planners",
     name: "Planner",
     plural: "Planners",
-    tagline: "Structured, steady, protective",
+    tagline: "Steady, structured, protective of what they built.",
     card: "gold",
-    pick: { line: "I always have a plan.", detail: "Structure, process and records you can stand behind.", icon: "🐘" },
+    pick: { line: "I always have a plan.", detail: "Structure, process and records you can stand behind.", icon: "elephant" },
     archetypes: [
-      { name: "Conservative Planner", icon: "🐢" },
-      { name: "Thoughtful Planner", icon: "🦌" },
-      { name: "Resilient Planner", icon: "🦬" },
-      { name: "Focused Guardian", icon: "🐂" },
-      { name: "Independent Traditionalist", icon: "🐘" },
+      { name: "Conservative Planner", icon: "turtle" },
+      { name: "Thoughtful Planner", icon: "deer" },
+      { name: "Resilient Planner", icon: "bison" },
+      { name: "Focused Guardian", icon: "bull" },
+      { name: "Independent Traditionalist", icon: "elephant" },
     ],
   },
   {
     slug: "adventurers",
     name: "Adventurer",
     plural: "Adventurers",
-    tagline: "Bold, opportunistic, forward-looking",
-    card: "purple",
-    pick: { line: "I spot it before anyone else.", detail: "Opportunities, conviction and moving fast.", icon: "🦅" },
+    tagline: "Open to opportunity and calculated risk.",
+    card: "orchid",
+    pick: { line: "I spot it before anyone else.", detail: "Opportunities, conviction and moving fast.", icon: "eagle" },
     archetypes: [
-      { name: "Adventurous Independent", icon: "🦅" },
-      { name: "Confident Explorer", icon: "🐎" },
-      { name: "Opportunistic Strategist", icon: "🦚" },
-      { name: "Calculated Innovator", icon: "🦜" },
-      { name: "Strategic Idealist", icon: "🦁" },
+      { name: "Adventurous Independent", icon: "eagle" },
+      { name: "Confident Explorer", icon: "horse" },
+      { name: "Opportunistic Strategist", icon: "peacock" },
+      { name: "Calculated Innovator", icon: "parrot" },
+      { name: "Strategic Idealist", icon: "lion" },
     ],
   },
   {
     slug: "collaborators",
     name: "Collaborator",
     plural: "Collaborators",
-    tagline: "Trusting, relational, values-led",
-    card: "lavender",
-    pick: { line: "I really listen to my clients.", detail: "Trust, family and values-led advice.", icon: "🦢" },
+    tagline: "Decide with the people they trust.",
+    card: "white",
+    pick: { line: "I really listen to my clients.", detail: "Trust, family and values-led advice.", icon: "swan" },
     archetypes: [
-      { name: "Trusting Collaborator", icon: "🐄" },
-      { name: "Adventurous Collaborator", icon: "🦢" },
-      { name: "Socially Responsible Investor", icon: "🪷" },
+      { name: "Trusting Collaborator", icon: "cow" },
+      { name: "Adventurous Collaborator", icon: "swan" },
+      { name: "Socially Responsible Investor", icon: "lotus" },
     ],
   },
   {
     slug: "analysts",
     name: "Analyst",
     plural: "Analysts",
-    tagline: "Evidence-driven, careful, sceptical",
-    card: "white",
-    pick: { line: "I check the numbers myself.", detail: "Evidence, method and clear reasoning.", icon: "🦉" },
+    tagline: "Evidence first. Every choice questioned.",
+    card: "heather",
+    pick: { line: "I check the numbers myself.", detail: "Evidence, method and clear reasoning.", icon: "owl" },
     archetypes: [
-      { name: "Balanced Skeptic", icon: "🦉" },
-      { name: "Analytical Pragmatist", icon: "🐒" },
-      { name: "Cautious Researcher", icon: "🐜" },
+      { name: "Balanced Skeptic", icon: "owl" },
+      { name: "Analytical Pragmatist", icon: "monkey" },
+      { name: "Cautious Researcher", icon: "ant" },
     ],
   },
 ];
@@ -134,7 +136,7 @@ export type SectionKey =
   | "testimonial";
 
 /** Which visual sits beside the hero copy. */
-export type HeroVisual = "profile" | "data" | "file" | "signal" | "family";
+export type HeroVisual = "challenge" | "data" | "file" | "signal" | "family";
 
 export type PageContent = {
   slug: TierSlug | null;
@@ -164,9 +166,13 @@ export type PageContent = {
     lead?: string;
     sub: string;
     primaryCta: string;
+    /** Where the main button goes. Defaults to SIGNUP_URL. */
+    primaryHref?: string;
     secondaryCta: string;
     secondaryHref: string;
     note: string;
+    /** Optional line of proof with a photo, linking to the About page */
+    proof?: { text: string; photo: string };
   };
   sampleClient: {
     name: string;
@@ -188,27 +194,31 @@ export type PageContent = {
   cta: { heading: string; sub: string; button: string };
 };
 
-const PLACEHOLDER_ATTRIBUTION =
-  "Sample quote. Replace with a real adviser testimonial before launch.";
+/** From the brand guidelines. Only ever use real, named testimonials here. */
+const TESTIMONIAL = {
+  quote:
+    "PlanPrompt transformed our client reviews into more meaningful conversations. Clients became more engaged, relationships stronger, and conversations moved far beyond markets alone.",
+  attribution: "Ravi Kumar Achar, Director, WUDStreet",
+};
 
 export const GENERAL: PageContent = {
   slug: null,
   layout: ["problem", "forYou", "dimensions", "howItWorks", "archetypes", "testimonial"],
-  heroVisual: "profile",
+  heroVisual: "challenge",
   meta: {
     title: "PlanPrompt — Behavioural finance for Indian advisers",
     description:
       "Understand the person behind the risk score — before you recommend a single product.",
   },
   theme: {
-    accent: "#5b34d6",
-    accentInk: "#5b34d6",
-    tint: "#eeeafc",
-    heroBg: "#2a1b54",
+    accent: "#4a1a6b",
+    accentInk: "#7b3fa0",
+    tint: "#f0e6f5",
+    heroBg: "#4a1a6b",
     heroFg: "#ffffff",
-    heroMuted: "#cbc4e8",
+    heroMuted: "#dfd3e6",
     heroBtnBg: "#ffffff",
-    heroBtnFg: "#5b34d6",
+    heroBtnFg: "#4a1a6b",
     heroPattern: "glow",
   },
   hero: {
@@ -216,10 +226,12 @@ export const GENERAL: PageContent = {
     headline: "Behavioural finance for Indian advisers.",
     lead: "Understand the person behind the risk score — before you recommend a single product.",
     sub: "Most advice starts with a risk number. PlanPrompt gives advisers a structured behavioural view of each client's risk, values, priorities and decision style first — so every recommendation starts with real understanding, not just a score.",
-    primaryCta: "Get started",
+    primaryCta: "See a sample report",
+    primaryHref: "/sample-report",
     secondaryCta: "Discover your financial personality",
-      secondaryHref: QUIZ_URL,
+    secondaryHref: QUIZ_URL,
     note: "Built for RIAs, MFDs and wealth managers in India",
+    proof: { text: "Co-created by Paul Resnik, co-founder of FinaMetrica", photo: "/team/paul-resnik.jpg" },
   },
   sampleClient: {
     name: "Ananya R., 41 · Pune",
@@ -252,11 +264,7 @@ export const GENERAL: PageContent = {
       },
     ],
   },
-  testimonial: {
-    quote:
-      "For the first time, my client conversations start with who the person is, not what box they ticked.",
-    attribution: PLACEHOLDER_ATTRIBUTION,
-  },
+  testimonial: TESTIMONIAL,
   cta: {
     heading: "Start every recommendation with real understanding.",
     sub: "Set up your adviser account and send your first client assessment today.",
@@ -280,13 +288,13 @@ export const TIERS: Record<TierSlug, PageContent> = {
         "A structured, repeatable behavioural profile for every client, built for advisers who plan before they act.",
     },
     theme: {
-      accent: "#8a6510",
-      accentInk: "#7a590d",
-      tint: "#fbf4e2",
-      heroBg: "#fbf5e6",
-      heroFg: "#2a1b54",
-      heroMuted: "#5b5470",
-      heroBtnBg: "#8a6510",
+      accent: "#4a1a6b",
+      accentInk: "#6b4f0a",
+      tint: "#f4ecdc",
+      heroBg: "#f4ecdc",
+      heroFg: "#1c201f",
+      heroMuted: "#5e5a63",
+      heroBtnBg: "#4a1a6b",
       heroBtnFg: "#ffffff",
       heroPattern: "none",
     },
@@ -330,11 +338,7 @@ export const TIERS: Record<TierSlug, PageContent> = {
         },
       ],
     },
-    testimonial: {
-      quote:
-        "We used to rely on a risk score and gut feel. Now every client file starts with the same structured profile.",
-      attribution: PLACEHOLDER_ATTRIBUTION,
-    },
+    testimonial: TESTIMONIAL,
     cta: {
       heading: "Bring structure to the very first conversation.",
       sub: "See the full onboarding flow, from assessment to filed profile, in a 20-minute walkthrough.",
@@ -357,14 +361,14 @@ export const TIERS: Record<TierSlug, PageContent> = {
         "Know which clients are ready for a bolder idea and how to pitch it, in minutes.",
     },
     theme: {
-      accent: "#6b3fdb",
-      accentInk: "#5b34d6",
-      tint: "#efe9fd",
-      heroBg: "#2a1b54",
+      accent: "#7b3fa0",
+      accentInk: "#7b3fa0",
+      tint: "#f0e6f5",
+      heroBg: "#4a1a6b",
       heroFg: "#ffffff",
-      heroMuted: "#cfc6ef",
-      heroBtnBg: "#c1912a",
-      heroBtnFg: "#1d1640",
+      heroMuted: "#dfd3e6",
+      heroBtnBg: "#ffffff",
+      heroBtnFg: "#4a1a6b",
       heroPattern: "glow",
     },
     hero: {
@@ -407,11 +411,7 @@ export const TIERS: Record<TierSlug, PageContent> = {
         },
       ],
     },
-    testimonial: {
-      quote:
-        "I finally know which clients will love a new idea and which ones I need to walk through it slowly.",
-      attribution: PLACEHOLDER_ATTRIBUTION,
-    },
+    testimonial: TESTIMONIAL,
     cta: {
       heading: "Make insight your competitive edge.",
       sub: "Create your account and have your first client profile back today.",
@@ -434,13 +434,13 @@ export const TIERS: Record<TierSlug, PageContent> = {
         "A shared, structured view of what each client and family values, so decisions are made together.",
     },
     theme: {
-      accent: "#6a48c4",
-      accentInk: "#5a3bb0",
-      tint: "#f2eefd",
-      heroBg: "#eeeafc",
-      heroFg: "#2a1b54",
-      heroMuted: "#5b5672",
-      heroBtnBg: "#6a48c4",
+      accent: "#4a1a6b",
+      accentInk: "#7b3fa0",
+      tint: "#f8f4fa",
+      heroBg: "#f8f4fa",
+      heroFg: "#1c201f",
+      heroMuted: "#5e5a63",
+      heroBtnBg: "#4a1a6b",
       heroBtnFg: "#ffffff",
       heroPattern: "none",
     },
@@ -484,11 +484,7 @@ export const TIERS: Record<TierSlug, PageContent> = {
         },
       ],
     },
-    testimonial: {
-      quote:
-        "Clients tell me it's the first time an adviser asked what actually matters to their family.",
-      attribution: PLACEHOLDER_ATTRIBUTION,
-    },
+    testimonial: TESTIMONIAL,
     cta: {
       heading: "Give your client relationships a shared language.",
       sub: "Talk to us about how PlanPrompt fits into the way you already work with families.",
@@ -511,13 +507,13 @@ export const TIERS: Record<TierSlug, PageContent> = {
         "A transparent, four-dimension behavioural method with a clear breakdown of every client result.",
     },
     theme: {
-      accent: "#1d5e73",
-      accentInk: "#18505f",
-      tint: "#e8f1f4",
-      heroBg: "#f6f7f9",
-      heroFg: "#14182b",
-      heroMuted: "#4f5568",
-      heroBtnBg: "#1d5e73",
+      accent: "#4a1a6b",
+      accentInk: "#4a1a6b",
+      tint: "#f0e6f5",
+      heroBg: "#dfd3e6",
+      heroFg: "#1c201f",
+      heroMuted: "#4a4550",
+      heroBtnBg: "#4a1a6b",
       heroBtnFg: "#ffffff",
       heroPattern: "grid",
     },
@@ -561,11 +557,7 @@ export const TIERS: Record<TierSlug, PageContent> = {
         },
       ],
     },
-    testimonial: {
-      quote:
-        "What sold me was seeing exactly why a client scored the way they did. I can defend every number.",
-      attribution: PLACEHOLDER_ATTRIBUTION,
-    },
+    testimonial: TESTIMONIAL,
     cta: {
       heading: "Inspect the method for yourself.",
       sub: "Get a walkthrough of the four dimensions, the scoring and a full sample report.",
@@ -693,6 +685,16 @@ export const SAME_SCORE_DEMO = {
       advice: "Build a safety buffer before growth assets.",
     },
   ],
+} as const;
+
+/** The guess-first card in the general hero. Uses the two SAME_SCORE_DEMO clients. */
+export const HERO_CHALLENGE = {
+  setup: "Imagine markets fall 10% today.",
+  question: "Who wants to sell everything?",
+  prompt: "Same age. Same risk score. Take a guess.",
+  right: "You got it, but not from the score.",
+  wrong: "It's Fatima. The score couldn't tell you.",
+  next: "See what the score missed",
 } as const;
 
 // ---------------------------------------------------------------------------

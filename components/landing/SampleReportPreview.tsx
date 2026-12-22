@@ -1,3 +1,4 @@
+import { AnimalIcon } from "@/components/Brand";
 import Link from "next/link";
 import { LevelMeter } from "@/components/site/SampleReport";
 import { SAMPLE_REPORT, SAMPLE_REPORT_URL } from "@/lib/sampleReport";
@@ -11,7 +12,7 @@ export function SampleReportPreview() {
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 lg:grid-cols-[0.9fr_1.1fr]">
         <div data-reveal="left">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-(--tier-accent-ink)">See it first</p>
-          <h2 className="mt-3 font-serif text-3xl leading-tight font-semibold text-ink md:text-[42px]">
+          <h2 className="mt-3 font-heading text-3xl leading-tight font-medium text-ink md:text-[42px]">
             See a client report before you commit.
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-ink-muted">
@@ -34,13 +35,13 @@ export function SampleReportPreview() {
             className="relative block max-h-[30rem] overflow-hidden rounded-t-2xl bg-white shadow-2xl shadow-black/10 ring-1 ring-line transition-transform duration-500 hover:-translate-y-1.5"
           >
             <div className="bg-(--tier-tint) px-6 py-6 sm:px-8">
-              <p className="font-serif text-xl leading-tight font-semibold text-ink">{title}</p>
+              <p className="font-heading text-xl leading-tight font-medium text-ink">{title}</p>
               <p className="mt-2 text-sm text-ink-muted">Client: {client}</p>
             </div>
             <div className="px-6 py-6 sm:px-8">
               <div className="flex items-center gap-4">
-                <span className="flex size-16 shrink-0 items-center justify-center rounded-xl bg-[#1d5e73] text-3xl">
-                  <span className="icon-silhouette-light">{personality.icon}</span>
+                <span className="flex size-16 shrink-0 items-center justify-center rounded-xl bg-gold-deep text-white">
+                  <AnimalIcon name={personality.icon} className="size-11" />
                 </span>
                 <div>
                   <p className="font-semibold text-ink">{personality.name}</p>

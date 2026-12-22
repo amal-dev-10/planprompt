@@ -10,11 +10,11 @@
 // Analysts: charts
 // ---------------------------------------------------------------------------
 
-/** Chart colours, validated with the dataviz palette validator (light surface, all checks pass). */
+/** Chart colours, from the brand palette */
 export const CHART = {
-  stated: "#b8860b", // gold
-  behavioural: "#0891b2", // teal
-  grid: "#e7e7e7",
+  stated: "#947231", // Antique Gold
+  behavioural: "#7b3fa0", // Orchid Plum
+  grid: "#e6e0ea",
   axis: "#c2c2c2",
 } as const;
 
@@ -153,11 +153,11 @@ export const ADVENTURER_IDEAS: {
   },
 ];
 
-/** Fixed status palette (dataviz reference); always shown with an icon and a label. */
+/** Status colours from the brand guidelines; always shown with an icon and a label. */
 export const READINESS: Record<Readiness, { label: string; icon: string; color: string }> = {
-  ready: { label: "Ready", icon: "✓", color: "#0aac23" },
-  frame: { label: "Frame it carefully", icon: "!", color: "#fbb315" },
-  "not-now": { label: "Not now", icon: "✕", color: "#dc3c3d" },
+  ready: { label: "Ready", icon: "✓", color: "#2e7d5b" },
+  frame: { label: "Frame it carefully", icon: "!", color: "#947231" },
+  "not-now": { label: "Not now", icon: "✕", color: "#c0392b" },
 };
 
 // ---------------------------------------------------------------------------

@@ -17,7 +17,7 @@ export function Resources() {
         <div className="flex flex-wrap items-end justify-between gap-4" data-reveal>
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-(--tier-accent-ink)">Research &amp; events</p>
-            <h2 className="mt-3 font-serif text-3xl leading-tight font-semibold text-ink md:text-[42px]">
+            <h2 className="mt-3 font-heading text-3xl leading-tight font-medium text-ink md:text-[42px]">
               Not ready to start? Learn with us first.
             </h2>
           </div>

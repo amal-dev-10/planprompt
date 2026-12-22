@@ -39,13 +39,15 @@ export function isProductId(value: unknown): value is ProductId {
   return typeof value === "string" && PRODUCTS.some((p) => p.id === value);
 }
 
-/** Main navigation, shown on every page. */
+/**
+ * Main navigation, shown on every page. Kept short on purpose: Sample report
+ * and Research call are linked from the pages and the footer.
+ */
 export const NAV = [
   { href: "/#how-it-works", label: "How it works" },
-  { href: "/sample-report", label: "Sample report" },
+  { href: "/pricing", label: "Pricing" },
   { href: "/research", label: "Research" },
   { href: "/events", label: "Events" },
-  { href: "/research-call", label: "Research call" },
   { href: "/about-us", label: "About" },
 ] as const;
 

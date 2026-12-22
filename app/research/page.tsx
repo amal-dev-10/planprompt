@@ -22,7 +22,7 @@ export default function ResearchPage() {
         for the Indian market. Read the summaries here and download the full papers free.
       </PageHero>
 
-      <section className="bg-[linear-gradient(180deg,#f8f7fc,#efeafb)] py-14 md:py-20">
+      <section className="bg-paper-soft py-14 md:py-20">
         <div className="mx-auto max-w-6xl px-5" data-reveal>
           <Bookshelf
             books={RESEARCH.map((p) => ({

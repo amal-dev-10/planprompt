@@ -153,7 +153,7 @@ export function SignalCard({ content }: { content: PageContent }) {
         {ready.map((r, i) => (
           <li
             key={r}
-            className="enter flex items-center gap-1.5 rounded-full bg-[#e8f7ea] px-3 py-1.5 text-sm font-medium text-[#006c10]"
+            className="enter flex items-center gap-1.5 rounded-full bg-lavender px-3 py-1.5 text-sm font-medium text-brand-deep"
             style={step(6 + i)}
           >
             <span aria-hidden="true">✓</span>
@@ -176,8 +176,8 @@ export function FamilyCard({ content }: { content: PageContent }) {
     <Card>
       <div className="flex items-center gap-4">
         <div className="flex -space-x-3">
-          <span className="flex size-12 items-center justify-center rounded-full bg-[#f6d6b8] text-lg font-semibold ring-4 ring-white">M</span>
-          <span className="flex size-12 items-center justify-center rounded-full bg-[#c9e4dc] text-lg font-semibold ring-4 ring-white">A</span>
+          <span className="flex size-12 items-center justify-center rounded-full bg-[#f4ecdc] text-lg font-semibold ring-4 ring-white">M</span>
+          <span className="flex size-12 items-center justify-center rounded-full bg-[#dfd3e6] text-lg font-semibold ring-4 ring-white">A</span>
         </div>
         <div>
           <p className="text-lg font-semibold">{c.name}</p>
@@ -195,8 +195,8 @@ export function FamilyCard({ content }: { content: PageContent }) {
             <span aria-hidden="true" className="text-base">♥</span>
             {g}
             <span className="ml-auto flex -space-x-1.5" aria-label="Both partners">
-              <span className="size-4 rounded-full bg-[#f6d6b8] ring-2 ring-white" />
-              <span className="size-4 rounded-full bg-[#c9e4dc] ring-2 ring-white" />
+              <span className="size-4 rounded-full bg-[#f4ecdc] ring-2 ring-white" />
+              <span className="size-4 rounded-full bg-[#dfd3e6] ring-2 ring-white" />
             </span>
           </li>
         ))}

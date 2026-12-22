@@ -38,7 +38,7 @@ export function ResearchCallDialog() {
       onClick={(e) => {
         if (e.target === e.currentTarget) close();
       }}
-      className="quiz-dialog m-0 mt-auto max-h-[94dvh] w-full max-w-none bg-transparent p-0 backdrop:bg-[#140d2e]/65 backdrop:backdrop-blur-sm sm:m-auto sm:max-w-xl"
+      className="quiz-dialog m-0 mt-auto max-h-[94dvh] w-full max-w-none bg-transparent p-0 backdrop:bg-night/70 backdrop:backdrop-blur-sm sm:m-auto sm:max-w-xl"
     >
       <div key={openCount} className="quiz-pop relative overflow-hidden rounded-t-3xl bg-white text-ink shadow-2xl sm:rounded-3xl">
         <div className="bg-brand-deep px-6 pt-6 pb-5 text-white sm:px-8">
@@ -53,10 +53,10 @@ export function ResearchCallDialog() {
             </svg>
           </button>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Research conversation</p>
-          <h2 id="research-call-title" className="mt-2 font-serif text-2xl font-semibold sm:text-3xl">
+          <h2 id="research-call-title" className="mt-2 font-heading text-2xl font-medium sm:text-3xl">
             Book a research call
           </h2>
-          <p className="mt-1.5 text-sm text-[#cbc4e8]">
+          <p className="mt-1.5 text-sm text-heather">
             A {RESEARCH_CALL.duration.replace("minutes", "minute")} conversation for MFDs and RIAs. Not a sales call.{" "}
             <a href="/research-call" className="font-medium text-white underline underline-offset-4">
               What we&apos;ll discuss
