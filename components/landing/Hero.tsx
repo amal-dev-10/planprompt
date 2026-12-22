@@ -54,8 +54,13 @@ export function Hero({ content }: { content: PageContent }) {
           <div className="enter mt-6" style={step(2)}>
             <div className="grow-x h-1 w-24 rounded bg-gold [animation-delay:600ms]" />
           </div>
+          {hero.lead && (
+            <p className="enter mt-6 max-w-xl font-serif text-xl leading-snug font-medium md:text-2xl" style={step(3)}>
+              {hero.lead}
+            </p>
+          )}
           <p
-            className="enter mt-6 max-w-xl text-lg leading-relaxed text-(--hero-muted)"
+            className={`enter max-w-xl text-lg leading-relaxed text-(--hero-muted) ${hero.lead ? "mt-4" : "mt-6"}`}
             style={step(3)}
           >
             {hero.sub}

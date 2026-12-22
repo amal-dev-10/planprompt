@@ -1,11 +1,13 @@
 import type { CSSProperties } from "react";
 import type { PageContent, SectionKey } from "@/lib/tiers";
 import { Archetypes } from "./Archetypes";
+import { FoundersSection } from "./FoundersSection";
 import { Header } from "./Header";
 import { Hero } from "./Hero";
 import { RevealObserver } from "./motion";
 import { ResearchCallDialog } from "@/components/site/ResearchCallDialog";
 import { Resources } from "./Resources";
+import { SampleReportPreview } from "./SampleReportPreview";
 import { Showcase } from "./Showcase";
 import { TypePicker } from "./TypePicker";
 import {
@@ -45,6 +47,8 @@ export function LandingPage({ content }: { content: PageContent }) {
         {content.layout.map((key) => (
           <Section key={key} name={key} content={content} />
         ))}
+        <FoundersSection />
+        <SampleReportPreview />
         <Resources />
         <Cta content={content} />
       </main>

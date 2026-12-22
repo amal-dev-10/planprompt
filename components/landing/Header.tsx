@@ -37,7 +37,7 @@ export function Header({ active, current }: { active?: TierSlug | null; current?
     <StickyHeader>
       <div className="mx-auto flex h-18 max-w-6xl items-center justify-between gap-3 px-5 sm:gap-6">
         <Logo />
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
+        <nav className="hidden items-center gap-5 lg:flex xl:gap-7" aria-label="Main">
           {NAV.map((item) =>
             item.href.startsWith("/#") ? (
               // On the landing page, jump within the page instead of reloading it.
@@ -65,7 +65,7 @@ export function Header({ active, current }: { active?: TierSlug | null; current?
                 <span className="relative inline-flex size-2 rounded-full bg-gold" />
               </span>
               <span>
-                Personalise<span className="hidden lg:inline"> this page</span>
+                Personalise<span className="hidden xl:inline"> this page</span>
               </span>
             </OpenPickerButton>
           )}

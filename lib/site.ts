@@ -42,9 +42,11 @@ export function isProductId(value: unknown): value is ProductId {
 /** Main navigation, shown on every page. */
 export const NAV = [
   { href: "/#how-it-works", label: "How it works" },
+  { href: "/sample-report", label: "Sample report" },
   { href: "/research", label: "Research" },
   { href: "/events", label: "Events" },
   { href: "/research-call", label: "Research call" },
+  { href: "/about-us", label: "About" },
 ] as const;
 
 // ---------------------------------------------------------------------------

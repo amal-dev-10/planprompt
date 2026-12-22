@@ -160,6 +160,8 @@ export type PageContent = {
   hero: {
     eyebrow: string;
     headline: string;
+    /** Optional larger line between the headline and the paragraph */
+    lead?: string;
     sub: string;
     primaryCta: string;
     secondaryCta: string;
@@ -211,8 +213,9 @@ export const GENERAL: PageContent = {
   },
   hero: {
     eyebrow: "For Indian financial advisers",
-    headline: "Understand the person behind the risk score.",
-    sub: "Most advice starts with a risk number. PlanPrompt gives advisers a structured behavioural view of each client's risk, values, priorities and decision style first, so every recommendation starts with real understanding, not just a score.",
+    headline: "Behavioural finance for Indian advisers.",
+    lead: "Understand the person behind the risk score — before you recommend a single product.",
+    sub: "Most advice starts with a risk number. PlanPrompt gives advisers a structured behavioural view of each client's risk, values, priorities and decision style first — so every recommendation starts with real understanding, not just a score.",
     primaryCta: "Get started",
     secondaryCta: "Discover your financial personality",
       secondaryHref: QUIZ_URL,
@@ -369,8 +372,8 @@ export const TIERS: Record<TierSlug, PageContent> = {
       headline: "Move faster with clients without guessing what they can handle.",
       sub: "You spot opportunities early and like clients who can keep up. PlanPrompt shows you, in minutes, which clients are ready for a bolder idea and which need it framed differently.",
       primaryCta: "Get started free",
-      secondaryCta: "See a sample profile",
-      secondaryHref: "#sample",
+      secondaryCta: "See a sample report",
+      secondaryHref: "/sample-report",
       note: "Profiles ready as soon as your client finishes the assessment",
     },
     sampleClient: {
@@ -523,8 +526,8 @@ export const TIERS: Record<TierSlug, PageContent> = {
       headline: "Behavioural insight you can actually measure.",
       sub: "You want the method, not a marketing score. PlanPrompt scores each client across four behavioural dimensions and shows a transparent breakdown of every result.",
       primaryCta: "Explore the method",
-      secondaryCta: "See a sample profile",
-      secondaryHref: "#sample",
+      secondaryCta: "See a sample report",
+      secondaryHref: "/sample-report",
       note: "Every score traces back to the answers behind it",
     },
     sampleClient: {

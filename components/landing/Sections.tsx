@@ -204,6 +204,8 @@ const FOOTER_LINKS = [
     heading: "PlanPrompt",
     links: [
       { href: "/#how-it-works", label: "How it works" },
+      { href: "/sample-report", label: "Sample report" },
+      { href: "/about-us", label: "About us" },
       { href: "/#archetypes", label: "Archetypes" },
       { href: "/get-started", label: "Get started" },
     ],
