@@ -15,6 +15,7 @@ function valueOf(state: FormState, name: string) {
 
 /** An .ics file for "Add to calendar", built in the browser (times are IST). */
 function calendarHref(event: PlanPromptEvent) {
+  if (!event.start || !event.end) return undefined;
   const stamp = (local: string) => local.replace(/[-:]/g, "") + "00";
   const ics = [
     "BEGIN:VCALENDAR",
@@ -37,21 +38,24 @@ export function EventRegistration({ event }: { event: PlanPromptEvent }) {
   const [state, formAction, pending] = useActionState(registerForEvent.bind(null, event.slug), initial);
 
   if (state.ok) {
+    const calendar = calendarHref(event);
     return (
       <div aria-live="polite">
         <p className="text-sm font-semibold uppercase tracking-wider text-success">You&apos;re registered</p>
         <h2 className="mt-2 font-heading text-2xl font-medium text-ink">See you there</h2>
         <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-          The PlanPrompt team will send you the joining details before the event. Add it to your calendar now so it
-          doesn&apos;t slip.
+          The PlanPrompt team will send you the joining details before the event.
+          {calendar && " Add it to your calendar now so it doesn't slip."}
         </p>
-        <a
-          href={calendarHref(event)}
-          download={`${event.slug}.ics`}
-          className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand-deep px-6 py-3.5 font-semibold text-white shadow-sm transition hover:brightness-110"
-        >
-          Add to calendar
-        </a>
+        {calendar && (
+          <a
+            href={calendar}
+            download={`${event.slug}.ics`}
+            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand-deep px-6 py-3.5 font-semibold text-white shadow-sm transition hover:brightness-110"
+          >
+            Add to calendar
+          </a>
+        )}
       </div>
     );
   }

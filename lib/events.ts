@@ -2,9 +2,8 @@
  * Events and webinars. Each one gets a page at /events/<slug> with a
  * registration form.
  *
- * The entries below are SAMPLES so the pages can be reviewed. Replace them with
- * real events (and set `sample: false`) before launch. Pages show a "Sample"
- * badge on anything still marked as a sample.
+ * Entries with `sample: true` are only there so the pages can be reviewed, and
+ * show a "Sample" badge. Replace them with real events before launch.
  */
 
 export type EventFormat = "Webinar" | "In person" | "Workshop";
@@ -22,16 +21,29 @@ export type PlanPromptEvent = {
   timeLabel: string;
   /** "Online (Zoom)" or a city / venue */
   location: string;
-  /** For "Add to calendar": local IST start and end, "YYYY-MM-DDTHH:mm" */
-  start: string;
-  end: string;
+  /** For "Add to calendar" on upcoming events: local IST start and end, "YYYY-MM-DDTHH:mm" */
+  start?: string;
+  end?: string;
   overview: string[];
   agenda: string[];
   speakers: { name: string; role: string }[];
   /** For past events: link to a recording, if there is one */
   recordingUrl?: string;
   takeaways?: string[];
+  /** A question from the audience, and how we answered it */
+  audienceQuestion?: { question: string; answer: string[] };
+  /** In public/. The first one is also the picture on the event's card. */
+  photos?: { src: string; alt: string; width: number; height: number }[];
+  /** Closing thank-you note */
+  thanks?: string[];
 };
+
+const mumbai = (name: string, alt: string, width = 378, height = 417) => ({
+  src: `/events/mumbai-launch/${name}.jpg`,
+  alt,
+  width,
+  height,
+});
 
 export const EVENTS: PlanPromptEvent[] = [
   {
@@ -74,6 +86,45 @@ export const EVENTS: PlanPromptEvent[] = [
     ],
     agenda: ["Welcome and introductions", "Roundtable discussion", "Practical tools you can use next week", "Networking"],
     speakers: [{ name: "Speaker to be confirmed", role: "PlanPrompt" }],
+  },
+  {
+    slug: "mumbai-launch",
+    status: "past",
+    sample: false,
+    format: "In person",
+    title: "PlanPrompt launches in Mumbai",
+    summary: "A packed gathering of Mutual Fund Distributors, and the start of a conversation about how we understand investors.",
+    dateLabel: "Mon 30 Nov 2026",
+    timeLabel: "Evening",
+    location: "Zaika Crave Restaurant, Club Aquaria, Mumbai",
+    overview: [
+      "Mumbai, what an incredible beginning for PlanPrompt! 30 November 2026 was more than a product launch. It was the beginning of an important conversation about transforming how we understand investors.",
+      "We were delighted to introduce PlanPrompt to a packed gathering of Mutual Fund Distributors (MFDs) at Zaika Crave Restaurant, Club Aquaria, Mumbai.",
+    ],
+    agenda: [],
+    speakers: [],
+    audienceQuestion: {
+      question:
+        "How do we approach investor behaviour in India, where joint families and family-owned businesses often have multiple decision-makers involved in significant investments?",
+      answer: [
+        "In India, investment decisions are frequently family decisions. Different members bring different aspirations, risk perceptions and financial priorities. Understanding these perspectives, identifying key influencers and facilitating meaningful family conversations becomes essential.",
+        "Behavioural insights can help advisers navigate these dynamics more effectively. This is where behavioural finance can add a new dimension to financial advice.",
+      ],
+    },
+    photos: [
+      mumbai("audience", "A full room of distributors listening to a talk at the Mumbai launch", 420, 190),
+      mumbai("team", "Five members of the launch group standing together and smiling", 418, 180),
+      mumbai("speaker-1", "A speaker in a navy blazer raising one hand while talking to the room"),
+      mumbai("speaker-2", "A speaker in a maroon jacket presenting beside the lectern"),
+      mumbai("speaker-3", "A speaker in glasses and a dark suit smiling at the lectern"),
+      mumbai("speaker-4", "A speaker in a white shirt holding a microphone with both hands"),
+      mumbai("handshake", "Two guests shaking hands in front of a PlanPrompt banner"),
+      mumbai("panel", "Three people at the front of the room, one gesturing while speaking"),
+    ],
+    thanks: [
+      "A special thank you to Stuart Erskine and Paul Resnik, Co-founders of PlanPrompt, for their vision and commitment, and to Ritesh Sheth, whose support and efforts were instrumental in making this Mumbai launch happen.",
+      "Thank you to our speakers, partners, participants and the entire team for making the evening memorable. Mumbai is just the beginning!",
+    ],
   },
   {
     slug: "suitability-records-that-hold-up",

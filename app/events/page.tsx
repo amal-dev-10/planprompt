@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { EventCard } from "@/components/site/cards";
 import { EventUpdates } from "@/components/site/EventForms";
 import { PageHero, SiteShell } from "@/components/site/SiteShell";
-import { PAST_EVENTS, UPCOMING_EVENTS } from "@/lib/events";
+import { PAST_EVENTS, UPCOMING_EVENTS, type PlanPromptEvent } from "@/lib/events";
 
 export const metadata: Metadata = {
   title: "Events & webinars",
@@ -16,23 +16,22 @@ export default function EventsPage() {
         Short, practical sessions with the people behind PlanPrompt and the advisers using it. Free to attend.
       </PageHero>
 
-      <section className="bg-white py-16 md:py-20">
-        <div className="mx-auto max-w-6xl px-5">
-          <h2 className="font-heading text-2xl font-medium text-ink md:text-3xl" data-reveal>
-            Upcoming
-          </h2>
-          {UPCOMING_EVENTS.length > 0 ? (
-            <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {UPCOMING_EVENTS.map((e, i) => (
-                <div key={e.slug} data-reveal style={{ "--d": i * 2 } as React.CSSProperties}>
-                  <EventCard event={e} />
-                </div>
-              ))}
-            </div>
-          ) : (
-            <p className="mt-6 text-ink-muted">
-              No events are scheduled right now. Leave your email below and we&apos;ll tell you about the next one.
-            </p>
+      <section className="bg-paper-soft py-16 md:py-20">
+        <div className="mx-auto max-w-6xl space-y-16 px-5">
+          <EventGroup
+            id="upcoming"
+            title="Upcoming events"
+            intro="Save your place at the next session."
+            events={UPCOMING_EVENTS}
+            empty="No events are scheduled right now. Leave your email below and we'll tell you about the next one."
+          />
+          {PAST_EVENTS.length > 0 && (
+            <EventGroup
+              id="past"
+              title="Past events"
+              intro="Highlights, key takeaways and recordings where available."
+              events={PAST_EVENTS}
+            />
           )}
         </div>
       </section>
@@ -48,26 +47,41 @@ export default function EventsPage() {
           </div>
         </div>
       </section>
-
-      {PAST_EVENTS.length > 0 && (
-        <section id="past" className="scroll-mt-28 bg-paper-soft py-16 md:py-20">
-          <div className="mx-auto max-w-6xl px-5">
-            <h2 className="font-heading text-2xl font-medium text-ink md:text-3xl" data-reveal>
-              Past events
-            </h2>
-            <p className="mt-2 text-ink-muted" data-reveal>
-              Highlights, key takeaways and recordings where available.
-            </p>
-            <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {PAST_EVENTS.map((e, i) => (
-                <div key={e.slug} data-reveal style={{ "--d": i * 2 } as React.CSSProperties}>
-                  <EventCard event={e} />
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
     </SiteShell>
+  );
+}
+
+/** Upcoming and past events share one look, so they read as one programme. */
+function EventGroup({
+  id,
+  title,
+  intro,
+  events,
+  empty,
+}: {
+  id: string;
+  title: string;
+  intro: string;
+  events: PlanPromptEvent[];
+  empty?: string;
+}) {
+  return (
+    <div id={id} className="scroll-mt-32">
+      <h2 className="font-heading text-2xl font-medium text-ink md:text-3xl" data-reveal>
+        {title}
+      </h2>
+      <p className="mt-2 text-ink-muted" data-reveal>
+        {events.length > 0 ? intro : empty}
+      </p>
+      {events.length > 0 && (
+        <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {events.map((e, i) => (
+            <div key={e.slug} data-reveal style={{ "--d": i * 2 } as React.CSSProperties}>
+              <EventCard event={e} cover />
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
