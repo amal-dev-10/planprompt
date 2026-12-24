@@ -49,7 +49,7 @@ export function Problem() {
       <div className="mx-auto max-w-6xl px-5">
         <SectionIntro eyebrow="The problem" heading="A risk score tells you how much risk. Not why.">
           Two clients with the same score can want completely different things
-          from their money, and react in opposite ways when the Sensex falls 10%.
+          from their money, and react in opposite ways when the Sensex falls 20%.
           Watch what the score leaves out.
         </SectionIntro>
         <div className="mt-12" data-reveal style={d(2)}>
@@ -80,17 +80,17 @@ export function HowItWorks() {
   return (
     <section id="how-it-works" className="scroll-mt-32 bg-white py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5">
-        <SectionIntro eyebrow="How it works" heading="From first meeting to clear profile in three steps" />
+        <SectionIntro eyebrow="How it works" heading="From assessment to clear record in four steps" />
         <div className="relative mt-14">
           {/* Track line that draws itself across the steps */}
-          <div aria-hidden="true" className="absolute inset-x-0 top-6 hidden h-0.5 bg-line md:block" />
+          <div aria-hidden="true" className="absolute inset-x-0 top-6 hidden h-0.5 bg-line lg:block" />
           <div
             aria-hidden="true"
             data-reveal="draw"
-            className="absolute inset-x-0 top-6 hidden h-0.5 bg-(--tier-accent) md:block"
+            className="absolute inset-x-0 top-6 hidden h-0.5 bg-(--tier-accent) lg:block"
             style={d(2)}
           />
-          <ol className="grid gap-10 md:grid-cols-3">
+          <ol className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
             {STEPS.map((s, i) => (
               <li key={s.title} data-reveal style={d(2 + i * 3)}>
                 <div className="group">

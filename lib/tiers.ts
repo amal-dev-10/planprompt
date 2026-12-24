@@ -161,6 +161,7 @@ export type PageContent = {
   };
   hero: {
     eyebrow: string;
+    /** On the general page, "\n" marks the line break: its intro animates line by line. */
     headline: string;
     /** Optional larger line between the headline and the paragraph */
     lead?: string;
@@ -223,7 +224,7 @@ export const GENERAL: PageContent = {
   },
   hero: {
     eyebrow: "For Indian financial advisers",
-    headline: "Behavioural finance for Indian advisers.",
+    headline: "Behavioural finance\nfor Indian advisers.",
     lead: "Understand the person behind the risk score — before you recommend a single product.",
     sub: "Most advice starts with a risk number. PlanPrompt gives advisers a structured behavioural view of each client's risk, values, priorities and decision style first — so every recommendation starts with real understanding, not just a score.",
     primaryCta: "See a sample report",
@@ -643,15 +644,19 @@ export const DIMENSIONS: {
 export const STEPS = [
   {
     title: "Send the assessment",
-    body: "Your client completes a short behavioural questionnaire on their phone. It takes about 7 minutes.",
+    body: "Share a link by WhatsApp or email. Your client completes it on their own phone, in minutes.",
   },
   {
     title: "Get the profile",
-    body: "PlanPrompt maps them to one of 16 financial archetypes and scores all four dimensions.",
+    body: "Risk level, financial personality and priorities land in your dashboard.",
   },
   {
-    title: "Advise with context",
-    body: "Use the talking points and flags in the profile when you recommend, review and rebalance.",
+    title: "Have a better meeting",
+    body: "Walk in already understanding your client. The advice feels personal, not generic.",
+  },
+  {
+    title: "Keep a clear assessment record",
+    body: "Assessments are dated, stored and available for reporting, supporting your suitability and client documentation processes.",
   },
 ] as const;
 
@@ -660,26 +665,28 @@ export const SAME_SCORE_DEMO = {
   score: 62,
   clients: [
     {
-      name: "Rahul, 36",
+      name: "Rahul",
+      age: 36,
       archetype: "Opportunistic Strategist",
       traits: [
         { label: "Core value", value: "Building wealth quickly" },
         { label: "Top priority", value: "Starting a business in 3 years" },
         { label: "Decision style", value: "Fast, acts on peer tips" },
-        { label: "If markets fall 10%", value: "Wants to buy more" },
+        { label: "If markets fall 20%", value: "Wants to buy more" },
       ],
       /** Which way they move when markets fall: drives the arrow in the demo */
       reaction: "up",
       advice: "Agree guardrails before adding equity.",
     },
     {
-      name: "Fatima, 36",
+      name: "Rohith",
+      age: 36,
       archetype: "Focused Guardian",
       traits: [
-        { label: "Core value", value: "Security for her parents" },
+        { label: "Core value", value: "Security for his parents" },
         { label: "Top priority", value: "Parents' medical fund" },
         { label: "Decision style", value: "Slow, consults family" },
-        { label: "If markets fall 10%", value: "Wants to sell everything" },
+        { label: "If markets fall 20%", value: "Wants to sell everything" },
       ],
       reaction: "down",
       advice: "Build a safety buffer before growth assets.",
@@ -689,11 +696,11 @@ export const SAME_SCORE_DEMO = {
 
 /** The guess-first card in the general hero. Uses the two SAME_SCORE_DEMO clients. */
 export const HERO_CHALLENGE = {
-  setup: "Imagine markets fall 10% today.",
+  setup: "Imagine markets fall 20% today.",
   question: "Who wants to sell everything?",
-  prompt: "Same age. Same risk score. Take a guess.",
+  prompt: "Same age. Same risk score. Pick one.",
   right: "You got it, but not from the score.",
-  wrong: "It's Fatima. The score couldn't tell you.",
+  wrong: "It's Rohith. The score couldn't tell you.",
   next: "See what the score missed",
 } as const;
 

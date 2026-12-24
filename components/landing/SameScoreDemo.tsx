@@ -20,7 +20,7 @@ const STEPS = [
   { label: "Values", caption: () => "Values: what their money is really for." },
   { label: "Priorities", caption: () => "Priorities: which goal wins when goals compete." },
   { label: "Decision style", caption: () => "Decision style: how they make up their minds." },
-  { label: "Under pressure", caption: () => "Under pressure: what they do when markets fall 10%." },
+  { label: "Under pressure", caption: () => "Under pressure: what they do when markets fall 20%." },
   { label: "Advice", caption: () => "Same score. Completely different advice." },
 ] as const;
 
@@ -184,7 +184,10 @@ function ClientCard({ client: c, score, shown, order }: { client: Client; score:
       }`}
     >
       <div className="flex flex-col items-start gap-1 sm:flex-row sm:justify-between sm:gap-3">
-        <h3 className="text-base font-semibold text-ink sm:text-lg">{c.name}</h3>
+        <div>
+          <h3 className="text-base font-semibold text-ink sm:text-lg">{c.name}</h3>
+          <p className="text-xs text-ink-muted sm:text-sm">Age {c.age}</p>
+        </div>
         <span
           className={`rounded-full bg-(--tier-tint) px-2 py-0.5 text-[10px] leading-tight font-semibold sm:px-3 sm:py-1 sm:text-xs text-(--tier-accent-ink) transition-all duration-500 ${
             whole ? "scale-100 opacity-100" : "scale-90 opacity-0 blur-sm"

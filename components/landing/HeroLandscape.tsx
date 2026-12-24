@@ -6,8 +6,22 @@ import { usePrefersReducedMotion } from "./motion";
 /** Fired by the hero challenge when the visitor guesses: the landscape falls, then settles. */
 export const MARKET_FALL_EVENT = "pp:market-fall";
 
-/** Heather, from the brand palette. One flat colour: no gradients, and no red outside status. */
+/** Heather, from the brand palette. No gradients, and no red outside status. */
 const LINE_COLOR = "#dfd3e6";
+/** Brand gold, for the small lights that run along the ridges. */
+const LIGHT_COLOR = "#cd8f26";
+/** `row`: 0 is the far ridge, 1 the nearest. `every`: seconds per lap. `offset`: where in the lap it starts. */
+const LIGHTS = [
+  { row: 0.4, every: 11, offset: 0.55 },
+  { row: 0.56, every: 9, offset: 0.1 },
+  { row: 0.7, every: 7.5, offset: 0.75 },
+  { row: 0.82, every: 8.5, offset: 0.35 },
+  { row: 0.93, every: 6.5, offset: 0 },
+];
+/** Length of a light's tail, as a share of the width. */
+const TAIL = 0.16;
+/** When the waves start to rise, in seconds: just before the title moves (--move in globals.css). */
+const RISE_AT = 1.2;
 /** Seconds from the start of a fall until the surface is calm again. */
 const FALL_SECONDS = 5;
 
@@ -17,6 +31,17 @@ function fallAt(s: number) {
   if (s < 0.45) return (s / 0.45) ** 2;
   const r = s - 0.45;
   return Math.exp(-r * 1.1) * Math.cos(r * 1.6);
+}
+
+/**
+ * How much of its full height the surface has, `s` seconds into the page. It starts
+ * flat, then a swell sweeps from right to left with the title, overshoots and settles.
+ * `across` is 0 at the left edge and 1 at the right.
+ */
+function riseAt(across: number, s: number) {
+  const r = s - RISE_AT - (1 - across) * 0.7;
+  if (r <= 0) return 0;
+  return 1 - Math.exp(-r * 2) * Math.cos(r * 3.5);
 }
 
 /** Surface height at a point. `fall` tips the right side down, like a chart line, and roughens it. */
@@ -32,7 +57,8 @@ function heightAt(x: number, z: number, t: number, fall: number) {
 
 /**
  * The general hero's background: a wireframe surface in perspective, drawn on a
- * plain 2D canvas (no 3D library). Decorative only. It stops while off screen,
+ * plain 2D canvas (no 3D library). It rises as the title moves into place, and
+ * small gold lights run along its ridges. Decorative only. It stops while off screen,
  * draws less on phones, and is a still picture with reduced motion.
  */
 export function HeroLandscape() {
@@ -51,6 +77,7 @@ export function HeroLandscape() {
     let onScreen = true;
     let lastDraw = 0;
     let fellAt = -Infinity;
+    const startedAt = performance.now();
     // Where the camera is, and where the mouse wants it (-1 to 1)
     let camera = 0;
     let cameraTarget = 0;
@@ -68,7 +95,12 @@ export function HeroLandscape() {
       const horizon = height * 0.36;
       const depth = height * 0.66;
       const px = (x: number, z: number) => width / 2 + (x / z) * scale - (camera * 26) / z;
-      const py = (x: number, z: number) => horizon + ((1 - heightAt(x, z, t, fall)) * depth) / z;
+      const since = reduced ? Infinity : (now - startedAt) / 1000;
+      const rising = since < 6;
+      const py = (x: number, z: number) => {
+        const rise = rising ? riseAt(Math.min(1, Math.max(0, px(x, z) / width)), since) : 1;
+        return horizon + ((1 - heightAt(x, z, t, fall) * rise) * depth) / z;
+      };
       // Rows bunch up towards the horizon, as they would in perspective.
       const zAt = (i: number) => 0.95 + 5.5 * (1 - i / (rows - 1)) ** 1.6;
 
@@ -116,8 +148,43 @@ export function HeroLandscape() {
         ctx.globalAlpha = 0.08 + 0.34 * near;
         ctx.lineWidth = 0.6 + 0.9 * near;
         ctx.stroke(ridge);
+
+        // Drawn with their own ridge, so nearer hills hide them.
+        if (since > RISE_AT + 0.6 && !reduced) {
+          for (const light of LIGHTS) {
+            // Single-column layout: the far ridges sit right behind the text.
+            if (width < 1024 && light.row < 0.65) continue;
+            if (Math.round(light.row * (rows - 1)) === i) drawLight(light, z, since - RISE_AT - 0.6);
+          }
+        }
       }
       ctx.globalAlpha = 1;
+
+      /** A gold light with a fading tail, running left to right along the ridge at depth `z`. */
+      function drawLight(light: (typeof LIGHTS)[number], z: number, s: number) {
+        if (!ctx) return;
+        const head = ((s / light.every + light.offset) % 1) * (1 + TAIL);
+        const at = (u: number) => (-edge + 2 * edge * u) * z;
+        const parts = 14;
+        const fadeIn = Math.min(1, s / 0.8);
+        ctx.strokeStyle = LIGHT_COLOR;
+        ctx.lineWidth = 1 + 1.2 * light.row;
+        for (let p = 0; p < parts; p++) {
+          const a = at(head - TAIL * (1 - p / parts));
+          const b = at(head - TAIL * (1 - (p + 1) / parts));
+          ctx.globalAlpha = fadeIn * ((p + 1) / parts) ** 2;
+          ctx.beginPath();
+          ctx.moveTo(px(a, z), py(a, z));
+          ctx.lineTo(px(b, z), py(b, z));
+          ctx.stroke();
+        }
+        ctx.globalAlpha = fadeIn;
+        ctx.fillStyle = LIGHT_COLOR;
+        ctx.beginPath();
+        ctx.arc(px(at(head), z), py(at(head), z), 1.2 + 1.6 * light.row, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = LINE_COLOR;
+      }
     }
 
     function resize() {

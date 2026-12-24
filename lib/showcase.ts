@@ -112,7 +112,7 @@ export const PLANNER_FILE = {
 
 export type Readiness = "ready" | "frame" | "not-now";
 
-export const ADVENTURER_CLIENTS = ["Karan, 34", "Fatima, 36", "Rahul, 36", "Meera, 38", "Vikram, 47", "Suresh, 56"] as const;
+export const ADVENTURER_CLIENTS = ["Karan, 34", "Rohith, 36", "Rahul, 36", "Meera, 38", "Vikram, 47", "Suresh, 56"] as const;
 
 export const ADVENTURER_IDEAS: {
   idea: string;
@@ -144,7 +144,7 @@ export const ADVENTURER_IDEAS: {
     idea: "Balanced advantage fund",
     verdicts: [
       { readiness: "frame", why: "May find it too slow" },
-      { readiness: "ready", why: "Lower swings suit her" },
+      { readiness: "ready", why: "Lower swings suit him" },
       { readiness: "frame", why: "Pitch it as a base, not the bet" },
       { readiness: "ready", why: "Fits joint home goal" },
       { readiness: "ready", why: "Clear rules appeal" },

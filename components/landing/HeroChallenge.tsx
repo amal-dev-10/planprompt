@@ -1,12 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { HERO_CHALLENGE, SAME_SCORE_DEMO } from "@/lib/tiers";
 import { MARKET_FALL_EVENT } from "./HeroLandscape";
 
 const { score, clients } = SAME_SCORE_DEMO;
 const answer = clients.findIndex((c) => c.reaction === "down");
-const firstName = (name: string) => name.split(",")[0];
 
 /**
  * The hook in the general hero: two clients who look identical on paper, and one
@@ -49,7 +48,7 @@ export function HeroChallenge() {
         </svg>
       </div>
 
-      <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-4">
+      <div className="guess-cards mt-5 grid grid-cols-2 gap-3 sm:gap-4">
         {clients.map((c, i) => {
           const sells = c.reaction === "down";
           return (
@@ -63,13 +62,16 @@ export function HeroChallenge() {
                   type="button"
                   onClick={() => makeGuess(i)}
                   inert={revealed}
-                  className="group flex flex-col items-center justify-center rounded-xl border-2 border-line bg-paper-soft px-3 py-5 text-center transition-colors [grid-area:1/1] backface-hidden hover:border-brand hover:bg-lavender"
+                  style={{ "--i": i } as CSSProperties}
+                  className="guess-card group flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-line bg-paper-soft px-3 py-5 text-center transition-colors [grid-area:1/1] backface-hidden hover:border-brand hover:bg-lavender focus-visible:border-brand focus-visible:bg-lavender"
                 >
                   <span className="font-semibold">{c.name}</span>
+                  <span className="mt-0.5 text-xs text-ink-muted">Age {c.age}</span>
                   <span className="mt-2 font-heading text-5xl leading-none font-medium">{score}</span>
                   <span className="mt-1 text-xs text-ink-muted">risk score</span>
-                  <span className="mt-4 rounded-full bg-brand-deep px-4 py-1.5 text-sm font-semibold text-white transition group-hover:brightness-110">
-                    It&apos;s {firstName(c.name)}
+                  <span className="guess-cta mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-brand-deep px-2 py-2.5 text-sm font-semibold text-white shadow-md shadow-brand-deep/30 transition group-hover:bg-brand">
+                    Pick {c.name}
+                    <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-0.5">→</span>
                   </span>
                 </button>
 
@@ -80,7 +82,9 @@ export function HeroChallenge() {
                     sells ? "border-gold-deep/50 bg-gold-tint" : "border-brand/40 bg-lavender"
                   }`}
                 >
-                  <span className="text-sm font-semibold">{c.name}</span>
+                  <span className="text-sm font-semibold">
+                    {c.name} <span className="text-xs font-normal text-ink-muted">Age {c.age}</span>
+                  </span>
                   <span className={`mt-1 font-heading text-lg leading-tight font-medium sm:text-xl ${sells ? "text-gold-ink" : "text-brand-deep"}`}>
                     {c.traits[3].value}
                   </span>

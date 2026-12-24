@@ -92,7 +92,7 @@ export default function GetStartedPage() {
           {
             eyebrow: "See it first",
             title: "How PlanPrompt works",
-            body: "Three steps from first meeting to a clear client profile.",
+            body: "Four steps, from sending the assessment to keeping a clear record.",
             href: "/#how-it-works",
             cta: "See how it works",
           },

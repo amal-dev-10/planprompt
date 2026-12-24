@@ -143,6 +143,60 @@ body {
 /* Hero challenge: the falling market line draws itself. */
 @keyframes market-fall { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .market-fall { stroke-dasharray: 1; animation: market-fall 1.4s 0.9s cubic-bezier(0.4, 0, 0.6, 1) both; }
+/* The two guess cards take turns glowing, so it's clear they can be clicked. Stops on hover or focus. */
+@keyframes guess-glow {
+  0%, 50%, 100% { border-color: var(--line); box-shadow: 0 0 0 0 rgb(123 63 160 / 0); }
+  25% { border-color: var(--brand); box-shadow: 0 0 0 5px rgb(123 63 160 / 0.2); }
+}
+@keyframes guess-press {
+  0%, 50%, 100% { transform: scale(1); }
+  25% { transform: scale(1.06); }
+}
+.guess-card { animation: guess-glow 3.2s calc(var(--i, 0) * 1.6s + 2s) ease-in-out infinite; }
+.guess-card .guess-cta { animation: guess-press 3.2s calc(var(--i, 0) * 1.6s + 2s) ease-in-out infinite; }
+.guess-cards:is(:hover, :focus-within) :is(.guess-card, .guess-cta),
+.guess-card[inert],
+.guess-card[inert] .guess-cta { animation: none; }
+/*
+ * General hero intro. The title appears word by word, alone in the centre, and a
+ * gold line draws under it. Then each line moves to its place on the left, and
+ * the rest follows. --move is when the title moves; --intro is when the rest appears.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-intro {
+    --move: 1.45s;
+    --intro: 2.05s;
+    --glide: cubic-bezier(0.7, 0, 0.15, 1);
+    /* From the title's resting place down to the middle of the visible hero. */
+    --title-drop: max(0px, 50svh - 182px);
+    --title-scale: 1;
+  }
+  /* Lets the lines measure the row (cqw), to centre themselves in it. */
+  .hero-intro .hero-grid { container-type: inline-size; }
+  .hero-intro .hero-title { transform-origin: 50cqw 50%; animation: title-settle 1.05s var(--move) var(--glide) both; }
+  .hero-intro .title-line { animation: title-left 1.05s calc(var(--move) + var(--i) * 30ms) var(--glide) both; }
+  .hero-intro .title-word { animation: title-word 0.7s calc(var(--i) * 75ms + 120ms) cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .hero-intro .title-rule { animation: grow-x 0.6s 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+  .hero-intro .enter { animation-duration: 0.75s; animation-delay: calc(var(--intro) + var(--i, 0) * 80ms - 240ms); }
+  /* The waves start faintly behind the title; HeroLandscape.tsx makes them rise as it moves. */
+  .hero-intro .hero-landscape { animation-duration: 1.2s; animation-delay: 0.2s; }
+  .hero-intro .market-fall { animation-duration: 1s; animation-delay: calc(var(--intro) + 0.4s); }
+  .hero-intro :is(.guess-card, .guess-cta) { animation-delay: calc(var(--intro) + var(--i, 0) * 1.6s + 1.4s); }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 48rem) {
+  .hero-intro { --title-drop: max(0px, 50svh - 244px); }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
+  .hero-intro { --title-drop: max(0px, 50svh - 225px); --title-scale: 1.15; }
+  /* The card comes in from the right as the title moves left. */
+  .hero-intro .hero-visual { animation-name: card-in; animation-duration: 0.9s; }
+}
+@keyframes title-word { from { opacity: 0; filter: blur(8px); transform: translateY(0.5em); } }
+@keyframes title-settle { from { transform: translateY(var(--title-drop)) scale(var(--title-scale)); } }
+/* Half the row, less half the line: the line's centre sits on the row's centre. */
+@keyframes title-left { from { transform: translateX(calc(50cqw - 50%)); } }
+@keyframes card-in { from { opacity: 0; transform: translateX(72px); } }
 .quiz-pop { animation: quiz-pop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .quiz-dialog::backdrop { animation: backdrop-in 0.4s ease both; }
 @keyframes backdrop-in { from { opacity: 0; } }

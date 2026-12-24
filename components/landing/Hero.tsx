@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
+import { Fragment, type CSSProperties } from "react";
 import { ABOUT_URL } from "@/lib/about";
 import { SIGNUP_URL, type PageContent } from "@/lib/tiers";
 import { DataCard, FamilyCard, FileCard, SignalCard } from "./HeroVisuals";
@@ -23,7 +23,7 @@ export function Hero({ content }: { content: PageContent }) {
 
   return (
     <section
-      className="relative isolate overflow-hidden bg-(--hero-bg) text-(--hero-fg)"
+      className={`relative isolate overflow-hidden bg-(--hero-bg) text-(--hero-fg) ${challenge ? "hero-intro" : ""}`}
       style={{
         backgroundImage: PATTERNS[theme.heroPattern],
         backgroundSize: theme.heroPattern === "grid" ? "32px 32px" : undefined,
@@ -33,24 +33,30 @@ export function Hero({ content }: { content: PageContent }) {
         {challenge && <HeroLandscape />}
       </div>
 
-      <div className="mx-auto grid max-w-6xl gap-x-12 px-5 py-14 md:py-24 lg:grid-cols-[1.1fr_0.9fr]">
+      <div className="hero-grid mx-auto grid max-w-6xl gap-x-12 px-5 py-14 md:py-24 lg:grid-cols-[1.1fr_0.9fr]">
         {/* Two text blocks, so on phones the challenge can sit between them. */}
         <div className="lg:self-end">
-          <p
-            className={`enter text-xs font-semibold uppercase tracking-[0.2em] ${dark ? "text-gold" : "text-gold-ink"}`}
-            style={step(0)}
-          >
-            {hero.eyebrow}
-          </p>
-          <h1
-            className="enter mt-5 font-heading text-4xl leading-[1.1] font-medium md:text-[56px]"
-            style={step(1)}
-          >
-            {hero.headline}
-          </h1>
-          <div className="enter mt-6" style={step(2)}>
-            <div className={`grow-x h-0.5 w-24 [animation-delay:600ms] ${dark ? "bg-gold" : "bg-gold-deep"}`} />
-          </div>
+          {challenge ? (
+            <IntroTitle eyebrow={hero.eyebrow} headline={hero.headline} />
+          ) : (
+            <>
+              <p
+                className={`enter text-xs font-semibold uppercase tracking-[0.2em] ${dark ? "text-gold" : "text-gold-ink"}`}
+                style={step(0)}
+              >
+                {hero.eyebrow}
+              </p>
+              <h1
+                className="enter mt-5 font-heading text-4xl leading-[1.1] font-medium md:text-[56px]"
+                style={step(1)}
+              >
+                {hero.headline}
+              </h1>
+              <div className="enter mt-6" style={step(2)}>
+                <div className={`grow-x h-0.5 w-24 [animation-delay:600ms] ${dark ? "bg-gold" : "bg-gold-deep"}`} />
+              </div>
+            </>
+          )}
           {hero.lead && (
             <p className="enter mt-6 max-w-xl font-heading text-xl leading-snug font-medium md:text-2xl" style={step(3)}>
               {hero.lead}
@@ -107,7 +113,7 @@ export function Hero({ content }: { content: PageContent }) {
           )}
         </div>
         <div
-          className={`enter lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:self-center ${challenge ? "row-start-2 mt-8" : "mt-12"}`}
+          className={`enter hero-visual lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:self-center ${challenge ? "row-start-2 mt-8" : "mt-12"}`}
           style={step(3)}
         >
           {challenge ? (
@@ -118,6 +124,38 @@ export function Hero({ content }: { content: PageContent }) {
         </div>
       </div>
     </section>
+  );
+}
+
+/**
+ * The general page's title. It opens alone in the centre of the hero, word by
+ * word, then each line moves to its place on the left (.hero-intro in globals.css).
+ */
+function IntroTitle({ eyebrow, headline }: { eyebrow: string; headline: string }) {
+  const lines = headline.split("\n").map((line) => line.split(" "));
+  return (
+    <div className="hero-title">
+      <p className="title-line w-fit text-xs font-semibold uppercase tracking-[0.2em] text-gold" style={step(0)}>
+        <span className="title-word inline-block" style={step(0)}>{eyebrow}</span>
+      </p>
+      <h1 className="mt-5 font-heading text-4xl leading-[1.1] font-medium md:text-[56px]">
+        {lines.map((words, l) => {
+          const before = lines.slice(0, l).flat().length;
+          return (
+            <span key={l} className="title-line block w-fit" style={step(l + 1)}>
+              {words.map((word, w) => (
+                <Fragment key={w}>
+                  <span className="title-word inline-block" style={step(before + w + 2)}>{word}</span>{" "}
+                </Fragment>
+              ))}
+            </span>
+          );
+        })}
+      </h1>
+      <div className="title-line mt-6 w-fit" style={step(lines.length + 1)}>
+        <div className="title-rule h-0.5 w-24 bg-gold" />
+      </div>
+    </div>
   );
 }
 

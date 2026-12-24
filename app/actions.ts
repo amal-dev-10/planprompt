@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { getEvent } from "@/lib/events";
 import { recordLead } from "@/lib/leads";
 import { getPaper, READER_COOKIE } from "@/lib/research";
+import { bookCall } from "@/lib/researchCalls";
 import { isProductId, isRole } from "@/lib/site";
 
 export type FormState = {
@@ -13,6 +14,10 @@ export type FormState = {
   message?: string;
   /** What the visitor typed, sent back on errors so the form can be refilled */
   values?: Record<string, string | string[]>;
+  /** Research calls only: the call that was booked on the calendar */
+  booking?: { when: string; meetLink?: string };
+  /** Research calls only: why a live booking didn't go through */
+  problem?: "taken" | "calendar";
 };
 
 /** Text fields to refill after an error (never the hidden spam field). */
@@ -148,33 +153,53 @@ export async function sendEnquiry(_prev: FormState, form: FormData): Promise<For
 }
 
 /**
- * Research call request. With a booking link configured, this records who is
- * booking before the calendar is shown; without one, it also carries the
- * preferred day and time window for the team to confirm.
+ * Research call booking. With live times (mode "calendar") this books the chosen
+ * slot on Google Calendar; otherwise it carries a preferred day and time window
+ * for the team to confirm.
  */
 export async function requestResearchCall(_prev: FormState, form: FormData): Promise<FormState> {
   if (isBot(form)) return { ok: true };
 
   const { contact, errors } = readContact(form);
+  const live = text(form, "mode") === "calendar";
+  const start = text(form, "start", 40);
   const day = text(form, "day", 40);
   const timeWindow = text(form, "window", 40);
-  if (text(form, "mode") === "request") {
+  const note = text(form, "note", 1000);
+  if (live) {
+    if (!start) errors.start = "Please choose a time.";
+  } else {
     if (!day) errors.day = "Please choose a day.";
     if (!timeWindow) errors.window = "Please choose a time.";
   }
   if (Object.keys(errors).length) return { ok: false, errors, values: echo(form) };
+
+  let booking: FormState["booking"];
+  if (live) {
+    try {
+      const result = await bookCall(start, { ...contact, note });
+      if (result.status === "taken") return { ok: false, problem: "taken", values: echo(form) };
+      booking = { when: result.when, meetLink: result.meetLink };
+    } catch (err) {
+      console.error("[calendar]", err);
+      return { ok: false, problem: "calendar", values: echo(form) };
+    }
+  }
 
   try {
     await recordLead({
       source: "research-call",
       ref: text(form, "from", 60) || "research-call",
       ...contact,
-      details: { day, window: timeWindow, phone: text(form, "phone", 30), note: text(form, "note", 1000) },
+      details: booking
+        ? { booked: booking.when, start, note }
+        : { day, window: timeWindow, phone: text(form, "phone", 30), note },
     });
   } catch (err) {
     console.error(err);
-    return FAILED;
+    // The call is already on the calendar, so the visitor's booking stands.
+    if (!booking) return { ...FAILED, values: echo(form) };
   }
-  // Sent back so the confirmation can name the time and the calendar can be prefilled.
-  return { ok: true, values: echo(form) };
+  // Sent back so the confirmation can name the time.
+  return { ok: true, booking, values: echo(form) };
 }

@@ -2,6 +2,7 @@
  * Site-wide content shared by the Research, Events and Get Started pages.
  * Edit copy here; components never hard-code it.
  */
+import type { Schedule } from "./researchCallSlots";
 
 /** Self-serve sign-up in the PlanPrompt app (the "Start now" path on Get Started). */
 export const APP_SIGNUP_URL = "https://app.planprompt.ai/sign-up";
@@ -56,11 +57,19 @@ export const NAV = [
 // ---------------------------------------------------------------------------
 
 /**
- * Paste a Calendly or Cal.com booking link here (e.g. "https://cal.com/planprompt/research-call")
- * and the pop-up and /research-call page show live availability after the visitor's details.
- * While it's empty, visitors pick a preferred day and time and the team confirms by email.
+ * When research calls can be booked. Times already busy on the host's Google
+ * Calendar are taken out automatically. Setup: docs/google-calendar-setup.md
  */
-export const RESEARCH_CALL_BOOKING_URL = "";
+export const RESEARCH_CALL_SCHEDULE: Schedule = {
+  timeZone: "Asia/Kolkata",
+  timeZoneLabel: "IST",
+  weekdays: [1, 2, 3, 4, 5],
+  opens: "10:00",
+  closes: "18:00",
+  callMinutes: 30,
+  noticeHours: 12,
+  daysAhead: 14,
+};
 
 export const RESEARCH_CALL = {
   duration: "20–30 minutes",
@@ -71,7 +80,7 @@ export const RESEARCH_CALL = {
     { title: "Client relationships", body: "How trust is built and kept, especially when markets fall." },
     { title: "Adviser experience", body: "Your day-to-day: onboarding, reviews, documentation and the tools you use." },
   ],
-  /** Time windows offered when there's no booking link yet (IST) */
+  /** Time windows offered when live times aren't available (IST) */
   windows: ["10 am – 12 pm", "12 – 2 pm", "2 – 4 pm", "4 – 6 pm"],
   faqs: [
     {

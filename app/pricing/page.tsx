@@ -138,7 +138,7 @@ export default function PricingPage() {
           },
           {
             eyebrow: "How it works",
-            title: "Three steps to a client profile",
+            title: "Four steps, from assessment to record",
             body: "From first meeting to a clear picture of how your client decides.",
             href: "/#how-it-works",
             cta: "See how it works",
