@@ -29,7 +29,7 @@ export function Header({ active, current }: { active?: TierSlug | null; current?
     <StickyHeader>
       <div className="mx-auto flex h-18 max-w-6xl items-center justify-between gap-3 px-5 sm:gap-6">
         <Logo />
-        <nav className="hidden items-center gap-8 lg:flex" aria-label="Main">
+        <nav className="hidden items-center gap-4 lg:flex xl:gap-8" aria-label="Main">
           {NAV.map((item) =>
             item.href.startsWith("/#") ? (
               // On the landing page, jump within the page instead of reloading it.

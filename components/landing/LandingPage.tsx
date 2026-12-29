@@ -13,11 +13,12 @@ import { TypePicker } from "./TypePicker";
 import {
   Cta,
   Dimensions,
+  Faq,
   Footer,
   ForYou,
   HowItWorks,
   Problem,
-  Testimonial,
+  Testimonials,
 } from "./Sections";
 
 /** CSS variables for a page's colour theme, applied on the page wrapper. */
@@ -50,6 +51,7 @@ export function LandingPage({ content }: { content: PageContent }) {
         <FoundersSection />
         <SampleReportPreview />
         <Resources />
+        <Faq />
         <Cta content={content} />
       </main>
       <Footer />
@@ -76,6 +78,6 @@ function Section({ name, content }: { name: SectionKey; content: PageContent }) 
     case "archetypes":
       return <Archetypes active={content.slug} />;
     case "testimonial":
-      return <Testimonial content={content} />;
+      return <Testimonials />;
   }
 }

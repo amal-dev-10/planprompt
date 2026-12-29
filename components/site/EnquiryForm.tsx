@@ -6,7 +6,7 @@ import { PRODUCTS } from "@/lib/site";
 import { Field, FormMessage, Honeypot, inputClass, PrivacyNote, RoleField, SelectField, SubmitButton, TextField } from "./fields";
 
 const initial: FormState = { ok: false };
-const TEAM_SIZES = ["Just me", "2–5 advisers", "6–20 advisers", "21–100 advisers", "100+ advisers"] as const;
+const TEAM_SIZES = ["Just me", "2–5 professionals", "6–20 professionals", "21–100 professionals", "100+ professionals"] as const;
 const CLIENT_COUNTS = ["Under 100", "100–500", "500–2,000", "2,000+"] as const;
 
 /** "Talk to our team": which assessments, a few practice details, and how to reach them. */

@@ -126,7 +126,7 @@ export function DimensionExplorer() {
           </p>
           <div className="mt-8 rounded-2xl bg-white/[0.06] p-5 ring-1 ring-white/10">
             <p className="text-xs font-semibold uppercase tracking-wider text-heather">
-              What you see as the adviser
+              What you see as the financial professional
             </p>
             <Visual visual={d.visual} />
             <p className="mt-5 text-sm text-heather">{d.visual.caption}</p>

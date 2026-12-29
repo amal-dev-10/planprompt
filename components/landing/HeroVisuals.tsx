@@ -206,7 +206,7 @@ export function FamilyCard({ content }: { content: PageContent }) {
         <span className="font-medium">{c.decisionStyle}</span>
       </div>
       <div className="enter mt-4 rounded-xl bg-(--tier-tint) p-4" style={step(9)}>
-        <p className="text-xs font-semibold uppercase tracking-wider text-(--tier-accent-ink)">Adviser note</p>
+        <p className="text-xs font-semibold uppercase tracking-wider text-(--tier-accent-ink)">Financial professional note</p>
         <p className="mt-1 text-sm leading-relaxed">{c.adviserNote}</p>
       </div>
     </Card>

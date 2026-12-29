@@ -8,7 +8,7 @@ import type { Schedule } from "./researchCallSlots";
 export const APP_SIGNUP_URL = "https://app.planprompt.ai/sign-up";
 
 /** Who is filling in a form. Used by every lead form so the team can segment. */
-export const ROLES = ["Adviser", "Distributor", "Platform", "Institution", "Academic"] as const;
+export const ROLES = ["Financial professional", "Distributor", "Platform", "Institution", "Academic"] as const;
 export type Role = (typeof ROLES)[number];
 
 export function isRole(value: unknown): value is Role {
@@ -46,6 +46,7 @@ export function isProductId(value: unknown): value is ProductId {
  */
 export const NAV = [
   { href: "/#how-it-works", label: "How it works" },
+  { href: "/advisers-mfds", label: "Advisers & MFDs" },
   { href: "/pricing", label: "Pricing" },
   { href: "/research", label: "Research" },
   { href: "/events", label: "Events" },
@@ -78,7 +79,7 @@ export const RESEARCH_CALL = {
     { title: "Investor psychology", body: "How your clients really think and feel about money, risk and markets." },
     { title: "Risk profiling", body: "What works in your risk conversations today, and what doesn't." },
     { title: "Client relationships", body: "How trust is built and kept, especially when markets fall." },
-    { title: "Adviser experience", body: "Your day-to-day: onboarding, reviews, documentation and the tools you use." },
+    { title: "Your experience", body: "Your day-to-day: onboarding, reviews, documentation and the tools you use." },
   ],
   /** Time windows offered when live times aren't available (IST) */
   windows: ["10 am – 12 pm", "12 – 2 pm", "2 – 4 pm", "4 – 6 pm"],

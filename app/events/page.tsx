@@ -6,14 +6,14 @@ import { PAST_EVENTS, UPCOMING_EVENTS, type PlanPromptEvent } from "@/lib/events
 
 export const metadata: Metadata = {
   title: "Events & webinars",
-  description: "Webinars and in-person sessions on behavioural finance and client conversations for Indian advisers.",
+  description: "Webinars and in-person sessions on behavioural finance and client conversations for Indian financial professionals.",
 };
 
 export default function EventsPage() {
   return (
     <SiteShell current="/events">
       <PageHero eyebrow="Events & webinars" title="Conversations shaping financial advice in India.">
-        Short, practical sessions with the people behind PlanPrompt and the advisers using it. Free to attend.
+        Short, practical sessions with the people behind PlanPrompt and the Indian financial professionals using it. Free to attend.
       </PageHero>
 
       <section className="bg-paper-soft py-16 md:py-20">

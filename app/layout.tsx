@@ -15,11 +15,11 @@ const outfit = Outfit({
 
 export const metadata: Metadata = {
   title: {
-    default: "PlanPrompt — Behavioural finance for Indian advisers",
+    default: "PlanPrompt — Behavioural finance for Indian financial professionals",
     template: "%s · PlanPrompt",
   },
   description:
-    "Understand the person behind the risk score. PlanPrompt gives Indian financial advisers a structured behavioural view of each client's risk, values, priorities and decision style.",
+    "Understand the person behind the risk score. PlanPrompt gives Indian financial professionals a structured behavioural view of each client's risk, values, priorities and decision style.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

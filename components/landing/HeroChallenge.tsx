@@ -29,23 +29,9 @@ export function HeroChallenge() {
 
   return (
     <div className="rounded-2xl bg-white p-5 text-ink shadow-2xl shadow-black/25 sm:p-7">
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <p className="text-sm font-medium text-ink-muted">{HERO_CHALLENGE.setup}</p>
-          <h2 className="mt-1 font-heading text-2xl leading-tight font-medium sm:text-[28px]">{HERO_CHALLENGE.question}</h2>
-        </div>
-        <svg viewBox="0 0 72 44" className="mt-1 w-16 shrink-0 sm:w-[72px]" aria-hidden="true">
-          <path
-            d="M2 10 L14 6 L24 12 L34 8 L44 22 L52 20 L68 40"
-            pathLength={1}
-            fill="none"
-            stroke="var(--gold-deep)"
-            strokeWidth="3"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="market-fall"
-          />
-        </svg>
+      {/* The text scales with the card, so the question never needs more than two lines. */}
+      <div className="@container">
+        <h2 className="font-heading text-[clamp(1rem,7.2cqi,1.75rem)] leading-tight font-medium">{HERO_CHALLENGE.question}</h2>
       </div>
 
       <div className="guess-cards mt-5 grid grid-cols-2 gap-3 sm:gap-4">

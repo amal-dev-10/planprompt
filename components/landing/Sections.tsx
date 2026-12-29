@@ -1,9 +1,12 @@
 import type { CSSProperties } from "react";
+import { FAQS } from "@/lib/faqs";
 import { RESEARCH } from "@/lib/research";
 import { SIGNUP_URL, STEPS, type PageContent } from "@/lib/tiers";
 import { DimensionExplorer } from "./DimensionExplorer";
 import { Logo } from "./Header";
+import { MarketFallGraph } from "./MarketFallGraph";
 import { SameScoreDemo } from "./SameScoreDemo";
+import { TestimonialSlides } from "./TestimonialSlides";
 
 /** Stagger index for [data-reveal] elements (steps of 90ms). */
 const d = (n: number) => ({ "--d": n }) as CSSProperties;
@@ -54,6 +57,9 @@ export function Problem() {
         </SectionIntro>
         <div className="mt-12" data-reveal style={d(2)}>
           <SameScoreDemo />
+        </div>
+        <div className="mt-16 md:mt-20" data-reveal>
+          <MarketFallGraph />
         </div>
       </div>
     </section>
@@ -112,6 +118,7 @@ export function HowItWorks() {
 /** The main personalised section: benefits written for this tier. */
 export function ForYou({ content }: { content: PageContent }) {
   const f = content.forYou;
+  if (!f) return null;
   return (
     <section id="for-you" className="scroll-mt-32 bg-(--tier-tint) py-20 md:py-28">
       <div className="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-[0.8fr_1.2fr]">
@@ -145,29 +152,46 @@ export function ForYou({ content }: { content: PageContent }) {
   );
 }
 
-export function Testimonial({ content }: { content: PageContent }) {
-  const t = content.testimonial;
+export function Testimonials() {
   return (
-    <section className="bg-white py-20 md:py-28">
-      <figure className="mx-auto max-w-3xl px-5 text-center">
-        <span
-          aria-hidden="true"
-          data-reveal="scale"
-          className="block font-heading text-8xl leading-none text-gold-deep"
-        >
-          “
-        </span>
-        <blockquote
-          data-reveal
-          style={d(2)}
-          className="font-heading text-2xl leading-snug text-ink md:text-3xl"
-        >
-          {t.quote}
-        </blockquote>
-        <figcaption data-reveal style={d(4)} className="mt-6 text-sm text-ink-muted">
-          {t.attribution}
-        </figcaption>
-      </figure>
+    <section id="testimonials" className="scroll-mt-20 bg-white py-20 md:py-28">
+      <div className="mx-auto max-w-5xl px-5">
+        <div className="text-center" data-reveal>
+          <Heading>Testimonials</Heading>
+        </div>
+        <div className="mt-10" data-reveal style={d(2)}>
+          <TestimonialSlides />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Faq() {
+  return (
+    <section id="faq" className="scroll-mt-20 bg-white py-20 md:py-28">
+      <div className="mx-auto max-w-3xl px-5">
+        <div className="text-center" data-reveal>
+          <Eyebrow>Frequently asked questions</Eyebrow>
+          <Heading>The things financial professionals actually ask.</Heading>
+        </div>
+        <div className="mt-10 divide-y divide-line rounded-2xl bg-white ring-1 ring-line" data-reveal style={d(2)}>
+          {FAQS.map((f) => (
+            <details key={f.q} className="group px-6 py-5">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-ink">
+                {f.q}
+                <span
+                  aria-hidden="true"
+                  className="text-xl text-(--tier-accent-ink) transition-transform group-open:rotate-45"
+                >
+                  +
+                </span>
+              </summary>
+              <p className="mt-3 leading-relaxed text-ink-muted">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
@@ -200,6 +224,7 @@ const FOOTER_LINKS = [
     heading: "PlanPrompt",
     links: [
       { href: "/#how-it-works", label: "How it works" },
+      { href: "/advisers-mfds", label: "Advisers & MFDs" },
       { href: "/sample-report", label: "Sample report" },
       { href: "/pricing", label: "Pricing" },
       { href: "/about-us", label: "About us" },
@@ -232,7 +257,7 @@ export function Footer() {
         <div>
           <Logo reversed />
           <p className="mt-3 max-w-xs text-sm text-white/75">
-            Behavioural finance for Indian financial advisers.
+            Behavioural finance for Indian financial professionals.
           </p>
         </div>
         {FOOTER_LINKS.map((col) => (

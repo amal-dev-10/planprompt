@@ -6,7 +6,7 @@ import { FEATURES, PLANS, PRICING_FAQS, PRICING_URL, REPORTS_LABEL, rupees } fro
 
 export const metadata: Metadata = {
   title: "Pricing",
-  description: "PlanPrompt plans for solo advisers, teams and large firms in India, from ₹1,299 a month.",
+  description: "PlanPrompt plans for solo financial professionals, teams and large firms in India, from ₹1,299 a month.",
 };
 
 const cellClass = "border-t border-line px-4 py-4 text-center";
@@ -132,7 +132,7 @@ export default function PricingPage() {
           {
             eyebrow: "See it first",
             title: "Look at a sample report",
-            body: "What a client receives, with notes on how an adviser could use it.",
+            body: "What a client receives, with notes on how a financial professional could use it.",
             href: "/sample-report",
             cta: "See the report",
           },

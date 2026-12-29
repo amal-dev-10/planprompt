@@ -140,9 +140,6 @@ body {
     mask-composite: intersect;
   }
 }
-/* Hero challenge: the falling market line draws itself. */
-@keyframes market-fall { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-.market-fall { stroke-dasharray: 1; animation: market-fall 1.4s 0.9s cubic-bezier(0.4, 0, 0.6, 1) both; }
 /* The two guess cards take turns glowing, so it's clear they can be clicked. Stops on hover or focus. */
 @keyframes guess-glow {
   0%, 50%, 100% { border-color: var(--line); box-shadow: 0 0 0 0 rgb(123 63 160 / 0); }
@@ -168,7 +165,7 @@ body {
     --intro: 2.05s;
     --glide: cubic-bezier(0.7, 0, 0.15, 1);
     /* From the title's resting place down to the middle of the visible hero. */
-    --title-drop: max(0px, 50svh - 182px);
+    --title-drop: max(0px, 50svh - 184px);
     --title-scale: 1;
   }
   /* Lets the lines measure the row (cqw), to centre themselves in it. */
@@ -181,17 +178,34 @@ body {
   .hero-intro .enter { animation-duration: 0.75s; animation-delay: calc(var(--intro) + var(--i, 0) * 80ms - 240ms); }
   /* The waves start faintly behind the title; HeroLandscape.tsx makes them rise as it moves. */
   .hero-intro .hero-landscape { animation-duration: 1.2s; animation-delay: 0.2s; }
-  .hero-intro .market-fall { animation-duration: 1s; animation-delay: calc(var(--intro) + 0.4s); }
   .hero-intro :is(.guess-card, .guess-cta) { animation-delay: calc(var(--intro) + var(--i, 0) * 1.6s + 1.4s); }
 }
 @media (prefers-reduced-motion: no-preference) and (min-width: 48rem) {
-  .hero-intro { --title-drop: max(0px, 50svh - 244px); }
+  .hero-intro { --title-drop: max(0px, 50svh - 257px); --title-scale: 0.54; }
+  /*
+   * The title opens as one row. Hidden copies of the text make each line as wide as
+   * the whole row, and each part as wide as the text from there to the row's end, so
+   * the percentages below put every part in its place whatever the headline says.
+   */
+  .hero-intro .title-lines { contain: inline-size; }
+  .hero-intro :is(.title-lines .title-line, .title-part)::before { display: block; height: 0; overflow: hidden; visibility: hidden; white-space: nowrap; }
+  .hero-intro .title-lines .title-line::before { content: attr(data-row); }
+  .hero-intro .title-part::before { content: attr(data-rest); }
+  .hero-intro .title-lines .title-line { animation-name: title-row; }
+  .hero-intro .title-part { animation: title-part 1.05s calc(var(--move) + var(--i) * 30ms) var(--glide) both; }
+  .hero-intro .title-rule-line { animation-name: title-rule-up; }
 }
 @media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
-  .hero-intro { --title-drop: max(0px, 50svh - 225px); --title-scale: 1.15; }
+  .hero-intro { --title-drop: max(0px, 50svh - 238px); --title-scale: 0.74; }
   /* The card comes in from the right as the title moves left. */
   .hero-intro .hero-visual { animation-name: card-in; animation-duration: 0.9s; }
 }
+@media (prefers-reduced-motion: no-preference) and (min-width: 72rem) {
+  .hero-intro { --title-scale: 0.84; }
+}
+@keyframes title-row { from { transform: translate(calc(50cqw + 50%), calc(var(--rows-up) * -100%)); } }
+@keyframes title-part { from { transform: translateX(-100%); } }
+@keyframes title-rule-up { from { transform: translate(calc(50cqw - 50%), calc(var(--rows-up) * -1.1em)); } }
 @keyframes title-word { from { opacity: 0; filter: blur(8px); transform: translateY(0.5em); } }
 @keyframes title-settle { from { transform: translateY(var(--title-drop)) scale(var(--title-scale)); } }
 /* Half the row, less half the line: the line's centre sits on the row's centre. */
@@ -219,6 +233,12 @@ body {
   [data-reveal="left"] { transform: translateX(-28px); }
   [data-reveal="draw"] { opacity: 1; transform: scaleX(0); transform-origin: left; transition-duration: 1.2s; }
   [data-reveal][data-shown] { opacity: 1; transform: none; }
+
+  /* MarketFallGraph: the lines draw from left to right, then their names appear. */
+  .graph-lines { clip-path: inset(-10px 100% -10px -10px); transition: clip-path 1.8s 0.5s cubic-bezier(0.4, 0, 0.3, 1); }
+  .graph-end { opacity: 0; transition: opacity 0.5s 2s; }
+  [data-shown] .graph-lines { clip-path: inset(-10px); }
+  [data-shown] .graph-end { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {

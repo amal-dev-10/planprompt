@@ -17,7 +17,7 @@ export default function ResearchCallPage() {
   const facts = [
     { label: "Length", value: RESEARCH_CALL.duration },
     { label: "Format", value: RESEARCH_CALL.format },
-    { label: "For", value: "MFDs, RIAs and advisers" },
+    { label: "For", value: "MFDs, RIAs and other financial professionals" },
     { label: "Cost", value: "Free, not a sales call" },
   ];
 

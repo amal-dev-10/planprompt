@@ -63,7 +63,7 @@ export const RESEARCH: ResearchPaper[] = [
     intro: [
       "This paper explores how cultural context shapes financial behaviour, risk perception, trust and decision-making, with a specific focus on India.",
       "Drawing on behavioural science, cross-cultural psychology and financial practice, it explains why models and assumptions developed in Western markets often fail to translate cleanly into Indian advisory contexts.",
-      "It is intended for financial advisers, distributors, platform designers and institutions seeking to build advice processes that are culturally aligned, behaviourally realistic and regulator-aware.",
+      "It is intended for financial professionals, distributors, platform designers and institutions seeking to build advice processes that are culturally aligned, behaviourally realistic and regulator-aware.",
     ],
     pointsHeading: "Key insights",
     points: [
@@ -73,7 +73,7 @@ export const RESEARCH: ResearchPaper[] = [
       "Western profiling tools require cultural adaptation to remain valid in India.",
       "Behavioural suitability improves when advice reflects family context and lived experience.",
     ],
-    audience: "advisers, distributors, platforms and institutions",
+    audience: "financial professionals, distributors, platforms and institutions",
     file: "cultural-variations-financial-behaviour.pdf",
     color: "#947231",
     spineTitle: "Cultural Variations",
@@ -85,9 +85,9 @@ export const RESEARCH: ResearchPaper[] = [
     subtitle: "What tokenisation could change for wealth platforms and advisers in India",
     intro: [
       "Tokenisation has the potential to reshape how portfolios are built, owned, distributed and reported, but adoption will depend on trust, suitability and behavioural readiness.",
-      "This perspective piece outlines what tokenisation could change for wealth platforms and advisers in India, and the behavioural safeguards needed to protect clients as infrastructure evolves.",
+      "This perspective piece outlines what tokenisation could change for wealth platforms and financial professionals in India, and the behavioural safeguards needed to protect clients as infrastructure evolves.",
     ],
-    audience: "platforms, institutions and advisers",
+    audience: "platforms, institutions and financial professionals",
     file: "tokenisation-future-of-advice.pdf",
     color: "#7b3fa0",
     spineTitle: "Tokenisation & Advice",

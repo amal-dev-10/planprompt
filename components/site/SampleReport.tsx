@@ -31,7 +31,7 @@ function Row({ children, note }: { children: React.ReactNode; note?: string }) {
       <div className={`lg:border-l lg:border-line lg:bg-(--tier-tint)/50 lg:px-6 lg:py-6 ${note ? "px-5 pb-6 sm:px-9" : "hidden lg:block"}`}>
         {note && (
           <div className="border-l-2 border-gold-deep pl-4">
-            <p className="text-xs font-semibold text-gold-ink">Adviser note</p>
+            <p className="text-xs font-semibold text-gold-ink">Financial professional note</p>
             <p className="mt-1 text-[15px] leading-relaxed text-ink">{note}</p>
           </div>
         )}

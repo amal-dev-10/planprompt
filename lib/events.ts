@@ -59,7 +59,7 @@ export const EVENTS: PlanPromptEvent[] = [
     start: "2027-01-21T16:00",
     end: "2027-01-21T17:00",
     overview: [
-      "A practical session for advisers and distributors on what a risk score misses, and how a behavioural view of each client changes the first meeting, the review and the conversation after a market fall.",
+      "A practical session for Indian financial professionals and distributors on what a risk score misses, and how a behavioural view of each client changes the first meeting, the review and the conversation after a market fall.",
     ],
     agenda: [
       "What a stated risk score does and doesn't tell you",
@@ -82,7 +82,7 @@ export const EVENTS: PlanPromptEvent[] = [
     start: "2027-02-13T10:30",
     end: "2027-02-13T13:00",
     overview: [
-      "A small-group roundtable for practising advisers on joint decisions, intergenerational goals and how to surface them early.",
+      "A small-group roundtable for practising financial professionals on joint decisions, intergenerational goals and how to surface them early.",
     ],
     agenda: ["Welcome and introductions", "Roundtable discussion", "Practical tools you can use next week", "Networking"],
     speakers: [{ name: "Speaker to be confirmed", role: "PlanPrompt" }],

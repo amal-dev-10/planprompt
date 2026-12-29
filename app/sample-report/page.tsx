@@ -8,7 +8,7 @@ import { SIGNUP_URL } from "@/lib/tiers";
 
 export const metadata: Metadata = {
   title: "Sample report",
-  description: "Read a sample Wealth Dharma client report, with notes on how an adviser could use each result.",
+  description: "Read a sample Wealth Dharma client report, with notes on how a financial professional could use each result.",
 };
 
 const JUMP_LINKS = [
@@ -22,7 +22,7 @@ export default function SampleReportPage() {
   return (
     <SiteShell current={SAMPLE_REPORT_URL}>
       <PageHero eyebrow="Sample report" title="See what your client receives.">
-        A Wealth Dharma report for a sample client. Beside each result is a note on how you, the adviser, could use it.
+        A Wealth Dharma report for a sample client. Beside each result is a note on how you, the financial professional, could use it.
       </PageHero>
 
       <div className="bg-paper-soft py-10 md:py-14">
@@ -40,7 +40,7 @@ export default function SampleReportPage() {
           </nav>
           <SampleReport />
           <p className="mt-4 text-center text-xs text-ink-muted">
-            Sample client, for illustration. Adviser notes are examples and aren&apos;t part of the client&apos;s report.
+            Sample client, for illustration. Financial professional notes are examples and aren&apos;t part of the client&apos;s report.
           </p>
         </div>
       </div>
@@ -86,7 +86,7 @@ export default function SampleReportPage() {
           {
             eyebrow: "Events",
             title: "Join a session",
-            body: "Webinars and events for advisers and distributors.",
+            body: "Webinars and events for Indian financial professionals and distributors.",
             href: "/events",
             cta: "See events",
           },

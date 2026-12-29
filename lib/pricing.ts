@@ -37,7 +37,7 @@ export const PLANS: Plan[] = [
   {
     id: "basic-solo",
     name: "Basic Solo",
-    line: "For an adviser building a practice.",
+    line: "For a financial professional building a practice.",
     monthly: 1299,
     users: "1",
     clients: "Up to 150",
@@ -52,7 +52,7 @@ export const PLANS: Plan[] = [
   {
     id: "solo-growth",
     name: "Solo Growth",
-    line: "For a solo adviser with a larger client base.",
+    line: "For a solo financial professional with a larger client base.",
     monthly: 2999,
     users: "1",
     clients: "Up to 500",
@@ -125,7 +125,7 @@ export const FEATURES = [
   { key: "api", label: "Full API access for integrations" },
 ] as const;
 
-export const REPORTS_LABEL = "Adviser and client reports";
+export const REPORTS_LABEL = "Financial professional and client reports";
 
 /** Total for a year paid up front, to the nearest rupee. */
 export function annualTotal(monthly: number) {

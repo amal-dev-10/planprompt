@@ -37,7 +37,7 @@ export function Hero({ content }: { content: PageContent }) {
         {/* Two text blocks, so on phones the challenge can sit between them. */}
         <div className="lg:self-end">
           {challenge ? (
-            <IntroTitle eyebrow={hero.eyebrow} headline={hero.headline} />
+            <IntroTitle headline={hero.headline} />
           ) : (
             <>
               <p
@@ -130,29 +130,38 @@ export function Hero({ content }: { content: PageContent }) {
 /**
  * The general page's title. It opens alone in the centre of the hero, word by
  * word, then each line moves to its place on the left (.hero-intro in globals.css).
+ * From tablets up it opens as a single row and splits into its lines as it moves;
+ * data-row and data-rest give the CSS the text widths it needs to line up that row.
  */
-function IntroTitle({ eyebrow, headline }: { eyebrow: string; headline: string }) {
+function IntroTitle({ headline }: { headline: string }) {
   const lines = headline.split("\n").map((line) => line.split(" "));
   return (
     <div className="hero-title">
-      <p className="title-line w-fit text-xs font-semibold uppercase tracking-[0.2em] text-gold" style={step(0)}>
-        <span className="title-word inline-block" style={step(0)}>{eyebrow}</span>
-      </p>
-      <h1 className="mt-5 font-heading text-4xl leading-[1.1] font-medium md:text-[56px]">
+      <h1 className="title-lines font-heading text-4xl leading-[1.1] font-medium md:text-[56px]">
         {lines.map((words, l) => {
           const before = lines.slice(0, l).flat().length;
           return (
-            <span key={l} className="title-line block w-fit" style={step(l + 1)}>
-              {words.map((word, w) => (
-                <Fragment key={w}>
-                  <span className="title-word inline-block" style={step(before + w + 2)}>{word}</span>{" "}
-                </Fragment>
-              ))}
+            <span
+              key={l}
+              className="title-line block w-fit"
+              data-row={lines.flat().join(" ")}
+              style={{ ...step(l), "--rows-up": l - (lines.length - 1) / 2 } as CSSProperties}
+            >
+              <span className="title-part block w-fit" data-rest={lines.slice(l).flat().join(" ")}>
+                {words.map((word, w) => (
+                  <Fragment key={w}>
+                    <span className="title-word inline-block" style={step(before + w)}>{word}</span>{" "}
+                  </Fragment>
+                ))}
+              </span>
             </span>
           );
         })}
       </h1>
-      <div className="title-line mt-6 w-fit" style={step(lines.length + 1)}>
+      <div
+        className="title-line title-rule-line mt-6 w-fit text-4xl md:text-[56px]"
+        style={{ ...step(lines.length), "--rows-up": (lines.length - 1) / 2 } as CSSProperties}
+      >
         <div className="title-rule h-0.5 w-24 bg-gold" />
       </div>
     </div>

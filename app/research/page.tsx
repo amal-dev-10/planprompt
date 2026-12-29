@@ -17,7 +17,11 @@ export default function ResearchPage() {
   const nextEvent = UPCOMING_EVENTS[0];
   return (
     <SiteShell current="/research">
-      <PageHero eyebrow="Insights & research" title="Research for advisers who want to understand the person.">
+      {/* \u2011 is a hyphen that never breaks across lines. */}
+      <PageHero
+        eyebrow="Insights & research"
+        title={"Research for Indian financial professionals who want to build long\u2011term client relationships."}
+      >
         Practical research, guides and perspectives on behavioural finance, risk and the future of advice, developed
         for the Indian market. Read the summaries here and download the full papers free.
       </PageHero>

@@ -15,7 +15,7 @@ export default function AboutPage() {
   return (
     <SiteShell current={ABOUT_URL}>
       <PageHero eyebrow="About us" title="Built by people who understand advice.">
-        PlanPrompt combines behavioural science, adviser experience and Indian market understanding to support clearer
+        PlanPrompt combines behavioural science, financial professional experience and Indian market understanding to support clearer
         client conversations.
       </PageHero>
 
@@ -73,7 +73,7 @@ export default function AboutPage() {
           {
             eyebrow: "See it first",
             title: "Look at a sample report",
-            body: "What a client receives, with notes on how an adviser could use it.",
+            body: "What a client receives, with notes on how a financial professional could use it.",
             href: "/sample-report",
             cta: "See the report",
           },

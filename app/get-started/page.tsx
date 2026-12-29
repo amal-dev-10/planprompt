@@ -30,7 +30,7 @@ export default function GetStartedPage() {
         <div className="mx-auto grid max-w-6xl gap-6 px-5 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
           {/* Path 1: self-serve, unchanged from today: straight to app sign-up. */}
           <div data-reveal className="rounded-2xl bg-brand-deep p-7 text-white shadow-xl md:p-8 lg:sticky lg:top-28">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">For individual advisers</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">For individual financial professionals</p>
             <h2 className="mt-3 font-heading text-3xl font-medium">Start now</h2>
             <p className="mt-3 leading-relaxed text-heather">
               Sign up, add your first client and see a full behavioural profile come back.
