@@ -1,6 +1,6 @@
 /**
- * Founders and company story, shown at /about-us and in the landing page's
- * founders section. Bios, quotes and dates are the wording published on planprompt.ai.
+ * Founders, team and company story, shown at /about-us; the founders also appear
+ * on the landing page. Founder bios, quotes and dates are the wording published on planprompt.ai.
  */
 
 export type Founder = {
@@ -31,6 +31,47 @@ export const FOUNDERS: Founder[] = [
     bio: "Behavioural economist and fintech innovator with over 25 years' experience. Designs behavioural and technology systems intended to support better conversations between financial professionals and clients.",
     quote:
       "We turn behavioural research and adviser experience into practical tools you can use in real client conversations.",
+  },
+];
+
+export type TeamMember = {
+  name: string;
+  role: string;
+  /** Square photo under /public. Shown at 96px, so 200px or larger looks sharp. */
+  photo: string;
+  bio: string;
+};
+
+export const TEAM: TeamMember[] = [
+  {
+    name: "Preethy Uthup",
+    role: "Senior Strategic Adviser · India Partnerships & Market Development",
+    photo: "/team/preethy-uthup.jpg",
+    bio: "Deep experience across private banking, wealth management and strategic relationship development, with senior roles at ICICI Bank and Entrust Family Office. At PlanPrompt, Preethy leads strategic partnerships in India, early pilot adoption and go-to-market execution, shaping intermediary engagement, distribution strategy and capital introductions.",
+  },
+  {
+    name: "Vanshika Uttam",
+    role: "Growth Operations Lead · Founder's Office",
+    photo: "/team/vanshika-uttam.jpg",
+    bio: "Vanshika leads go-to-market execution at PlanPrompt, building adviser outreach from the ground up to connect with RIAs and MFDs. She manages and executes the full adviser relationship, often the first person an adviser speaks with and the one they continue to turn to well after onboarding. Operating from the Founder's Office, she supports partnerships, marketing initiatives and cross-functional coordination across the entire business.",
+  },
+  {
+    name: "Esther Nivedita",
+    role: "Head of Product",
+    photo: "/team/esther-nivedita.jpg",
+    bio: "Esther leads product at PlanPrompt, building AI products and tools that combine behavioural finance, psychometrics and hyper-personalised insights to help advisers understand their clients and grow their practice. With a background in product management, full-stack engineering and business strategy across fintech, data intelligence and agentic AI systems, she brings a cross-disciplinary perspective that drives business and product outcomes.",
+  },
+  {
+    name: "CA Siddhi Baralawala",
+    role: "Training Coordination & MFD Support",
+    photo: "/team/siddhi-baralawala.jpg",
+    bio: "Siddhi coordinates training at PlanPrompt and supports MFDs as they bring the platform into their practice. The role spans organising training sessions, answering day-to-day questions and helping distributors use PlanPrompt with confidence in their client conversations.",
+  },
+  {
+    name: "Aditya Sule",
+    role: "Client Onboarding & Relationship Manager",
+    photo: "/team/aditya-sule.jpg",
+    bio: "Aditya guides new clients through onboarding at PlanPrompt and stays in touch as their needs develop, helping them get set up and make the most of the platform. Aditya brings two years of experience in B2B sales, with expertise in brand management and communication marketing.",
   },
 ];
 

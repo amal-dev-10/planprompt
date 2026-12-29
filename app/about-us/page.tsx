@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { NextSteps } from "@/components/site/cards";
-import { FounderProfile } from "@/components/site/Founders";
+import { FounderProfile, TeamCard } from "@/components/site/Founders";
 import { PageHero, SiteShell } from "@/components/site/SiteShell";
-import { ABOUT_URL, FOUNDERS, INDEPENDENCE_NOTE, STORY, TIMELINE } from "@/lib/about";
+import { ABOUT_URL, FOUNDERS, INDEPENDENCE_NOTE, STORY, TEAM, TIMELINE } from "@/lib/about";
 
 export const metadata: Metadata = {
   title: "About us",
@@ -65,6 +65,27 @@ export default function AboutPage() {
             ))}
           </ol>
           <p className="mt-12 max-w-3xl text-xs leading-relaxed text-ink-muted">{INDEPENDENCE_NOTE}</p>
+        </div>
+      </section>
+
+      <section id="team" className="scroll-mt-32 bg-(--tier-tint) py-16 md:py-24">
+        <div className="mx-auto max-w-6xl px-5">
+          <h2 className={`${headingClass} mx-auto text-center text-balance`} data-reveal>
+            Depth across behavioural finance, statistics, data science, product and strategy
+          </h2>
+          {/* Flex rather than grid, so a part-filled last row stays centred. */}
+          <ul className="mt-10 flex flex-wrap justify-center gap-6">
+            {TEAM.map((m, i) => (
+              <li
+                key={m.name}
+                data-reveal
+                style={{ "--d": i % 3 } as React.CSSProperties}
+                className="w-full md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]"
+              >
+                <TeamCard member={m} />
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
