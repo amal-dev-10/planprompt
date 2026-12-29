@@ -26,7 +26,7 @@ export function Showcase({ content }: { content: PageContent }) {
       <div className="mx-auto max-w-6xl px-5">
         <div className="max-w-2xl" data-reveal>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-(--tier-accent-ink)">{eyebrow}</p>
-          <h2 className="mt-3 font-serif text-3xl leading-tight font-semibold text-ink md:text-[42px]">{heading}</h2>
+          <h2 className="mt-3 font-heading text-3xl leading-tight font-medium text-ink md:text-[42px]">{heading}</h2>
           <p className="mt-4 text-lg leading-relaxed text-ink-muted">{intro}</p>
         </div>
         <div className="mt-12" data-reveal style={{ "--d": 2 } as React.CSSProperties}>

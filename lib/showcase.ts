@@ -10,11 +10,11 @@
 // Analysts: charts
 // ---------------------------------------------------------------------------
 
-/** Chart colours, validated with the dataviz palette validator (light surface, all checks pass). */
+/** Chart colours, from the brand palette */
 export const CHART = {
-  stated: "#b8860b", // gold
-  behavioural: "#0891b2", // teal
-  grid: "#e7e7e7",
+  stated: "#947231", // Antique Gold
+  behavioural: "#7b3fa0", // Orchid Plum
+  grid: "#e6e0ea",
   axis: "#c2c2c2",
 } as const;
 
@@ -112,7 +112,7 @@ export const PLANNER_FILE = {
 
 export type Readiness = "ready" | "frame" | "not-now";
 
-export const ADVENTURER_CLIENTS = ["Karan, 34", "Fatima, 36", "Rahul, 36", "Meera, 38", "Vikram, 47", "Suresh, 56"] as const;
+export const ADVENTURER_CLIENTS = ["Karan, 34", "Rohith, 36", "Rahul, 36", "Meera, 38", "Vikram, 47", "Suresh, 56"] as const;
 
 export const ADVENTURER_IDEAS: {
   idea: string;
@@ -144,7 +144,7 @@ export const ADVENTURER_IDEAS: {
     idea: "Balanced advantage fund",
     verdicts: [
       { readiness: "frame", why: "May find it too slow" },
-      { readiness: "ready", why: "Lower swings suit her" },
+      { readiness: "ready", why: "Lower swings suit him" },
       { readiness: "frame", why: "Pitch it as a base, not the bet" },
       { readiness: "ready", why: "Fits joint home goal" },
       { readiness: "ready", why: "Clear rules appeal" },
@@ -153,11 +153,11 @@ export const ADVENTURER_IDEAS: {
   },
 ];
 
-/** Fixed status palette (dataviz reference); always shown with an icon and a label. */
+/** Status colours from the brand guidelines; always shown with an icon and a label. */
 export const READINESS: Record<Readiness, { label: string; icon: string; color: string }> = {
-  ready: { label: "Ready", icon: "✓", color: "#0aac23" },
-  frame: { label: "Frame it carefully", icon: "!", color: "#fbb315" },
-  "not-now": { label: "Not now", icon: "✕", color: "#dc3c3d" },
+  ready: { label: "Ready", icon: "✓", color: "#2e7d5b" },
+  frame: { label: "Frame it carefully", icon: "!", color: "#947231" },
+  "not-now": { label: "Not now", icon: "✕", color: "#c0392b" },
 };
 
 // ---------------------------------------------------------------------------

@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "calendar:connect": "node scripts/connect-google-calendar.mjs",
+    "calendar:fake": "node scripts/fake-google-calendar.mjs"
   },
   "dependencies": {
     "next": "16.5.1",

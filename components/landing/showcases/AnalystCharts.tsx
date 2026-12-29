@@ -34,7 +34,7 @@ export function AnalystCharts() {
       <div className="grid gap-4 sm:grid-cols-3">
         <StatTile label="Average gap, stated vs behavioural" value={`${stats.avgAbsGap} pts`} note={`across ${stats.sample} sample clients`} />
         <StatTile label="Overstate their risk by 15+ points" value={`${stats.overstated} of ${stats.sample}`} note="would likely be over-allocated to equity" />
-        <StatTile label="Sample adviser book" value={`${stats.bookSize} clients`} note="profiled across four adviser-facing types" />
+        <StatTile label="Sample client book" value={`${stats.bookSize} clients`} note="profiled across four professional-facing types" />
       </div>
       <div className="grid gap-6 lg:grid-cols-[1.35fr_1fr]">
         <RiskGapChart />
@@ -275,7 +275,7 @@ function BookChart() {
 
   const table = (
     <table className="w-full text-sm">
-      <caption className="sr-only">Sample adviser book by type</caption>
+      <caption className="sr-only">Sample client book by type</caption>
       <thead>
         <tr className="border-b border-line text-left text-xs text-ink-muted">
           <th className="py-2 font-medium">Type</th>

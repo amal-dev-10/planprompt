@@ -1,28 +1,29 @@
 import type { CSSProperties } from "react";
 import type { PageContent, SectionKey } from "@/lib/tiers";
 import { Archetypes } from "./Archetypes";
+import { FoundersSection } from "./FoundersSection";
 import { Header } from "./Header";
 import { Hero } from "./Hero";
 import { RevealObserver } from "./motion";
+import { ResearchCallDialog } from "@/components/site/ResearchCallDialog";
+import { Resources } from "./Resources";
+import { SampleReportPreview } from "./SampleReportPreview";
 import { Showcase } from "./Showcase";
 import { TypePicker } from "./TypePicker";
 import {
   Cta,
   Dimensions,
+  Faq,
   Footer,
   ForYou,
   HowItWorks,
   Problem,
-  Testimonial,
+  Testimonials,
 } from "./Sections";
 
-/**
- * The one landing page layout. `content` (general or per-tier) decides the
- * copy, the colours, the hero visual and which sections appear in what order.
- */
-export function LandingPage({ content }: { content: PageContent }) {
-  const t = content.theme;
-  const themeVars = {
+/** CSS variables for a page's colour theme, applied on the page wrapper. */
+export function themeVars(t: PageContent["theme"]) {
+  return {
     "--tier-accent": t.accent,
     "--tier-accent-ink": t.accentInk,
     "--tier-tint": t.tint,
@@ -32,19 +33,30 @@ export function LandingPage({ content }: { content: PageContent }) {
     "--hero-btn-bg": t.heroBtnBg,
     "--hero-btn-fg": t.heroBtnFg,
   } as CSSProperties;
+}
 
+/**
+ * The one landing page layout. `content` (general or per-tier) decides the
+ * copy, the colours, the hero visual and which sections appear in what order.
+ */
+export function LandingPage({ content }: { content: PageContent }) {
   return (
-    <div style={themeVars} className="flex flex-1 flex-col">
+    <div style={themeVars(content.theme)} className="flex flex-1 flex-col">
       <Header active={content.slug} />
       <main className="flex-1">
         <Hero content={content} />
         {content.layout.map((key) => (
           <Section key={key} name={key} content={content} />
         ))}
+        <FoundersSection />
+        <SampleReportPreview />
+        <Resources />
+        <Faq />
         <Cta content={content} />
       </main>
       <Footer />
       <RevealObserver />
+      <ResearchCallDialog />
       {/* Visitors with a known tier never see the general page, so the picker only lives here. */}
       {content.slug === null && <TypePicker />}
     </div>
@@ -66,6 +78,6 @@ function Section({ name, content }: { name: SectionKey; content: PageContent }) 
     case "archetypes":
       return <Archetypes active={content.slug} />;
     case "testimonial":
-      return <Testimonial content={content} />;
+      return <Testimonials />;
   }
 }
