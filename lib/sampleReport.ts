@@ -40,7 +40,7 @@ export const SAMPLE_REPORT = {
     icon: "elephant" as Animal,
     blessing: "With strength and dignity, you protect what truly matters.",
     description:
-      "You prefer managing your money quietly and independently, relying on familiar, stable forms of wealth that feel trustworthy. You're cautious about seeking advice and tend to trust your judgment. You plan steadily but don't overanalyse, keeping things simple and safe—ideal for building long-term stability.",
+      "You prefer managing your money quietly and independently, relying on familiar, stable forms of wealth that feel trustworthy. You're cautious about seeking advice and tend to trust your judgment. You plan steadily but don't overanalyse, keeping things simple and safe, which is ideal for building long-term stability.",
     adviser:
       "Expect a private, self-reliant client. Explain your reasoning, leave room to think, and don't push for a decision in the first meeting.",
   },
@@ -99,7 +99,7 @@ export const SAMPLE_REPORT = {
         {
           name: "Present Bias",
           about:
-            "This trait reflects how a person manages the pull between enjoying life today and securing their future. It shows whether they tend to focus more on short-term comforts or long-term stability — such as saving for family goals, retirement, or emergencies.",
+            "This trait reflects how a person manages the pull between enjoying life today and securing their future. It shows whether they tend to focus more on short-term comforts or long-term stability, such as saving for family goals, retirement, or emergencies.",
           score: "High",
           meaning:
             "People with this result may sometimes prioritise present needs over future plans. Finding ways to balance today's enjoyment with future security can be helpful.",
@@ -108,7 +108,7 @@ export const SAMPLE_REPORT = {
         {
           name: "Planning Orientation",
           about:
-            "This trait reflects how much a person values preparing in advance and thinking carefully about their future financial needs. It shows their habit of planning ahead — whether it's for children's education, retirement, or other long-term goals.",
+            "This trait reflects how much a person values preparing in advance and thinking carefully about their future financial needs. It shows their habit of planning ahead, whether it's for children's education, retirement, or other long-term goals.",
           score: "Low",
           meaning:
             "People with this result may sometimes handle money matters as they arise rather than planning far ahead. Adding a little more structure can bring greater peace of mind and financial control.",
@@ -117,7 +117,7 @@ export const SAMPLE_REPORT = {
         {
           name: "Saving Discipline",
           about:
-            "This trait reflects how regularly and sincerely a person sets aside money for the future. It shows their ability to stay committed to saving — whether for family needs, life goals, or unexpected situations.",
+            "This trait reflects how regularly and sincerely a person sets aside money for the future. It shows their ability to stay committed to saving, whether for family needs, life goals, or unexpected situations.",
           score: "Moderate",
           meaning:
             "People with this result are usually making an effort to save, though consistency may vary. Small improvements in routine can strengthen this habit over time.",
@@ -126,7 +126,7 @@ export const SAMPLE_REPORT = {
         {
           name: "Financial Stress",
           about:
-            "This trait shows how calmly or anxiously a person tends to feel when thinking about money matters. This shows how emotionally secure or worried they feel about their finances — including their income, regular bills, savings, and other money duties.",
+            "This trait shows how calmly or anxiously a person tends to feel when thinking about money matters. This shows how emotionally secure or worried they feel about their finances, including their income, regular bills, savings, and other money duties.",
           score: "Low",
           meaning:
             "People with this result often feel calm and steady when managing financial matters. This stability can support thoughtful decisions during financial ups and downs.",
@@ -144,7 +144,7 @@ export const SAMPLE_REPORT = {
         {
           name: "Credit Reliance",
           about:
-            "This trait shows how often a person depends on credit or loans to manage daily or monthly expenses. It helps us understand their comfort with borrowing — whether for convenience, cash flow, or necessity.",
+            "This trait shows how often a person depends on credit or loans to manage daily or monthly expenses. It helps us understand their comfort with borrowing, whether for convenience, cash flow, or necessity.",
           score: "High",
           meaning:
             "People with this result may rely on credit at times to manage everyday expenses. Strengthening budgeting or cash-flow planning may help reduce financial pressure.",

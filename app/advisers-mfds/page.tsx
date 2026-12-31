@@ -77,7 +77,7 @@ export default function AdvisersPage() {
               ))}
             </ul>
             <p className="border-l-2 border-gold-deep pl-6 font-heading text-2xl leading-snug text-ink">
-              When clients feel understood, their families gain confidence — and trust grows naturally across
+              When clients feel understood, their families gain confidence, and trust grows naturally across
               generations.
             </p>
           </div>

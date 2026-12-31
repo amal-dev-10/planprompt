@@ -40,7 +40,7 @@ export function Hero({ content }: { content: PageContent }) {
           <h1 className={`font-heading text-4xl leading-[1.1] font-medium whitespace-pre-line md:text-[56px] ${challenge ? "" : "mt-5"}`}>
             {hero.headline}
           </h1>
-          <div className={`grow-x mt-6 h-0.5 w-24 ${challenge || dark ? "bg-gold" : "bg-gold-deep"}`} />
+          <div className={`mt-6 h-0.5 w-24 ${challenge || dark ? "bg-gold" : "bg-gold-deep"}`} />
           {hero.lead && (
             <p className="mt-6 max-w-xl font-heading text-xl leading-snug font-medium md:text-2xl">
               {hero.lead}
@@ -85,7 +85,7 @@ export function Hero({ content }: { content: PageContent }) {
           )}
         </div>
         <div
-          className={`glide-in lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:self-center ${challenge ? "row-start-2 mt-8" : "mt-12"}`}
+          className={`lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:self-center ${challenge ? "row-start-2 mt-8" : "mt-12"}`}
         >
           {challenge ? (
             <HeroChallenge />

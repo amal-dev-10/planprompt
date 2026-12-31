@@ -82,7 +82,7 @@ export function DimensionExplorer() {
               What you see as the financial professional
             </p>
             <Visual visual={d.visual} />
-            <p className="mt-5 text-sm text-heather">{d.visual.caption}</p>
+            {d.visual.caption && <p className="mt-5 text-sm text-heather">{d.visual.caption}</p>}
           </div>
           <p className="mt-4 text-xs text-heather">Illustrative data.</p>
         </div>
@@ -112,20 +112,31 @@ function Visual({ visual }: { visual: DimensionVisual }) {
       </ul>
     );
   }
+  if (visual.kind === "list") {
+    return (
+      <ul className="mt-4 space-y-3">
+        {visual.items.map((item) => (
+          <li key={item} className="flex gap-3">
+            <span aria-hidden="true" className="text-gold">✓</span>
+            {item}
+          </li>
+        ))}
+      </ul>
+    );
+  }
   return (
-    <ul className="mt-5 space-y-6">
-      {visual.scales.map((s, i) => (
-        <li key={s.left}>
-          <div className="flex justify-between text-sm text-heather">
-            <span>{s.left}</span>
-            <span>{s.right}</span>
-          </div>
-          <div className="relative mt-2 h-1.5 rounded-full bg-white/15">
+    <ul className="mt-4 space-y-3">
+      {visual.choices.map((c) => (
+        <li key={c.options[0]} className="grid grid-cols-2 gap-2 text-sm">
+          {c.options.map((option, i) => (
             <span
-              className="scale-marker absolute top-1/2 size-4 -translate-y-1/2 rounded-full bg-gold ring-4 ring-gold/25"
-              style={{ "--to": `${s.value}%`, animationDelay: `${i * 80}ms` } as React.CSSProperties}
-            />
-          </div>
+              key={option}
+              className={`rounded-lg px-3 py-2 text-center ${i === c.picked ? "bg-white font-semibold text-brand-deep" : "text-heather ring-1 ring-white/20"}`}
+            >
+              {option}
+              {i === c.picked && <span className="sr-only"> (this client)</span>}
+            </span>
+          ))}
         </li>
       ))}
     </ul>

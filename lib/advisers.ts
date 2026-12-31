@@ -19,7 +19,7 @@ export const STAGES = [
   },
   {
     title: "Portfolio design",
-    body: "Align comfort levels, values, and life goals — not just returns.",
+    body: "Align comfort levels, values, and life goals, not just returns.",
   },
   {
     title: "Reviews",

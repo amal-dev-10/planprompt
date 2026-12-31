@@ -132,8 +132,7 @@ export type SectionKey =
   | "forYou"
   | "dimensions"
   | "howItWorks"
-  | "archetypes"
-  | "testimonial";
+  | "archetypes";
 
 /** Which visual sits beside the hero copy. */
 export type HeroVisual = "challenge" | "data" | "file" | "signal" | "family";
@@ -236,12 +235,12 @@ export const TESTIMONIALS: Testimonial[] = [
 
 export const GENERAL: PageContent = {
   slug: null,
-  layout: ["problem", "dimensions", "howItWorks", "archetypes", "testimonial"],
+  layout: ["problem", "dimensions", "howItWorks", "archetypes"],
   heroVisual: "challenge",
   meta: {
-    title: "PlanPrompt — Behavioural finance for Indian financial professionals",
+    title: "PlanPrompt: Behavioural finance for Indian financial professionals",
     description:
-      "Understand the person behind the risk score — before you recommend a single product.",
+      "PlanPrompt shows you each client's risk, values, priorities and decision style before you recommend anything.",
   },
   theme: {
     accent: "#4a1a6b",
@@ -256,8 +255,7 @@ export const GENERAL: PageContent = {
   },
   hero: {
     headline: "Behavioural finance\nfor Indian financial\nprofessionals",
-    lead: "Understand the person behind the risk score — before you recommend a single product.",
-    sub: "Most advice starts with a risk number. PlanPrompt gives Indian financial professionals a structured behavioural view of each client's risk, values, priorities and decision style first — so every recommendation starts with real understanding, not just a score.",
+    sub: "PlanPrompt shows you each client's risk, values, priorities and decision style before you recommend anything.",
     primaryCta: "See a sample report",
     primaryHref: "/sample-report",
     secondaryCta: "Discover your financial personality",
@@ -277,7 +275,7 @@ export const GENERAL: PageContent = {
       "Lead with goal safety before returns. Expect questions after any market dip.",
   },
   cta: {
-    heading: "Start every recommendation with real understanding.",
+    heading: "Start every conversation with a deeper understanding of the client.",
     sub: "Set up your account and send your first client assessment today.",
     button: "Get started",
   },
@@ -286,7 +284,7 @@ export const GENERAL: PageContent = {
 export const TIERS: Record<TierSlug, PageContent> = {
   planners: {
     slug: "planners",
-    layout: ["howItWorks", "showcase", "forYou", "problem", "dimensions", "testimonial", "archetypes"],
+    layout: ["howItWorks", "showcase", "forYou", "problem", "dimensions", "archetypes"],
     heroVisual: "file",
     showcase: {
       eyebrow: "Your process, step by step",
@@ -358,7 +356,7 @@ export const TIERS: Record<TierSlug, PageContent> = {
 
   adventurers: {
     slug: "adventurers",
-    layout: ["showcase", "forYou", "problem", "dimensions", "howItWorks", "archetypes", "testimonial"],
+    layout: ["showcase", "forYou", "problem", "dimensions", "howItWorks", "archetypes"],
     heroVisual: "signal",
     showcase: {
       eyebrow: "Opportunity match",
@@ -430,7 +428,7 @@ export const TIERS: Record<TierSlug, PageContent> = {
 
   collaborators: {
     slug: "collaborators",
-    layout: ["problem", "showcase", "testimonial", "forYou", "dimensions", "howItWorks", "archetypes"],
+    layout: ["problem", "showcase", "forYou", "dimensions", "howItWorks", "archetypes"],
     heroVisual: "family",
     showcase: {
       eyebrow: "In the room",
@@ -502,7 +500,7 @@ export const TIERS: Record<TierSlug, PageContent> = {
 
   analysts: {
     slug: "analysts",
-    layout: ["showcase", "dimensions", "problem", "forYou", "howItWorks", "archetypes", "testimonial"],
+    layout: ["showcase", "dimensions", "problem", "forYou", "howItWorks", "archetypes"],
     heroVisual: "data",
     showcase: {
       eyebrow: "The numbers",
@@ -579,7 +577,9 @@ export const TIERS: Record<TierSlug, PageContent> = {
 
 export type DimensionVisual =
   | { kind: "bars"; caption: string; bars: { label: string; value: number; muted?: boolean }[] }
-  | { kind: "scales"; caption: string; scales: { left: string; right: string; value: number }[] };
+  | { kind: "list"; caption: string; items: string[] }
+  /** `picked` is the side this client is on. */
+  | { kind: "choices"; caption: string; choices: { options: [string, string]; picked: 0 | 1 }[] };
 
 /** The four dimensions. `visual` drives the animated example in the explorer. Illustrative data. */
 export const DIMENSIONS: {
@@ -593,12 +593,9 @@ export const DIMENSIONS: {
     body: "How much volatility they can really live with, not just what they ticked on a form.",
     question: "“Your ₹10 lakh portfolio falls to ₹8.5 lakh in a month. What do you do?”",
     visual: {
-      kind: "bars",
-      caption: "Stated vs. behavioural risk: the gap is where surprises come from.",
-      bars: [
-        { label: "Stated on the risk form", value: 72, muted: true },
-        { label: "Behavioural risk tolerance", value: 48 },
-      ],
+      kind: "list",
+      caption: "",
+      items: ["How they react to money", "Their capacity for loss", "How much risk they are willing to take"],
     },
   },
   {
@@ -619,7 +616,7 @@ export const DIMENSIONS: {
   {
     name: "Priorities",
     body: "Which goal wins when goals compete: the home, the children's education or retirement.",
-    question: "“You can fully fund only one goal this year. Which one?”",
+    question: "“Which of the goals do you want to prioritise this year?”",
     visual: {
       kind: "bars",
       caption: "Goal priority when goals compete for the same rupee.",
@@ -634,14 +631,14 @@ export const DIMENSIONS: {
   {
     name: "Decision style",
     body: "How they decide: alone or with family, on data or on trust, quickly or after reflection.",
-    question: "“Before a big money decision, who do you talk to first?”",
+    question: "“Before a big money decision, what do you do?”",
     visual: {
-      kind: "scales",
-      caption: "Where this client sits on each decision trait.",
-      scales: [
-        { left: "Decides alone", right: "With family", value: 78 },
-        { left: "Data", right: "Trust", value: 35 },
-        { left: "Quick", right: "Reflective", value: 70 },
+      kind: "choices",
+      caption: "",
+      choices: [
+        { options: ["Decides alone", "Decides with family"], picked: 1 },
+        { options: ["Driven by data", "Built on trust"], picked: 0 },
+        { options: ["Decides quickly", "Reflects first"], picked: 1 },
       ],
     },
   },
@@ -654,10 +651,10 @@ export const STEPS = [
   },
   {
     title: "Get the profile",
-    body: "Risk level, financial personality and priorities land in your dashboard.",
+    body: "Risk level, financial personality, values and priorities land in your dashboard.",
   },
   {
-    title: "Have a better meeting",
+    title: "Have a deeper client conversation",
     body: "Walk in already understanding your client. The advice feels personal, not generic.",
   },
   {
@@ -701,52 +698,48 @@ export const SAME_SCORE_DEMO = {
 } as const;
 
 /**
- * The scroll story under the demo: the market falls 20%, then the two SAME_SCORE_DEMO
- * clients go opposite ways. Made-up numbers. Client values are the share of their money
- * in shares; market values are an index, with the start at 100.
+ * The scroll story: the market falls, then the two clients move apart. Two stages only.
+ * Values are each client's money held in shares (%), at each of `points`.
  */
 export const MARKET_FALL_GRAPH = {
-  title: "One market fall. Two opposite reactions.",
+  title: "One market fall. Two different reactions.",
   subtitle: "Share of each client's money held in shares",
-  points: ["Before", "−1 mo", "Fall", "+1 mo", "+3 mo", "+6 mo"],
-  /** Position in `points` where the market falls. Up to here the two clients are the same. */
-  fall: 2,
-  market: [100, 104, 83, 85, 90, 97],
-  /** Scroll steps, and the last point each one draws. */
+  points: ["Before", "Market falls", "After the fall"],
+  fallLabel: "This is where the market falls",
+  marketLabel: "Market line",
+  /*
+   * The lines: 13 evenly spaced readings each, with the fall at the 7th (index 6).
+   * The market is an index (start = 100); the clients are % of money in shares.
+   */
+  market: [100, 104, 98, 103, 97, 101, 80, 86, 82, 91, 95, 92, 99],
+  /** Scroll stages, and the last reading each one draws. */
   phases: [
-    { label: "Steady state", upTo: 1 },
-    { label: "Market falls", upTo: 2 },
-    { label: "The split", upTo: 4 },
-    { label: "6 months later", upTo: 5 },
+    { label: "Up to the market fall", upTo: 6 },
+    { label: "After the fall", upTo: 12 },
   ],
-  crash: { title: "Market falls 20%", body: "Sensex drops from 72k to 58k" },
-  /** Same order as SAME_SCORE_DEMO.clients, which holds their type, value, priority and style. */
+  /** `act` marks the reading where each one buys or sells; the bubble points to it. */
   series: [
     {
       name: "Rahul",
-      values: [60, 60, 55, 61, 71, 75],
-      split: { title: "Rahul sees opportunity", body: "Peers are talking bargains, so he acts fast" },
-      end: { title: "Rahul: 75% in shares", body: "Acted early, now waiting", note: "Risk: may over-concentrate without guardrails" },
-      /** Shown on each dot, from the fall onward */
-      why: ["Sees a bargain, not a loss.", "Hears peers are buying and buys too.", "Keeps adding, with his business in mind.", "Acted early, now waiting."],
+      values: [60, 63, 58, 62, 57, 61, 52, 50, 56, 64, 61, 70, 75],
+      act: { at: 8, label: "Rahul buys" },
+      says: "Influenced by peers, trends and tips, so buys more.",
     },
     {
       name: "Rohith",
-      values: [60, 60, 55, 30, 0, 0],
-      split: { title: "Rohith's family says sell", body: "Talking it over confirms the fear, so he moves to FDs" },
-      end: { title: "Rohith: 0% in shares", body: "Still fully out after 6 months", note: "Misses the recovery entirely" },
-      why: ["Worries about his parents' medical fund.", "Talks to family and starts selling.", "Has moved everything to FDs.", "Still fully out. Misses the recovery."],
+      values: [60, 63, 58, 62, 57, 61, 52, 46, 39, 28, 12, 0, 0],
+      act: { at: 9, label: "Rohith sells" },
+      says: "Priority is money security and parents' medical fund. Talks to family and sells.",
     },
   ],
 } as const;
 
 /** The guess-first card in the general hero. Uses the two SAME_SCORE_DEMO clients. */
 export const HERO_CHALLENGE = {
-  question: "If markets fall 20% today, who wants to sell everything?",
-  prompt: "Same age. Same risk score. Pick one.",
-  right: "You got it, but not from the score.",
-  wrong: "It's Rohith. The score couldn't tell you.",
-  next: "See what the score missed",
+  question: "If markets fall 20% today, which of the clients wants to sell everything?",
+  prompt: "Same age. Same risk level. Pick one.",
+  result: "Rahul buys more. Rohith sells everything.",
+  next: "See what the risk score missed. Click to know why.",
 } as const;
 
 // ---------------------------------------------------------------------------

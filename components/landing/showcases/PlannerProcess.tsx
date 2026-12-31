@@ -130,7 +130,7 @@ export function PlannerProcess() {
             {PLANNER_FILE.fields.map((f) => (
               <div key={f.label} className="flex justify-between gap-3">
                 <dt className="text-ink-muted">{f.label}</dt>
-                <dd className="text-right font-medium">{current >= 1 ? f.value : "—"}</dd>
+                <dd className="text-right font-medium">{current >= 1 ? f.value : "Pending"}</dd>
               </div>
             ))}
           </dl>

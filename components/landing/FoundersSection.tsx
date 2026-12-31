@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Portrait } from "@/components/site/Founders";
-import { ABOUT_URL, FOUNDERS, INDEPENDENCE_NOTE } from "@/lib/about";
+import { ABOUT_URL, FOUNDERS } from "@/lib/about";
 
 /** Who is behind PlanPrompt, on every landing page. */
 export function FoundersSection() {
@@ -34,7 +34,6 @@ export function FoundersSection() {
           Read their story
           <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1">→</span>
         </Link>
-        <p className="mt-8 max-w-3xl text-xs leading-relaxed text-ink-muted">{INDEPENDENCE_NOTE}</p>
       </div>
     </section>
   );

@@ -15,7 +15,7 @@ export const TRUST_REASONS = [
   {
     icon: "M12 3l7 3v5.5c0 4.5-3 8-7 9.5-4-1.5-7-5-7-9.5V6zM9 12l2 2 4-4",
     title: "Compliance first",
-    body: "Strengthens suitability and documentation while deepening the relationship — not slowing it down.",
+    body: "Strengthens suitability and documentation while deepening the relationship, not slowing it down.",
   },
 ];
 

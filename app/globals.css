@@ -169,10 +169,10 @@ main { overflow-x: clip; }
  */
 .fall-track {
   --top: 7.5rem; /* below the sticky header, which has a second row until lg */
-  --card: min(100svh - var(--top) - 1rem, 46rem);
-  --step: 50svh;
+  --card: min(100svh - var(--top) - 1rem, 40rem);
+  --step: 30svh;
   position: relative;
-  height: calc(var(--card) + 4 * var(--step));
+  height: calc(var(--card) + 2 * var(--step));
 }
 @media (min-width: 64rem) { .fall-track { --top: 5.5rem; } }
 .fall-card { position: sticky; top: var(--top); height: var(--card); }
@@ -184,22 +184,21 @@ main { overflow-x: clip; }
 @media (max-height: 35rem), (scripting: none) {
   .fall-track { height: auto; }
   .fall-card { position: relative; top: 0; height: 34rem; }
-  .fall-step, .fall-step:first-child { height: 25%; }
+  .fall-step, .fall-step:first-child { height: 50%; }
 }
 
-/* Lines are uncovered from the left, up to --to. The market first, then the clients. */
+/* Lines are uncovered from the left, up to --to. */
 .fall-line {
   clip-path: inset(-10px calc(100% - var(--to)) -10px -10px);
-  transition: clip-path 0.6s cubic-bezier(0.4, 0, 0.3, 1);
+  transition: clip-path 1.4s cubic-bezier(0.4, 0, 0.3, 1);
 }
-.fall-line-late { transition-delay: 0.25s; }
-/* Tags and dots rise in after the lines, one after another (set --i), and leave at once. */
+/* Bubbles rise in after the lines, and leave at once. */
 .fall-pop { opacity: 0; transform: translateY(6px); transition: opacity 0.15s ease, transform 0.15s ease; }
 .fall-pop[data-on="true"] {
   opacity: 1;
   transform: none;
   transition: opacity 0.4s ease, transform 0.4s ease;
-  transition-delay: calc(0.65s + var(--i, 0) * 0.2s);
+  transition-delay: 1.1s; /* once the lines have reached it */
 }
 
 @media (prefers-reduced-motion: reduce) {

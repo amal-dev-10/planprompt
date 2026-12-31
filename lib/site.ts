@@ -45,12 +45,12 @@ export function isProductId(value: unknown): value is ProductId {
  * and Research call are linked from the pages and the footer.
  */
 export const NAV = [
+  { href: "/about-us", label: "About Us" },
   { href: "/#how-it-works", label: "How it works" },
   { href: "/advisers-mfds", label: "Advisers & MFDs" },
   { href: "/pricing", label: "Pricing" },
   { href: "/research", label: "Research" },
   { href: "/events", label: "Events" },
-  { href: "/about-us", label: "About" },
 ] as const;
 
 // ---------------------------------------------------------------------------

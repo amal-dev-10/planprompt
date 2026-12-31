@@ -4,8 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { HERO_CHALLENGE, SAME_SCORE_DEMO } from "@/lib/tiers";
 import { MARKET_FALL_EVENT } from "./HeroLandscape";
 
-const { score, clients } = SAME_SCORE_DEMO;
-const answer = clients.findIndex((c) => c.reaction === "down");
+const { clients } = SAME_SCORE_DEMO;
 
 /**
  * The hook in the general hero: two clients who look identical on paper, and one
@@ -43,7 +42,7 @@ export function HeroChallenge() {
                 className={`grid h-full transition-transform duration-400 ease-[cubic-bezier(.2,.8,.2,1)] transform-3d ${revealed ? "rotate-y-180" : ""}`}
                 style={{ transitionDelay: revealed && i !== guess ? "150ms" : "0ms" }}
               >
-                {/* Front: all a risk score tells you */}
+                {/* Front: all a risk level tells you */}
                 <button
                   type="button"
                   onClick={() => makeGuess(i)}
@@ -52,8 +51,8 @@ export function HeroChallenge() {
                 >
                   <span className="font-semibold">{c.name}</span>
                   <span className="mt-0.5 text-xs text-ink-muted">Age {c.age}</span>
-                  <span className="mt-2 font-heading text-5xl leading-none font-medium">{score}</span>
-                  <span className="mt-1 text-xs text-ink-muted">risk score</span>
+                  <span className="mt-3 font-heading text-2xl leading-none font-medium sm:text-3xl">Moderate</span>
+                  <span className="mt-1.5 text-xs text-ink-muted">risk level</span>
                   <span className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-brand-deep px-2 py-2.5 text-sm font-semibold text-white shadow-md shadow-brand-deep/30 transition group-hover:bg-brand">
                     Pick {c.name}
                     <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
@@ -88,7 +87,7 @@ export function HeroChallenge() {
         </p>
         <div className={`transition-opacity delay-300 duration-300 [grid-area:1/1] ${revealed ? "" : "opacity-0"}`} inert={!revealed}>
           <p ref={resultRef} tabIndex={-1} className="font-heading text-lg leading-snug font-medium outline-none">
-            {guess === null || guess === answer ? HERO_CHALLENGE.right : HERO_CHALLENGE.wrong}
+            {HERO_CHALLENGE.result}
           </p>
           <a href="#problem" className="group mt-2 inline-flex items-center gap-1.5 font-semibold text-brand hover:underline">
             {HERO_CHALLENGE.next}

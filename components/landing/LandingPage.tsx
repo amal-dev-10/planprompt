@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import type { PageContent, SectionKey } from "@/lib/tiers";
 import { Archetypes } from "./Archetypes";
+import { BenefitsSection } from "./BenefitsSection";
 import { FoundersSection } from "./FoundersSection";
 import { Header } from "./Header";
 import { Hero } from "./Hero";
@@ -9,6 +10,7 @@ import { ResearchCallDialog } from "@/components/site/ResearchCallDialog";
 import { Resources } from "./Resources";
 import { SampleReportPreview } from "./SampleReportPreview";
 import { Showcase } from "./Showcase";
+import { TimelineSection } from "./TimelineSection";
 import { TrustSection } from "./TrustSection";
 import { TypePicker } from "./TypePicker";
 import {
@@ -49,9 +51,12 @@ export function LandingPage({ content }: { content: PageContent }) {
         {content.layout.map((key) => (
           <Section key={key} name={key} content={content} />
         ))}
-        <TrustSection />
-        <FoundersSection />
         <SampleReportPreview />
+        <FoundersSection />
+        <TimelineSection />
+        <BenefitsSection />
+        <TrustSection />
+        <Testimonials />
         <Resources />
         <Faq />
         <Cta content={content} />
@@ -79,7 +84,5 @@ function Section({ name, content }: { name: SectionKey; content: PageContent }) 
       return <HowItWorks />;
     case "archetypes":
       return <Archetypes active={content.slug} />;
-    case "testimonial":
-      return <Testimonials />;
   }
 }

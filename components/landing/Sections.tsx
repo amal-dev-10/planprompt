@@ -41,20 +41,23 @@ function SectionIntro({
   );
 }
 
+/** Hidden for now, not deleted: the two "same score" cards above the graph. */
+const SHOW_SAME_SCORE_CARDS = false;
+
 /** "A risk score isn't a person", told by two clients and one market fall. */
 export function Problem() {
   return (
     <section id="problem" className="scroll-mt-20 bg-white py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5">
-        <SectionIntro eyebrow="The problem" heading="A risk score tells you how much risk. Not why.">
-          Two clients with the same score can want completely different things
-          from their money, and react in opposite ways when the Sensex falls 20%.
-          Here is what the score leaves out.
+        <SectionIntro eyebrow="The problem" heading="A risk score doesn't tell you about the person or their behaviour.">
+          It only tells you what the risk level is.
         </SectionIntro>
+        {SHOW_SAME_SCORE_CARDS && (
+          <div className="mt-12">
+            <SameScoreDemo />
+          </div>
+        )}
         <div className="mt-12">
-          <SameScoreDemo />
-        </div>
-        <div className="mt-16 md:mt-20">
           <MarketFallGraph />
         </div>
       </div>
@@ -66,9 +69,9 @@ export function Dimensions() {
   return (
     <section className="bg-paper-soft py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5">
-        <SectionIntro eyebrow="Four dimensions" heading="The whole person, in one structured view">
-          Click through each dimension to see what PlanPrompt asks and what you
-          get back.
+        <SectionIntro eyebrow="PlanPrompt toolkit" heading="Four dimensions of a client">
+          Click through each one to see what PlanPrompt asks and what you get
+          back.
         </SectionIntro>
         <div className="mt-12">
           <DimensionExplorer />
@@ -82,7 +85,7 @@ export function HowItWorks() {
   return (
     <section id="how-it-works" className="scroll-mt-32 bg-white py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5">
-        <SectionIntro eyebrow="How it works" heading="From assessment to clear record in four steps" />
+        <SectionIntro eyebrow="How PlanPrompt works" heading="From assessment to clear record in four steps" />
         <div className="relative mt-14">
           {/* Track line that draws itself across the steps */}
           <div aria-hidden="true" className="absolute inset-x-0 top-6 hidden h-0.5 bg-line lg:block" />
@@ -211,31 +214,39 @@ export function Cta({ content }: { content: PageContent }) {
 
 const FOOTER_LINKS = [
   {
-    heading: "PlanPrompt",
+    heading: "Company",
+    links: [
+      { href: "/about-us", label: "About Us" },
+      { href: "/advisers-mfds", label: "Advisers & MFDs" },
+      { href: "/events", label: "Events" },
+      { href: "/contact-us", label: "Contact Us" },
+    ],
+  },
+  {
+    heading: "Product",
     links: [
       { href: "/#how-it-works", label: "How it works" },
-      { href: "/advisers-mfds", label: "Advisers & MFDs" },
+      { href: "/#archetypes", label: "Financial Personality" },
       { href: "/sample-report", label: "Sample report" },
       { href: "/pricing", label: "Pricing" },
-      { href: "/about-us", label: "About us" },
-      { href: "/#archetypes", label: "Archetypes" },
-      { href: "/get-started", label: "Get started" },
+      { href: "/#faq", label: "FAQ" },
+      { href: "/get-started#talk", label: "Book a Discovery Call" },
     ],
   },
   {
     heading: "Research",
     links: [
       { href: "/research", label: "All research" },
+      ...RESEARCH.map((p) => ({ href: `/research/${p.slug}`, label: p.title })),
       { href: "/research-call", label: "Book a research call" },
-      ...RESEARCH.slice(0, 2).map((p) => ({ href: `/research/${p.slug}`, label: p.title })),
     ],
   },
   {
-    heading: "Events",
+    heading: "Legal",
     links: [
-      { href: "/events", label: "Upcoming events" },
-      { href: "/events#past", label: "Past events" },
-      { href: "/events#updates", label: "Get event updates" },
+      { href: "/privacy-policy", label: "Privacy Policy" },
+      { href: "/terms", label: "Terms & Conditions" },
+      { href: "/ai-policy", label: "AI Policy" },
     ],
   },
 ];
@@ -243,7 +254,7 @@ const FOOTER_LINKS = [
 export function Footer() {
   return (
     <footer className="bg-night text-white">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 pt-12 pb-6 md:grid-cols-[1.2fr_repeat(3,1fr)]">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 pt-12 pb-6 sm:grid-cols-2 lg:grid-cols-[1.2fr_repeat(4,1fr)]">
         <div>
           <Logo reversed />
           <p className="mt-3 max-w-xs text-sm text-white/75">
@@ -266,12 +277,14 @@ export function Footer() {
         ))}
       </div>
       <div className="mx-auto max-w-6xl px-5 pb-10">
-        <p className="max-w-2xl border-t border-white/15 pt-6 text-xs leading-relaxed text-white/75">
-          PlanPrompt is a client-profiling tool for financial professionals. It
-          does not provide investment advice. Recommendations remain the
-          responsibility of the registered adviser.
-          <br />© PlanPrompt
-        </p>
+        <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2 border-t border-white/15 pt-6 text-xs leading-relaxed text-white/75">
+          <p>
+            PlanPrompt is a client-profiling tool for financial professionals. It
+            does not provide investment advice. Recommendations remain the
+            responsibility of the registered adviser.
+          </p>
+          <p>© PlanPrompt</p>
+        </div>
       </div>
     </footer>
   );

@@ -134,7 +134,7 @@ export function NextSteps({ items }: { items: { eyebrow: string; title: string; 
     <section className="bg-paper-soft py-16 md:py-20">
       <div className="mx-auto max-w-6xl px-5">
         <h2 className="font-heading text-2xl font-medium text-ink md:text-3xl">
-          Where to next
+          Learn more about us
         </h2>
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {items.map((item, i) => (

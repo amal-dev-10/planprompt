@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { NextSteps } from "@/components/site/cards";
 import { FounderProfile, TeamCard } from "@/components/site/Founders";
 import { PageHero, SiteShell } from "@/components/site/SiteShell";
-import { ABOUT_URL, FOUNDERS, INDEPENDENCE_NOTE, STORY, TEAM, TIMELINE } from "@/lib/about";
+import { ABOUT_URL, FOUNDERS, INDEPENDENCE_NOTE, PURPOSE, STORY, TEAM, VALUES } from "@/lib/about";
 
 export const metadata: Metadata = {
   title: "About us",
@@ -14,12 +14,28 @@ const headingClass = "max-w-2xl font-heading text-3xl leading-tight font-medium 
 export default function AboutPage() {
   return (
     <SiteShell current={ABOUT_URL}>
-      <PageHero eyebrow="About us" title="Built by people who understand advice.">
+      <PageHero eyebrow="Our story" title="Built on the belief that good advice starts with better client understanding.">
         PlanPrompt combines behavioural science, financial professional experience and Indian market understanding to support clearer
         client conversations.
       </PageHero>
 
-      <section id="founders" className="scroll-mt-32 bg-white pt-16 pb-6 md:pt-20">
+      <section id="story" className="scroll-mt-32 bg-white py-16 md:py-24">
+        <ol className="mx-auto max-w-3xl space-y-10 px-5">
+          {STORY.map((s, i) => (
+            <li key={s.title} className="flex gap-5">
+              <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-deep font-semibold text-white">
+                {i + 1}
+              </span>
+              <div>
+                <h2 className="font-heading text-2xl font-medium text-ink">{s.title}</h2>
+                <p className="mt-2 text-lg leading-relaxed text-ink-muted">{s.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section id="founders" className="scroll-mt-32 bg-(--tier-tint) pt-16 pb-10 md:pt-20">
         <div className="mx-auto max-w-6xl px-5">
           <h2 className={headingClass}>Our founders</h2>
           <div className="mt-2 divide-y divide-line">
@@ -27,52 +43,38 @@ export default function AboutPage() {
               <FounderProfile key={f.name} founder={f} />
             ))}
           </div>
+          <p className="text-xs leading-relaxed text-ink-muted">{INDEPENDENCE_NOTE}</p>
         </div>
       </section>
 
-      <section id="story" className="scroll-mt-32 bg-(--tier-tint) py-16 md:py-24">
+      <section id="mission" className="scroll-mt-32 bg-white py-16 md:py-24">
         <div className="mx-auto max-w-6xl px-5">
-          <h2 className={headingClass}>
-            Why they started PlanPrompt
-          </h2>
-          <div className="mt-10 grid gap-8 md:grid-cols-3">
-            {STORY.map((s) => (
-              <div key={s.title}>
-                <h3 className="text-xl font-semibold text-ink">{s.title}</h3>
-                <p className="mt-2 leading-relaxed text-ink-muted">{s.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="timeline" className="scroll-mt-32 bg-white py-16 md:py-24">
-        <div className="mx-auto max-w-6xl px-5">
-          <h2 className={headingClass}>
-            From measuring risk to understanding people
-          </h2>
-          <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-0">
-            {TIMELINE.map((t) => (
-              <li key={t.year} className="relative border-l-2 border-line pl-6 md:border-t-2 md:border-l-0 md:pt-7 md:pr-8 md:pl-0">
-                <span
-                  aria-hidden="true"
-                  className="absolute top-2 -left-[9px] size-4 rounded-full bg-gold-deep ring-4 ring-white md:-top-[9px] md:left-0"
-                />
-                <p className="font-heading text-2xl font-medium text-ink">{t.year}</p>
-                <h3 className="mt-1 text-lg font-semibold text-ink">{t.title}</h3>
-                <p className="mt-1.5 leading-relaxed text-ink-muted">{t.body}</p>
+          <h2 className={headingClass}>Our mission and values</h2>
+          <ul className="mt-10 grid gap-5 md:grid-cols-2">
+            {PURPOSE.map((p) => (
+              <li key={p.title} className="rounded-2xl bg-paper-soft p-7 ring-1 ring-line">
+                <h3 className="font-heading text-2xl font-medium text-brand-deep">{p.title}</h3>
+                <p className="mt-3 text-lg leading-relaxed text-ink">{p.body}</p>
               </li>
             ))}
-          </ol>
-          <p className="mt-12 max-w-3xl text-xs leading-relaxed text-ink-muted">{INDEPENDENCE_NOTE}</p>
+          </ul>
+          <h3 className="mt-12 font-heading text-2xl font-medium text-ink">Values</h3>
+          <ul className="mt-5 list-disc space-y-3 pl-5 text-lg leading-relaxed text-ink-muted marker:text-brand">
+            {VALUES.map((v) => (
+              <li key={v.title}>
+                <strong className="font-semibold text-ink">{v.title}.</strong> {v.body}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
       <section id="team" className="scroll-mt-32 bg-(--tier-tint) py-16 md:py-24">
         <div className="mx-auto max-w-6xl px-5">
-          <h2 className={`${headingClass} mx-auto text-center text-balance`}>
+          <h2 className={`${headingClass} mx-auto text-center`}>Our team</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-center text-lg leading-relaxed text-balance text-ink-muted">
             Depth across behavioural finance, statistics, data science, product and strategy
-          </h2>
+          </p>
           {/* Flex rather than grid, so a part-filled last row stays centred. */}
           <ul className="mt-10 flex flex-wrap justify-center gap-6">
             {TEAM.map((m) => (

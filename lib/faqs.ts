@@ -2,11 +2,11 @@
 export const FAQS = [
   {
     q: "What does PlanPrompt actually do?",
-    a: "It gives financial professionals a structured behavioural view of each client — their risk, values, priorities and decision style — to inform more personalised advice conversations.",
+    a: "It gives financial professionals a structured behavioural view of each client (their risk, values, priorities and decision style) to inform more personalised advice conversations.",
   },
   {
     q: "How is it different from a normal risk profiler?",
-    a: "A risk profiler gives you a risk level. PlanPrompt adds the behavioural picture — how a client thinks, decides and communicates — in an Indian context.",
+    a: "A risk profiler gives you a risk level. PlanPrompt adds the behavioural picture of how a client thinks, decides and communicates, in an Indian context.",
   },
   {
     q: "How long do assessments take?",

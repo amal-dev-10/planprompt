@@ -39,7 +39,8 @@ export type TeamMember = {
   role: string;
   /** Square photo under /public. Shown at 96px, so 200px or larger looks sharp. */
   photo: string;
-  bio: string;
+  /** Not shown on the team cards. */
+  bio?: string;
 };
 
 export const TEAM: TeamMember[] = [
@@ -60,6 +61,11 @@ export const TEAM: TeamMember[] = [
     role: "Head of Product",
     photo: "/team/esther-nivedita.jpg",
     bio: "Esther leads product at PlanPrompt, building AI products and tools that combine behavioural finance, psychometrics and hyper-personalised insights to help advisers understand their clients and grow their practice. With a background in product management, full-stack engineering and business strategy across fintech, data intelligence and agentic AI systems, she brings a cross-disciplinary perspective that drives business and product outcomes.",
+  },
+  {
+    name: "Vera Naumovich",
+    role: "Lead Developer",
+    photo: "/team/vera-naumovich.jpg",
   },
   {
     name: "Dr Sebastian Kürten",
@@ -90,16 +96,35 @@ export const TEAM: TeamMember[] = [
 export const STORY = [
   {
     title: "The pattern",
-    body: "After decades designing and refining risk-profiling systems around the world, Paul Resnik and Stuart Erskine noticed a pattern that never changed: financial professionals were measuring numbers instead of understanding people.",
+    body: "After decades designing and refining risk-profiling systems around the world, our founders, Paul Resnik and Stuart Erskine, noticed a pattern that never changed: financial professionals were measuring numbers instead of understanding people.",
   },
   {
     title: "The gap",
-    body: "In India, financial decisions are deeply shaped by emotion, family, and culture — yet most advisory tools were created elsewhere, centred mainly on compliance.",
+    body: "In India, financial decisions are deeply shaped by emotion, family, and culture, yet most advisory tools were created elsewhere, centred mainly on compliance.",
   },
   {
     title: "The response",
     body: "PlanPrompt was built to change that, making behavioural insight practical for everyday conversations between Indian financial professionals and their clients.",
   },
+];
+
+/** From planprompt.ai. */
+export const PURPOSE = [
+  {
+    title: "Mission",
+    body: "To support clearer and more practical financial conversations by combining behavioural science, structured discovery and technology.",
+  },
+  {
+    title: "Vision",
+    body: "A future where financial professionals can better understand client priorities, communication styles and financial decision-making across the Indian market.",
+  },
+];
+
+export const VALUES = [
+  { title: "Client understanding", body: "We believe better financial conversations begin with understanding each client's goals, concerns and priorities." },
+  { title: "Professional trust", body: "We believe long-term professional relationships are built through consistency, transparency and clear communication." },
+  { title: "Practical insight", body: "We aim to make behavioural insight more practical and usable within everyday professional workflows." },
+  { title: "Integrity", body: "We do what is right, even when it is difficult. Integrity means courage: acting in clients' best interests, staying true to our word, and aligned with regulation." },
 ];
 
 export const TIMELINE = [

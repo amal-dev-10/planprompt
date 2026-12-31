@@ -15,7 +15,7 @@ const outfit = Outfit({
 
 export const metadata: Metadata = {
   title: {
-    default: "PlanPrompt — Behavioural finance for Indian financial professionals",
+    default: "PlanPrompt: Behavioural finance for Indian financial professionals",
     template: "%s · PlanPrompt",
   },
   description:
