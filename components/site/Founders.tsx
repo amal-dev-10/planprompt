@@ -36,8 +36,8 @@ export function FounderProfile({ founder }: { founder: Founder }) {
 /** A team member: round photo, role and short bio, centred in a card. */
 export function TeamCard({ member }: { member: TeamMember }) {
   return (
-    <article className="h-full rounded-2xl bg-white px-7 py-9 text-center ring-1 ring-line transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand/10 hover:ring-brand">
-      <Image src={member.photo} alt="" width={96} height={96} className="mx-auto size-24 rounded-full object-cover" />
+    <article className="h-full rounded-2xl bg-white px-7 py-9 text-center ring-1 ring-line transition duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-brand/10 hover:ring-brand">
+      <Image data-reveal src={member.photo} alt="" width={96} height={96} className="mx-auto size-24 rounded-full object-cover" />
       <h3 className="mt-5 font-heading text-xl font-medium text-ink">{member.name}</h3>
       <p className="mt-1 text-sm font-medium text-balance text-(--tier-accent-ink)">{member.role}</p>
       <p className="mt-4 text-[15px] leading-relaxed text-ink-muted">{member.bio}</p>

@@ -69,68 +69,60 @@ body {
   color: var(--ink);
 }
 
+/* Elements start slightly to the right before they glide in, which mustn't widen the page. */
+main { overflow-x: clip; }
+
 /* ------------------------------------------------------------------------
- * Motion
+ * Motion: one standard for every page.
+ *
+ * - Elements (cards, panels, charts, photos) glide in from the right, once, as a whole.
+ * - Headings and body copy never move sideways and never wait. No data-reveal on
+ *   them, nor on the founders, testimonials, FAQs, prices, forms or reasons to trust us.
+ * - Charts draw once, in under a second, then stay still.
+ * - One chart follows the scroll: MarketFallGraph, which stays pinned while its story plays.
+ * - Hover is one style: a 2px lift and a colour change, over 200ms.
+ * - Only two things move by themselves: the testimonials, with a pause button, and
+ *   the hero landscape's slow drift. Nothing else loops.
+ *
  * Everything below is switched off for visitors who ask for reduced motion.
  * --------------------------------------------------------------------- */
 
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-@keyframes wiggle {
-  0%, 100% { transform: rotate(0) scale(1); }
-  30% { transform: rotate(-8deg) scale(1.12); }
-  60% { transform: rotate(6deg) scale(1.12); }
-}
-@keyframes grow-x {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+:root {
+  --ease-settle: cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* Starts more gently, so the eye catches the movement before it settles. */
+  --ease-glide: cubic-bezier(0.35, 0.3, 0.2, 1);
 }
 
-/* Hero entrance: children with .enter fade up in sequence (set --i per child). */
-.enter {
-  animation: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: calc(var(--i, 0) * 110ms + 80ms);
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes grow-x { from { transform: scaleX(0); } }
+
+/* Content that appears after a click, or as a story plays: fades in place. */
+.fade-in { animation: fade-in 0.3s ease both; }
+/* The hero card's glide. Pure CSS, so it doesn't wait for scripts. Phones: just fades. */
+.glide-in { animation: fade-in 0.5s 0.15s var(--ease-glide) both; }
+@media (min-width: 48rem) {
+  .glide-in { animation-name: glide-in; }
 }
-.animate-float { animation: float 6s ease-in-out infinite; }
-.grow-x { transform-origin: left; animation: grow-x 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-.group:hover .hover-wiggle { animation: wiggle 0.6s ease-in-out; }
+@keyframes glide-in { from { opacity: 0; transform: translateX(96px); } }
+/* Chart bars and rules draw from the left. */
+.grow-x { transform-origin: left; animation: grow-x 0.6s var(--ease-settle) both; }
 
 /* Decision-style marker slides from the middle to its value (set --to). */
-@keyframes slide-marker {
-  from { left: 50%; opacity: 0; }
-  to { left: var(--to); opacity: 1; }
-}
+@keyframes slide-marker { from { left: 50%; opacity: 0; } }
 .scale-marker {
   left: var(--to);
   margin-left: -0.5rem;
-  animation: slide-marker 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: slide-marker 0.6s var(--ease-settle) both;
 }
 
-/* Welcome quiz: panel slides up (bottom sheet on phones, pop on desktop). */
-@keyframes quiz-pop {
-  from { opacity: 0; transform: translateY(40px) scale(0.98); }
-  to { opacity: 1; transform: none; }
-}
-/* Same-score demo: the current step's bar fills over the step's duration (set inline). */
-@keyframes step-fill { from { width: 0; } to { width: 100%; } }
-.step-fill { animation: step-fill 2s linear both; }
-/* Small pop for the "under pressure" arrow when it appears. */
-@keyframes bounce-in {
-  0% { transform: scale(0); }
-  60% { transform: scale(1.25); }
-  100% { transform: scale(1); }
-}
-.bounce-in { animation: bounce-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-/* Hero landscape: fades in after the text, faint behind the copy, strongest bottom right. */
-@keyframes landscape-in { from { opacity: 0; } }
+/* Dialogs and menus: panel rises slightly as it opens. */
+@keyframes quiz-pop { from { opacity: 0; transform: translateY(16px); } }
+.quiz-pop { animation: quiz-pop 0.3s var(--ease-settle) both; }
+.quiz-dialog::backdrop { animation: fade-in 0.3s ease both; }
+
+/* Hero landscape: faint behind the copy, strongest bottom right. HeroLandscape.tsx makes it rise. */
 .hero-landscape {
-  animation: landscape-in 1.8s 0.9s ease both;
+  animation: fade-in 0.6s ease both;
   /* Phones: the card covers the lower half, so the surface rises just above it. */
   mask-image: linear-gradient(to top, transparent, rgb(0 0 0 / 0.8) 18%, rgb(0 0 0 / 0.3) 45%, transparent 75%);
 }
@@ -140,105 +132,74 @@ body {
     mask-composite: intersect;
   }
 }
-/* The two guess cards take turns glowing, so it's clear they can be clicked. Stops on hover or focus. */
-@keyframes guess-glow {
-  0%, 50%, 100% { border-color: var(--line); box-shadow: 0 0 0 0 rgb(123 63 160 / 0); }
-  25% { border-color: var(--brand); box-shadow: 0 0 0 5px rgb(123 63 160 / 0.2); }
-}
-@keyframes guess-press {
-  0%, 50%, 100% { transform: scale(1); }
-  25% { transform: scale(1.06); }
-}
-.guess-card { animation: guess-glow 3.2s calc(var(--i, 0) * 1.6s + 2s) ease-in-out infinite; }
-.guess-card .guess-cta { animation: guess-press 3.2s calc(var(--i, 0) * 1.6s + 2s) ease-in-out infinite; }
-.guess-cards:is(:hover, :focus-within) :is(.guess-card, .guess-cta),
-.guess-card[inert],
-.guess-card[inert] .guess-cta { animation: none; }
-/*
- * General hero intro. The title appears word by word, alone in the centre, and a
- * gold line draws under it. Then each line moves to its place on the left, and
- * the rest follows. --move is when the title moves; --intro is when the rest appears.
- */
-@media (prefers-reduced-motion: no-preference) {
-  .hero-intro {
-    --move: 1.45s;
-    --intro: 2.05s;
-    --glide: cubic-bezier(0.7, 0, 0.15, 1);
-    /* From the title's resting place down to the middle of the visible hero. */
-    --title-drop: max(0px, 50svh - 184px);
-    --title-scale: 1;
-  }
-  /* Lets the lines measure the row (cqw), to centre themselves in it. */
-  .hero-intro .hero-grid { container-type: inline-size; }
-  .hero-intro .hero-title { transform-origin: 50cqw 50%; animation: title-settle 1.05s var(--move) var(--glide) both; }
-  .hero-intro .title-line { animation: title-left 1.05s calc(var(--move) + var(--i) * 30ms) var(--glide) both; }
-  .hero-intro .title-word { animation: title-word 0.7s calc(var(--i) * 75ms + 120ms) cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-  .hero-intro .title-rule { animation: grow-x 0.6s 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-
-  .hero-intro .enter { animation-duration: 0.75s; animation-delay: calc(var(--intro) + var(--i, 0) * 80ms - 240ms); }
-  /* The waves start faintly behind the title; HeroLandscape.tsx makes them rise as it moves. */
-  .hero-intro .hero-landscape { animation-duration: 1.2s; animation-delay: 0.2s; }
-  .hero-intro :is(.guess-card, .guess-cta) { animation-delay: calc(var(--intro) + var(--i, 0) * 1.6s + 1.4s); }
-}
-@media (prefers-reduced-motion: no-preference) and (min-width: 48rem) {
-  .hero-intro { --title-drop: max(0px, 50svh - 257px); --title-scale: 0.54; }
-  /*
-   * The title opens as one row. Hidden copies of the text make each line as wide as
-   * the whole row, and each part as wide as the text from there to the row's end, so
-   * the percentages below put every part in its place whatever the headline says.
-   */
-  .hero-intro .title-lines { contain: inline-size; }
-  .hero-intro :is(.title-lines .title-line, .title-part)::before { display: block; height: 0; overflow: hidden; visibility: hidden; white-space: nowrap; }
-  .hero-intro .title-lines .title-line::before { content: attr(data-row); }
-  .hero-intro .title-part::before { content: attr(data-rest); }
-  .hero-intro .title-lines .title-line { animation-name: title-row; }
-  .hero-intro .title-part { animation: title-part 1.05s calc(var(--move) + var(--i) * 30ms) var(--glide) both; }
-  .hero-intro .title-rule-line { animation-name: title-rule-up; }
-}
-@media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
-  .hero-intro { --title-drop: max(0px, 50svh - 238px); --title-scale: 0.74; }
-  /* The card comes in from the right as the title moves left. */
-  .hero-intro .hero-visual { animation-name: card-in; animation-duration: 0.9s; }
-}
-@media (prefers-reduced-motion: no-preference) and (min-width: 72rem) {
-  .hero-intro { --title-scale: 0.84; }
-}
-@keyframes title-row { from { transform: translate(calc(50cqw + 50%), calc(var(--rows-up) * -100%)); } }
-@keyframes title-part { from { transform: translateX(-100%); } }
-@keyframes title-rule-up { from { transform: translate(calc(50cqw - 50%), calc(var(--rows-up) * -1.1em)); } }
-@keyframes title-word { from { opacity: 0; filter: blur(8px); transform: translateY(0.5em); } }
-@keyframes title-settle { from { transform: translateY(var(--title-drop)) scale(var(--title-scale)); } }
-/* Half the row, less half the line: the line's centre sits on the row's centre. */
-@keyframes title-left { from { transform: translateX(calc(50cqw - 50%)); } }
-@keyframes card-in { from { opacity: 0; transform: translateX(72px); } }
-.quiz-pop { animation: quiz-pop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-.quiz-dialog::backdrop { animation: backdrop-in 0.4s ease both; }
-@keyframes backdrop-in { from { opacity: 0; } }
 
 /*
- * Scroll reveal: elements with [data-reveal] start hidden and are shown by
- * <RevealObserver/>. Only hidden when scripting is on, so content is never
- * lost without JavaScript. Stagger with style="--d: 2" (steps of 90ms).
+ * Scroll reveal, triggered by <RevealObserver/>. Only hidden when scripting is
+ * on, so content is never lost without JavaScript. Stagger with style="--d: 2"
+ * (steps of 60ms).
+ *   data-reveal          an element glides in from the right (phones: just fades)
+ *   data-reveal="draw"   a line draws from the left
+ *   data-reveal="chart"  the element stays put; the chart parts inside it draw
  */
 @media (scripting: enabled) {
-  [data-reveal] {
+  [data-reveal=""], [data-reveal="true"] {
     opacity: 0;
-    transform: translateY(28px);
-    transition:
-      opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
-      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
-    transition-delay: calc(var(--d, 0) * 90ms);
+    transition: opacity 0.3s ease calc(var(--d, 0) * 60ms);
   }
-  [data-reveal="scale"] { transform: scale(0.92); }
-  [data-reveal="left"] { transform: translateX(-28px); }
-  [data-reveal="draw"] { opacity: 1; transform: scaleX(0); transform-origin: left; transition-duration: 1.2s; }
+  @media (min-width: 48rem) {
+    [data-reveal=""], [data-reveal="true"] {
+      transform: translateX(96px);
+      transition:
+        opacity 0.5s var(--ease-glide) calc(var(--d, 0) * 60ms),
+        transform 0.5s var(--ease-glide) calc(var(--d, 0) * 60ms);
+    }
+  }
+  [data-reveal="draw"] { transform: scaleX(0); transform-origin: left; transition: transform 0.9s var(--ease-settle); }
   [data-reveal][data-shown] { opacity: 1; transform: none; }
 
-  /* MarketFallGraph: the lines draw from left to right, then their names appear. */
-  .graph-lines { clip-path: inset(-10px 100% -10px -10px); transition: clip-path 1.8s 0.5s cubic-bezier(0.4, 0, 0.3, 1); }
-  .graph-end { opacity: 0; transition: opacity 0.5s 2s; }
-  [data-shown] .graph-lines { clip-path: inset(-10px); }
-  [data-shown] .graph-end { opacity: 1; }
+  /* LevelMeter: the filled steps draw one after another (set --i). */
+  .meter-step { transform: scaleX(0); transform-origin: left; transition: transform 0.25s calc(var(--i, 0) * 150ms) ease-out; }
+  [data-shown] .meter-step { transform: none; }
+}
+
+/*
+ * MarketFallGraph. The card is pinned while the visitor scrolls through its track;
+ * the invisible .fall-step bands mark where each phase starts (when a band's top
+ * reaches the middle of the screen). Each phase gets --step of scrolling.
+ */
+.fall-track {
+  --top: 7.5rem; /* below the sticky header, which has a second row until lg */
+  --card: min(100svh - var(--top) - 1rem, 46rem);
+  --step: 50svh;
+  position: relative;
+  height: calc(var(--card) + 4 * var(--step));
+}
+@media (min-width: 64rem) { .fall-track { --top: 5.5rem; } }
+.fall-card { position: sticky; top: var(--top); height: var(--card); }
+.fall-steps { position: absolute; inset: 0; display: flex; flex-direction: column; pointer-events: none; }
+.fall-step { flex: none; height: var(--step); }
+/* The middle of the screen is already this far down the track when the card pins. */
+.fall-step:first-child { height: calc(50svh - var(--top) + var(--step)); }
+/* Too short to pin (phones held sideways), or no scripts: an ordinary card. */
+@media (max-height: 35rem), (scripting: none) {
+  .fall-track { height: auto; }
+  .fall-card { position: relative; top: 0; height: 34rem; }
+  .fall-step, .fall-step:first-child { height: 25%; }
+}
+
+/* Lines are uncovered from the left, up to --to. The market first, then the clients. */
+.fall-line {
+  clip-path: inset(-10px calc(100% - var(--to)) -10px -10px);
+  transition: clip-path 0.6s cubic-bezier(0.4, 0, 0.3, 1);
+}
+.fall-line-late { transition-delay: 0.25s; }
+/* Tags and dots rise in after the lines, one after another (set --i), and leave at once. */
+.fall-pop { opacity: 0; transform: translateY(6px); transition: opacity 0.15s ease, transform 0.15s ease; }
+.fall-pop[data-on="true"] {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  transition-delay: calc(0.65s + var(--i, 0) * 0.2s);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -36,11 +36,11 @@ export default async function PaperPage({ params }: PageProps<"/research/[slug]"
             <Link href="/research" className="text-sm font-medium text-ink-muted transition hover:text-ink">
               ← All research
             </Link>
-            <p className="enter mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-gold-ink">{paper.kind}</p>
-            <h1 className="enter mt-3 font-heading text-4xl leading-[1.1] font-medium text-ink md:text-5xl" style={{ "--i": 1 } as React.CSSProperties}>
+            <p className="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-gold-ink">{paper.kind}</p>
+            <h1 className="mt-3 font-heading text-4xl leading-[1.1] font-medium text-ink md:text-5xl">
               {paper.title}
             </h1>
-            <p className="enter mt-4 text-xl leading-relaxed text-ink-muted" style={{ "--i": 2 } as React.CSSProperties}>
+            <p className="mt-4 text-xl leading-relaxed text-ink-muted">
               {paper.subtitle}
             </p>
             {/* Phones: the download form sits below the article, so offer a shortcut. */}

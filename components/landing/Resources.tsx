@@ -14,7 +14,7 @@ export function Resources() {
   return (
     <section id="research" className="scroll-mt-32 bg-paper-soft py-20 md:py-24">
       <div className="mx-auto max-w-6xl px-5">
-        <div className="flex flex-wrap items-end justify-between gap-4" data-reveal>
+        <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-(--tier-accent-ink)">Research &amp; events</p>
             <h2 className="mt-3 font-heading text-3xl leading-tight font-medium text-ink md:text-[42px]">

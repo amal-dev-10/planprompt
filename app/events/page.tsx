@@ -38,11 +38,11 @@ export default function EventsPage() {
 
       <section id="updates" className="scroll-mt-28 bg-brand-deep py-14 text-white">
         <div className="mx-auto grid max-w-6xl gap-8 px-5 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-          <div data-reveal>
+          <div>
             <h2 className="font-heading text-2xl font-medium md:text-3xl">Hear about the next event first</h2>
             <p className="mt-2 text-heather">One email when a new event is announced. Nothing else.</p>
           </div>
-          <div data-reveal>
+          <div>
             <EventUpdates />
           </div>
         </div>
@@ -67,10 +67,10 @@ function EventGroup({
 }) {
   return (
     <div id={id} className="scroll-mt-32">
-      <h2 className="font-heading text-2xl font-medium text-ink md:text-3xl" data-reveal>
+      <h2 className="font-heading text-2xl font-medium text-ink md:text-3xl">
         {title}
       </h2>
-      <p className="mt-2 text-ink-muted" data-reveal>
+      <p className="mt-2 text-ink-muted">
         {events.length > 0 ? intro : empty}
       </p>
       {events.length > 0 && (

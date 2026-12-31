@@ -24,12 +24,12 @@ export function Showcase({ content }: { content: PageContent }) {
   return (
     <section id="showcase" className={`scroll-mt-32 py-20 md:py-28 ${bg}`}>
       <div className="mx-auto max-w-6xl px-5">
-        <div className="max-w-2xl" data-reveal>
+        <div className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-(--tier-accent-ink)">{eyebrow}</p>
           <h2 className="mt-3 font-heading text-3xl leading-tight font-medium text-ink md:text-[42px]">{heading}</h2>
           <p className="mt-4 text-lg leading-relaxed text-ink-muted">{intro}</p>
         </div>
-        <div className="mt-12" data-reveal style={{ "--d": 2 } as React.CSSProperties}>
+        <div className="mt-12" data-reveal>
           <Body />
         </div>
       </div>

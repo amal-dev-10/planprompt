@@ -9,6 +9,7 @@ import { ResearchCallDialog } from "@/components/site/ResearchCallDialog";
 import { Resources } from "./Resources";
 import { SampleReportPreview } from "./SampleReportPreview";
 import { Showcase } from "./Showcase";
+import { TrustSection } from "./TrustSection";
 import { TypePicker } from "./TypePicker";
 import {
   Cta,
@@ -48,6 +49,7 @@ export function LandingPage({ content }: { content: PageContent }) {
         {content.layout.map((key) => (
           <Section key={key} name={key} content={content} />
         ))}
+        <TrustSection />
         <FoundersSection />
         <SampleReportPreview />
         <Resources />

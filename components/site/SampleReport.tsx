@@ -7,15 +7,23 @@ const R = SAMPLE_REPORT;
 
 /**
  * Low / Moderate / High as a three-step meter. One colour for every level:
- * no result is "good" or "bad", so the meter mustn't suggest it.
+ * no result is "good" or "bad", so the meter mustn't suggest it. With `draw`,
+ * the steps fill in once, when the meter scrolls into view.
  */
-export function LevelMeter({ score }: { score: Level }) {
+export function LevelMeter({ score, draw = false }: { score: Level; draw?: boolean }) {
   const filled = LEVELS.indexOf(score) + 1;
   return (
     <span className="flex shrink-0 items-center gap-2.5">
-      <span className="flex gap-1" aria-hidden="true">
+      <span className="flex gap-1" aria-hidden="true" data-reveal={draw ? "chart" : undefined}>
         {LEVELS.map((l, i) => (
-          <span key={l} className={`h-2 w-6 rounded-full ${i < filled ? "bg-(--tier-accent)" : "bg-line"}`} />
+          <span key={l} className="h-2 w-6 overflow-hidden rounded-full bg-line">
+            {i < filled && (
+              <span
+                className={`block h-full rounded-full bg-(--tier-accent) ${draw ? "meter-step" : ""}`}
+                style={{ "--i": i } as React.CSSProperties}
+              />
+            )}
+          </span>
         ))}
       </span>
       <span className="w-[4.5rem] text-sm font-semibold text-(--tier-accent-ink)">{score}</span>
@@ -45,7 +53,7 @@ function Trait({ trait }: { trait: ReportTrait }) {
     <Row note={trait.adviser}>
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
         <h4 className="text-lg font-semibold text-ink">{trait.name}</h4>
-        <LevelMeter score={trait.score} />
+        <LevelMeter score={trait.score} draw />
       </div>
       <p className="mt-3 leading-relaxed text-ink">{trait.meaning}</p>
       <p className="mt-2 text-sm leading-relaxed text-ink-muted">{trait.about}</p>

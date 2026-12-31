@@ -10,7 +10,7 @@ export function SampleReportPreview() {
   return (
     <section id="sample-report" className="scroll-mt-32 overflow-hidden bg-white py-20 md:py-28">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 lg:grid-cols-[0.9fr_1.1fr]">
-        <div data-reveal="left">
+        <div>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-(--tier-accent-ink)">See it first</p>
           <h2 className="mt-3 font-heading text-3xl leading-tight font-medium text-ink md:text-[42px]">
             See a client report before you commit.
@@ -20,19 +20,19 @@ export function SampleReportPreview() {
           </p>
           <Link
             href={SAMPLE_REPORT_URL}
-            className="group mt-8 inline-flex items-center gap-2 rounded-lg bg-(--tier-accent) px-6 py-3.5 font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:shadow-lg"
+            className="group mt-8 inline-flex items-center gap-2 rounded-lg bg-(--tier-accent) px-6 py-3.5 font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:shadow-lg"
           >
             See the sample report
-            <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+            <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1">→</span>
           </Link>
         </div>
 
-        <div data-reveal style={{ "--d": 2 } as React.CSSProperties}>
+        <div data-reveal>
           <Link
             href={SAMPLE_REPORT_URL}
             aria-hidden="true"
             tabIndex={-1}
-            className="relative block max-h-[30rem] overflow-hidden rounded-t-2xl bg-white shadow-2xl shadow-black/10 ring-1 ring-line transition-transform duration-500 hover:-translate-y-1.5"
+            className="relative block max-h-[30rem] overflow-hidden rounded-t-2xl bg-white shadow-2xl shadow-black/10 ring-1 ring-line transition-transform duration-200 hover:-translate-y-0.5"
           >
             <div className="bg-(--tier-tint) px-6 py-6 sm:px-8">
               <p className="font-heading text-xl leading-tight font-medium text-ink">{title}</p>
@@ -53,7 +53,7 @@ export function SampleReportPreview() {
                   <li key={t.name} className="py-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="font-medium text-ink">{t.name}</span>
-                      <LevelMeter score={t.score} />
+                      <LevelMeter score={t.score} draw />
                     </div>
                     <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{t.meaning}</p>
                   </li>

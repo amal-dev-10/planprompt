@@ -2,28 +2,50 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
+/** The bottom of the screen that doesn't count as "in view" yet, so nothing glides unseen at the edge. */
+const EDGE = 0.15;
+const THRESHOLDS = Array.from({ length: 21 }, (_, i) => i / 20);
+
 /**
- * Shows every [data-reveal] element on the page as it scrolls into view.
- * Mounted once per page in LandingPage, so sections can stay Server Components
- * and only add a `data-reveal` attribute.
+ * Shows every [data-reveal] element on the page once it is properly in view:
+ * 40% of it, or for tall elements 30% of the screen, above the bottom edge.
+ * Mounted once per page, so sections can stay Server Components and only add a
+ * `data-reveal` attribute. For cards, charts and photos, never headings or body
+ * copy: see Motion in globals.css.
  */
 export function RevealObserver() {
   useEffect(() => {
+    const waiting = new Set(document.querySelectorAll("[data-reveal]:not([data-shown])"));
+    const show = (el: Element) => {
+      el.setAttribute("data-shown", "");
+      observer.unobserve(el);
+      waiting.delete(el);
+    };
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.setAttribute("data-shown", "");
-            observer.unobserve(entry.target);
-          }
+          if (!entry.isIntersecting) continue;
+          const needed = Math.min(entry.boundingClientRect.height * 0.4, window.innerHeight * 0.3);
+          if (entry.intersectionRect.height >= needed) show(entry.target);
         }
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
+      { rootMargin: `0px 0px -${EDGE * 100}% 0px`, threshold: THRESHOLDS },
     );
-    document
-      .querySelectorAll("[data-reveal]:not([data-shown])")
-      .forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    waiting.forEach((el) => observer.observe(el));
+
+    // At the end of the page there is no more scrolling, so show whatever is left on screen.
+    const onScroll = () => {
+      if (window.innerHeight + window.scrollY < document.documentElement.scrollHeight - 4) return;
+      waiting.forEach((el) => {
+        const box = el.getBoundingClientRect();
+        if (box.top < window.innerHeight && box.bottom > 0) show(el);
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
   return null;
 }
@@ -47,7 +69,7 @@ export function usePrefersReducedMotion() {
 /** Counts from 0 to `value` once the element is on screen. */
 export function CountUp({
   value,
-  duration = 1400,
+  duration = 900,
   suffix = "",
 }: {
   value: number;
@@ -66,9 +88,12 @@ export function CountUp({
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       observer.disconnect();
-      const start = performance.now();
+      // Inside a card that hasn't glided in yet: wait for it, so the count is seen.
+      const card = el.closest("[data-reveal]");
+      let start = performance.now();
       const tick = (now: number) => {
-        const t = Math.min(1, (now - start) / duration);
+        if (card && !card.hasAttribute("data-shown")) start = now;
+        const t = Math.min(1, Math.max(0, now - start) / duration);
         const eased = 1 - Math.pow(1 - t, 3);
         setShown(Math.round(value * eased));
         if (t < 1) frame = requestAnimationFrame(tick);
@@ -88,42 +113,6 @@ export function CountUp({
       {reduced ? value : shown}
       {suffix}
     </span>
-  );
-}
-
-/** Tilts its child slightly towards the pointer. Desktop pointers only. */
-export function Tilt({
-  children,
-  max = 6,
-  className = "",
-}: {
-  children: React.ReactNode;
-  max?: number;
-  className?: string;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduced = usePrefersReducedMotion();
-
-  function onMove(e: React.PointerEvent<HTMLDivElement>) {
-    if (reduced || e.pointerType !== "mouse" || !ref.current) return;
-    const r = ref.current.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    ref.current.style.transform = `perspective(900px) rotateX(${(-y * max).toFixed(2)}deg) rotateY(${(x * max).toFixed(2)}deg)`;
-  }
-  function onLeave() {
-    if (ref.current) ref.current.style.transform = "";
-  }
-
-  return (
-    <div
-      ref={ref}
-      onPointerMove={onMove}
-      onPointerLeave={onLeave}
-      className={`transition-transform duration-300 ease-out will-change-transform ${className}`}
-    >
-      {children}
-    </div>
   );
 }
 

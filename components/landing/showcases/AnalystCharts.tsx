@@ -200,21 +200,21 @@ function RiskGapChart() {
                   {/* Connector */}
                   <span
                     aria-hidden="true"
-                    className="absolute top-1/2 h-0.5 -translate-y-1/2 transition-all duration-1000 ease-[cubic-bezier(.2,.8,.2,1)]"
+                    className="absolute top-1/2 h-0.5 -translate-y-1/2 transition-all duration-500 ease-[cubic-bezier(.2,.8,.2,1)]"
                     style={{
                       left: `${inView ? lo : c.stated}%`,
                       width: `${inView ? hi - lo : 0}%`,
                       background: CHART.axis,
-                      transitionDelay: `${i * 70}ms`,
+                      transitionDelay: `${i * 40}ms`,
                     }}
                   />
                   <Dot left={c.stated} color={CHART.stated} />
-                  <Dot left={beh} color={CHART.behavioural} delay={i * 70} />
+                  <Dot left={beh} color={CHART.behavioural} delay={i * 40} />
                   {/* One selective direct label: the biggest gap */}
                   {i === biggest && inView && (
                     <span
-                      className="enter absolute top-1/2 ml-3 -translate-y-1/2 text-xs font-semibold text-ink-muted"
-                      style={{ left: `${hi}%`, "--i": 8 } as React.CSSProperties}
+                      className="fade-in absolute top-1/2 ml-3 -translate-y-1/2 text-xs font-semibold text-ink-muted"
+                      style={{ left: `${hi}%`, animationDelay: "700ms" }}
                     >
                       {signed(c.behavioural - c.stated)}
                     </span>
@@ -261,7 +261,7 @@ function Dot({ left, color, delay = 0 }: { left: number; color: string; delay?: 
   return (
     <span
       aria-hidden="true"
-      className="absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-white transition-[left] duration-1000 ease-[cubic-bezier(.2,.8,.2,1)]"
+      className="absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-white transition-[left] duration-500 ease-[cubic-bezier(.2,.8,.2,1)]"
       style={{ left: `${left}%`, background: color, transitionDelay: `${delay}ms` }}
     />
   );
@@ -312,17 +312,17 @@ function BookChart() {
               <div className="relative mt-1.5 flex h-6 items-center">
                 <span
                   aria-hidden="true"
-                  className="h-6 rounded-r-[4px] transition-[width,filter] duration-1000 ease-[cubic-bezier(.2,.8,.2,1)]"
+                  className="h-6 rounded-r-[4px] transition-[width,filter] duration-500 ease-[cubic-bezier(.2,.8,.2,1)]"
                   style={{
                     width: inView ? `${(t.clients / max) * 85}%` : "0%",
                     background: CHART.behavioural,
-                    transitionDelay: `${i * 90}ms`,
+                    transitionDelay: `${i * 60}ms`,
                     filter: active === i ? "brightness(1.15)" : undefined,
                   }}
                 />
                 <span
-                  className="ml-2 text-sm font-semibold tabular-nums text-ink transition-opacity duration-500"
-                  style={{ opacity: inView ? 1 : 0, transitionDelay: `${400 + i * 90}ms` }}
+                  className="ml-2 text-sm font-semibold tabular-nums text-ink transition-opacity duration-300"
+                  style={{ opacity: inView ? 1 : 0, transitionDelay: `${300 + i * 60}ms` }}
                 >
                   {t.clients}
                 </span>

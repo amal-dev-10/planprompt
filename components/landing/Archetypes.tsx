@@ -17,7 +17,7 @@ export function Archetypes({ active }: { active: TierSlug | null }) {
   return (
     <section id="archetypes" className="scroll-mt-32 bg-brand-deep py-20 text-white md:py-28">
       <div className="mx-auto grid max-w-6xl gap-14 px-5 lg:grid-cols-[0.75fr_1.25fr]">
-        <div className="lg:sticky lg:top-32 lg:self-start" data-reveal="left">
+        <div className="lg:sticky lg:top-32 lg:self-start">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
             Wealth Dharma
           </p>
@@ -32,10 +32,10 @@ export function Archetypes({ active }: { active: TierSlug | null }) {
           </p>
           <a
             href={QUIZ_URL}
-            className="group mt-8 inline-flex items-center gap-2 rounded-lg bg-white px-7 py-3.5 font-semibold text-brand transition duration-300 hover:-translate-y-0.5 hover:bg-lavender hover:shadow-lg hover:shadow-black/20"
+            className="group mt-8 inline-flex items-center gap-2 rounded-lg bg-white px-7 py-3.5 font-semibold text-brand transition duration-200 hover:-translate-y-0.5 hover:bg-lavender hover:shadow-lg hover:shadow-black/20"
           >
             Discover your financial personality
-            <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+            <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
           </a>
           <p className="mt-4 flex items-center gap-2 text-sm text-heather">
             <span className="text-heather" aria-hidden="true">✓</span>
@@ -44,8 +44,8 @@ export function Archetypes({ active }: { active: TierSlug | null }) {
         </div>
 
         <div className="space-y-6 [&:has(.tier-row:hover)_.tier-row:not(:hover)]:opacity-50">
-          {TIER_GROUPS.map((group, i) => (
-            <TierRow key={group.slug} group={group} active={active} rowIndex={i} />
+          {TIER_GROUPS.map((group) => (
+            <TierRow key={group.slug} group={group} active={active} />
           ))}
         </div>
       </div>
@@ -56,11 +56,9 @@ export function Archetypes({ active }: { active: TierSlug | null }) {
 function TierRow({
   group,
   active,
-  rowIndex,
 }: {
   group: TierGroup;
   active: TierSlug | null;
-  rowIndex: number;
 }) {
   const isActive = active === group.slug;
   const dimmed = active !== null && !isActive;
@@ -97,18 +95,12 @@ function TierRow({
       </div>
       <div className={`grid gap-3 ${cols}`}>
         {group.archetypes.map((a, i) => (
-          // Wrapper handles the scroll reveal so it doesn't fight the tile's hover transition.
-          <div key={a.name} data-reveal="scale" style={{ "--d": rowIndex * 2 + i } as CSSProperties}>
+          <div key={a.name} data-reveal style={{ "--d": i } as CSSProperties}>
             <a
               href={`/for/${group.slug}`}
-              className={`group relative flex h-full min-h-32 flex-col items-center justify-center gap-3 overflow-hidden rounded-xl px-3 py-5 text-center text-sm font-semibold transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/30 ${style}`}
+              className={`group relative flex h-full min-h-32 flex-col items-center justify-center gap-3 overflow-hidden rounded-xl px-3 py-5 text-center text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/30 ${style}`}
             >
-              {/* Shine sweep */}
-              <span
-                aria-hidden="true"
-                className="absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-white/20 transition-transform duration-700 ease-out group-hover:translate-x-[400%]"
-              />
-              <AnimalIcon name={a.icon} className="hover-wiggle h-11 w-16" />
+              <AnimalIcon name={a.icon} className="h-11 w-16" />
               {a.name}
             </a>
           </div>

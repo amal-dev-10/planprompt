@@ -5,7 +5,6 @@ import { OpenResearchCall } from "./ResearchCallDialog";
 export function ResearchCallBand({ from, heading }: { from: string; heading?: string }) {
   return (
     <div
-      data-reveal
       className="flex flex-col gap-5 rounded-2xl bg-brand-deep px-6 py-6 text-white sm:flex-row sm:items-center sm:justify-between sm:px-8"
     >
       <div>
@@ -18,7 +17,7 @@ export function ResearchCallBand({ from, heading }: { from: string; heading?: st
       <div className="flex shrink-0 flex-wrap items-center gap-4">
         <OpenResearchCall
           from={from}
-          className="rounded-lg bg-white px-5 py-3 font-semibold text-brand-deep transition duration-300 hover:-translate-y-0.5 hover:bg-lavender"
+          className="rounded-lg bg-white px-5 py-3 font-semibold text-brand-deep transition duration-200 hover:-translate-y-0.5 hover:bg-lavender"
         >
           Book a research call
         </OpenResearchCall>

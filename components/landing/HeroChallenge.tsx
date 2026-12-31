@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import { HERO_CHALLENGE, SAME_SCORE_DEMO } from "@/lib/tiers";
 import { MARKET_FALL_EVENT } from "./HeroLandscape";
 
@@ -34,13 +34,13 @@ export function HeroChallenge() {
         <h2 className="font-heading text-[clamp(1rem,7.2cqi,1.75rem)] leading-tight font-medium">{HERO_CHALLENGE.question}</h2>
       </div>
 
-      <div className="guess-cards mt-5 grid grid-cols-2 gap-3 sm:gap-4">
+      <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-4">
         {clients.map((c, i) => {
           const sells = c.reaction === "down";
           return (
             <div key={c.name} className="perspective-distant">
               <div
-                className={`grid h-full transition-transform duration-700 ease-[cubic-bezier(.2,.8,.2,1)] transform-3d ${revealed ? "rotate-y-180" : ""}`}
+                className={`grid h-full transition-transform duration-400 ease-[cubic-bezier(.2,.8,.2,1)] transform-3d ${revealed ? "rotate-y-180" : ""}`}
                 style={{ transitionDelay: revealed && i !== guess ? "150ms" : "0ms" }}
               >
                 {/* Front: all a risk score tells you */}
@@ -48,16 +48,15 @@ export function HeroChallenge() {
                   type="button"
                   onClick={() => makeGuess(i)}
                   inert={revealed}
-                  style={{ "--i": i } as CSSProperties}
-                  className="guess-card group flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-line bg-paper-soft px-3 py-5 text-center transition-colors [grid-area:1/1] backface-hidden hover:border-brand hover:bg-lavender focus-visible:border-brand focus-visible:bg-lavender"
+                  className="group flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-line bg-paper-soft px-3 py-5 text-center transition-colors [grid-area:1/1] backface-hidden hover:border-brand hover:bg-lavender focus-visible:border-brand focus-visible:bg-lavender"
                 >
                   <span className="font-semibold">{c.name}</span>
                   <span className="mt-0.5 text-xs text-ink-muted">Age {c.age}</span>
                   <span className="mt-2 font-heading text-5xl leading-none font-medium">{score}</span>
                   <span className="mt-1 text-xs text-ink-muted">risk score</span>
-                  <span className="guess-cta mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-brand-deep px-2 py-2.5 text-sm font-semibold text-white shadow-md shadow-brand-deep/30 transition group-hover:bg-brand">
+                  <span className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-brand-deep px-2 py-2.5 text-sm font-semibold text-white shadow-md shadow-brand-deep/30 transition group-hover:bg-brand">
                     Pick {c.name}
-                    <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-0.5">→</span>
+                    <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
                   </span>
                 </button>
 
@@ -87,13 +86,13 @@ export function HeroChallenge() {
         <p className={`self-center text-center text-sm text-ink-muted transition-opacity [grid-area:1/1] ${revealed ? "opacity-0" : ""}`} aria-hidden={revealed}>
           {HERO_CHALLENGE.prompt}
         </p>
-        <div className={`transition-opacity delay-500 duration-500 [grid-area:1/1] ${revealed ? "" : "opacity-0"}`} inert={!revealed}>
+        <div className={`transition-opacity delay-300 duration-300 [grid-area:1/1] ${revealed ? "" : "opacity-0"}`} inert={!revealed}>
           <p ref={resultRef} tabIndex={-1} className="font-heading text-lg leading-snug font-medium outline-none">
             {guess === null || guess === answer ? HERO_CHALLENGE.right : HERO_CHALLENGE.wrong}
           </p>
           <a href="#problem" className="group mt-2 inline-flex items-center gap-1.5 font-semibold text-brand hover:underline">
             {HERO_CHALLENGE.next}
-            <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
+            <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-y-0.5">↓</span>
           </a>
         </div>
       </div>

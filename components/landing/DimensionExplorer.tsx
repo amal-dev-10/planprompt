@@ -1,63 +1,25 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { DIMENSIONS, type DimensionVisual } from "@/lib/tiers";
-import { usePrefersReducedMotion } from "./motion";
 
-const AUTOPLAY_MS = 6000;
-
-/**
- * Tabbed explorer for the four dimensions. Plays through the tabs on its own
- * while it's on screen, until the visitor hovers or picks one.
- */
+/** Tabbed explorer for the four dimensions. Changes only when the visitor picks a tab. */
 export function DimensionExplorer() {
   const [active, setActive] = useState(0);
-  const [autoplay, setAutoplay] = useState(true);
-  const [paused, setPaused] = useState(false);
-  const [onScreen, setOnScreen] = useState(false);
-  const reduced = usePrefersReducedMotion();
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting), {
-      threshold: 0.4,
-    });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  const running = autoplay && !paused && onScreen && !reduced;
-  useEffect(() => {
-    if (!running) return;
-    const id = setTimeout(() => setActive((a) => (a + 1) % DIMENSIONS.length), AUTOPLAY_MS);
-    return () => clearTimeout(id);
-  }, [running, active]);
-
-  function select(i: number) {
-    setActive(i);
-    setAutoplay(false);
-  }
 
   function onKeyDown(e: React.KeyboardEvent) {
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft" && e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
     e.preventDefault();
     const dir = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1;
     const next = (active + dir + DIMENSIONS.length) % DIMENSIONS.length;
-    select(next);
+    setActive(next);
     document.getElementById(`dim-tab-${next}`)?.focus();
   }
 
   const d = DIMENSIONS[active];
 
   return (
-    <div
-      ref={ref}
-      className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]"
-      onPointerEnter={() => setPaused(true)}
-      onPointerLeave={() => setPaused(false)}
-    >
+    <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
       <div role="tablist" aria-label="Dimensions" aria-orientation="vertical" className="space-y-3" onKeyDown={onKeyDown}>
         {DIMENSIONS.map((dim, i) => {
           const selected = i === active;
@@ -70,7 +32,7 @@ export function DimensionExplorer() {
               aria-selected={selected}
               aria-controls="dim-panel"
               tabIndex={selected ? 0 : -1}
-              onClick={() => select(i)}
+              onClick={() => setActive(i)}
               className={`group relative w-full overflow-hidden rounded-2xl border p-5 text-left transition-all duration-300 ${
                 selected
                   ? "border-(--tier-accent)/40 bg-white shadow-lg shadow-(--tier-accent)/10"
@@ -96,15 +58,6 @@ export function DimensionExplorer() {
                   </p>
                 </div>
               </div>
-              {/* Autoplay progress */}
-              {selected && running && (
-                <span
-                  key={active}
-                  aria-hidden="true"
-                  className="grow-x absolute inset-x-0 bottom-0 h-0.5 bg-(--tier-accent)"
-                  style={{ animationDuration: `${AUTOPLAY_MS}ms`, animationTimingFunction: "linear" }}
-                />
-              )}
             </button>
           );
         })}
@@ -116,12 +69,12 @@ export function DimensionExplorer() {
         aria-labelledby={`dim-tab-${active}`}
         className="relative overflow-hidden rounded-3xl bg-brand-deep p-7 text-white md:p-9"
       >
-        {/* key forces a re-mount so the content animates in on every switch */}
+        {/* key forces a re-mount so the chart draws on every switch */}
         <div key={active} className="relative">
-          <p className="enter text-xs font-semibold uppercase tracking-[0.2em] text-gold" style={{ "--i": 0 } as React.CSSProperties}>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
             Sample question
           </p>
-          <p className="enter mt-3 font-heading text-2xl leading-snug md:text-[28px]" style={{ "--i": 1 } as React.CSSProperties}>
+          <p className="mt-3 font-heading text-2xl leading-snug md:text-[28px]">
             {d.question}
           </p>
           <div className="mt-8 rounded-2xl bg-white/[0.06] p-5 ring-1 ring-white/10">
@@ -151,7 +104,7 @@ function Visual({ visual }: { visual: DimensionVisual }) {
             <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-white/10">
               <div
                 className={`grow-x h-full rounded-full ${b.muted ? "bg-white/35" : "bg-gold"}`}
-                style={{ width: `${b.value}%`, animationDelay: `${200 + i * 120}ms` }}
+                style={{ width: `${b.value}%`, animationDelay: `${i * 80}ms` }}
               />
             </div>
           </li>
@@ -170,7 +123,7 @@ function Visual({ visual }: { visual: DimensionVisual }) {
           <div className="relative mt-2 h-1.5 rounded-full bg-white/15">
             <span
               className="scale-marker absolute top-1/2 size-4 -translate-y-1/2 rounded-full bg-gold ring-4 ring-gold/25"
-              style={{ "--to": `${s.value}%`, animationDelay: `${200 + i * 140}ms` } as React.CSSProperties}
+              style={{ "--to": `${s.value}%`, animationDelay: `${i * 80}ms` } as React.CSSProperties}
             />
           </div>
         </li>

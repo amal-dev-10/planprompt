@@ -701,18 +701,42 @@ export const SAME_SCORE_DEMO = {
 } as const;
 
 /**
- * The graph under the demo: how much of each client's money is in shares, month by
- * month around a 20% market fall. Made-up numbers for the two SAME_SCORE_DEMO clients.
- * They hold the same until month 0; the fall itself takes both from 60% to 55%.
+ * The scroll story under the demo: the market falls 20%, then the two SAME_SCORE_DEMO
+ * clients go opposite ways. Made-up numbers. Client values are the share of their money
+ * in shares; market values are an index, with the start at 100.
  */
 export const MARKET_FALL_GRAPH = {
   title: "One market fall. Two opposite reactions.",
   subtitle: "Share of each client's money held in shares",
-  months: [-3, -2, -1, 0, 1, 2, 3, 4, 5, 6],
-  /** Same order as SAME_SCORE_DEMO.clients */
+  points: ["Before", "−1 mo", "Fall", "+1 mo", "+3 mo", "+6 mo"],
+  /** Position in `points` where the market falls. Up to here the two clients are the same. */
+  fall: 2,
+  market: [100, 104, 83, 85, 90, 97],
+  /** Scroll steps, and the last point each one draws. */
+  phases: [
+    { label: "Steady state", upTo: 1 },
+    { label: "Market falls", upTo: 2 },
+    { label: "The split", upTo: 4 },
+    { label: "6 months later", upTo: 5 },
+  ],
+  crash: { title: "Market falls 20%", body: "Sensex drops from 72k to 58k" },
+  /** Same order as SAME_SCORE_DEMO.clients, which holds their type, value, priority and style. */
   series: [
-    { name: "Rahul", action: "Buys more", values: [60, 60, 60, 55, 61, 67, 71, 74, 75, 75] },
-    { name: "Rohith", action: "Sells everything", values: [60, 60, 60, 55, 30, 12, 0, 0, 0, 0] },
+    {
+      name: "Rahul",
+      values: [60, 60, 55, 61, 71, 75],
+      split: { title: "Rahul sees opportunity", body: "Peers are talking bargains, so he acts fast" },
+      end: { title: "Rahul: 75% in shares", body: "Acted early, now waiting", note: "Risk: may over-concentrate without guardrails" },
+      /** Shown on each dot, from the fall onward */
+      why: ["Sees a bargain, not a loss.", "Hears peers are buying and buys too.", "Keeps adding, with his business in mind.", "Acted early, now waiting."],
+    },
+    {
+      name: "Rohith",
+      values: [60, 60, 55, 30, 0, 0],
+      split: { title: "Rohith's family says sell", body: "Talking it over confirms the fear, so he moves to FDs" },
+      end: { title: "Rohith: 0% in shares", body: "Still fully out after 6 months", note: "Misses the recovery entirely" },
+      why: ["Worries about his parents' medical fund.", "Talks to family and starts selling.", "Has moved everything to FDs.", "Still fully out. Misses the recovery."],
+    },
   ],
 } as const;
 

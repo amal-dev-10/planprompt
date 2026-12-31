@@ -26,15 +26,15 @@ export default function ResearchCallPage() {
       <section className="relative isolate overflow-hidden bg-brand-deep text-white">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:py-20 lg:grid-cols-[1fr_1.05fr] lg:items-start">
           <div className="lg:pt-6">
-            <p className="enter text-xs font-semibold uppercase tracking-[0.2em] text-gold">Research call</p>
-            <h1 className="enter mt-4 font-heading text-4xl leading-[1.1] font-medium md:text-5xl" style={{ "--i": 1 } as React.CSSProperties}>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Research call</p>
+            <h1 className="mt-4 font-heading text-4xl leading-[1.1] font-medium md:text-5xl">
               A conversation worth having.
             </h1>
-            <p className="enter mt-5 max-w-xl text-lg leading-relaxed text-heather" style={{ "--i": 2 } as React.CSSProperties}>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-heather">
               Share your perspective on investor behaviour and financial advice in India. Your experience with clients
               shapes the research behind PlanPrompt.
             </p>
-            <dl className="enter mt-8 grid max-w-xl grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/10 ring-1 ring-white/10" style={{ "--i": 3 } as React.CSSProperties}>
+            <dl className="mt-8 grid max-w-xl grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/10 ring-1 ring-white/10">
               {facts.map((f) => (
                 <div key={f.label} className="bg-brand-deep/60 p-4">
                   <dt className="text-xs font-semibold uppercase tracking-wider text-white/60">{f.label}</dt>
@@ -44,7 +44,7 @@ export default function ResearchCallPage() {
             </dl>
           </div>
 
-          <div id="book" className="enter scroll-mt-28 rounded-2xl bg-white p-6 text-ink shadow-2xl shadow-black/20 md:p-8" style={{ "--i": 3 } as React.CSSProperties}>
+          <div id="book" className="scroll-mt-28 rounded-2xl bg-white p-6 text-ink shadow-2xl shadow-black/20 md:p-8">
             <ResearchCallBooking from="research-call-page" />
           </div>
         </div>
@@ -52,7 +52,7 @@ export default function ResearchCallPage() {
 
       <section className="bg-white py-16 md:py-20">
         <div className="mx-auto max-w-6xl px-5">
-          <div className="max-w-2xl" data-reveal>
+          <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-(--tier-accent-ink)">What we&apos;ll discuss</p>
             <h2 className="mt-3 font-heading text-3xl leading-tight font-medium text-ink md:text-[42px]">
               Your clients, your conversations, your view.
@@ -60,7 +60,7 @@ export default function ResearchCallPage() {
           </div>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {RESEARCH_CALL.topics.map((t, i) => (
-              <div key={t.title} data-reveal style={{ "--d": i * 2 } as React.CSSProperties} className="rounded-2xl bg-paper-soft p-6 ring-1 ring-line">
+              <div key={t.title} className="rounded-2xl bg-paper-soft p-6 ring-1 ring-line">
                 <span className="flex size-9 items-center justify-center rounded-full bg-lavender font-heading font-medium text-brand">
                   {i + 1}
                 </span>
@@ -74,7 +74,7 @@ export default function ResearchCallPage() {
 
       <section className="bg-paper-soft py-16 md:py-20">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-[0.8fr_1.2fr]">
-          <div data-reveal>
+          <div>
             <h2 className="font-heading text-3xl font-medium text-ink">Questions</h2>
             <p className="mt-3 text-ink-muted">
               Anything else?{" "}
@@ -84,7 +84,7 @@ export default function ResearchCallPage() {
               and ask us directly.
             </p>
           </div>
-          <div className="divide-y divide-line rounded-2xl bg-white ring-1 ring-line" data-reveal>
+          <div className="divide-y divide-line rounded-2xl bg-white ring-1 ring-line">
             {RESEARCH_CALL.faqs.map((f) => (
               <details key={f.q} className="group px-6 py-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-ink">

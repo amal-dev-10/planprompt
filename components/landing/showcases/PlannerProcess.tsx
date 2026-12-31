@@ -52,7 +52,7 @@ export function PlannerProcess() {
                 {i < last && (
                   <span aria-hidden="true" className="absolute top-9 bottom-0 left-[17px] w-0.5 bg-line">
                     <span
-                      className="block h-full origin-top bg-(--tier-accent) transition-transform duration-700"
+                      className="block h-full origin-top bg-(--tier-accent) transition-transform duration-300"
                       style={{ transform: `scaleY(${i < current ? 1 : 0})` }}
                     />
                   </span>
@@ -64,7 +64,7 @@ export function PlannerProcess() {
                   className="group w-full text-left"
                 >
                   <span
-                    className={`absolute top-0 left-0 flex size-9 items-center justify-center rounded-full text-sm font-semibold transition-all duration-500 ${
+                    className={`absolute top-0 left-0 flex size-9 items-center justify-center rounded-full text-sm font-semibold transition-all duration-300 ${
                       state === "done"
                         ? "bg-(--tier-accent) text-white"
                         : state === "current"
@@ -79,7 +79,7 @@ export function PlannerProcess() {
                     {s.title}
                   </span>
                   <span
-                    className={`grid transition-[grid-template-rows,opacity] duration-500 ${
+                    className={`grid transition-[grid-template-rows,opacity] duration-300 ${
                       state === "current" ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
                     }`}
                   >
@@ -126,7 +126,7 @@ export function PlannerProcess() {
             </span>
           </div>
 
-          <dl className={`mt-4 space-y-2 text-sm transition-opacity duration-500 ${current >= 1 ? "opacity-100" : "opacity-30"}`}>
+          <dl className={`mt-4 space-y-2 text-sm transition-opacity duration-300 ${current >= 1 ? "opacity-100" : "opacity-30"}`}>
             {PLANNER_FILE.fields.map((f) => (
               <div key={f.label} className="flex justify-between gap-3">
                 <dt className="text-ink-muted">{f.label}</dt>
@@ -159,7 +159,7 @@ export function PlannerProcess() {
           </ul>
           <div className="mt-6 h-1.5 overflow-hidden rounded-full bg-paper-soft ring-1 ring-line">
             <div
-              className="h-full rounded-full bg-(--tier-accent) transition-[width] duration-700"
+              className="h-full rounded-full bg-(--tier-accent) transition-[width] duration-300"
               style={{ width: `${(done / PLANNER_STEPS.length) * 100}%` }}
             />
           </div>

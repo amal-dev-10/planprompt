@@ -77,7 +77,7 @@ function PlanCard({ plan, billing }: { plan: Plan; billing: Billing }) {
   const yearly = annualTotal(monthly);
   const annual = billing === "annual";
   return (
-    <div className="flex flex-col rounded-2xl bg-white p-6 ring-1 ring-line transition duration-300 hover:shadow-xl hover:shadow-brand/10 hover:ring-brand/30">
+    <div className="flex flex-col rounded-2xl bg-white p-6 ring-1 ring-line transition duration-200 hover:shadow-xl hover:shadow-brand/10 hover:ring-brand/30">
       <h3 className="text-lg font-semibold text-ink">{plan.name}</h3>
       <p className="mt-1 text-sm leading-relaxed text-ink-muted xl:min-h-12">{plan.line}</p>
       <div className="mt-4" aria-live="polite">
@@ -104,7 +104,7 @@ function PlanCard({ plan, billing }: { plan: Plan; billing: Billing }) {
       <FeatureList plan={plan} className="mt-5 mb-7 space-y-2 text-[15px]" />
       <a
         href={plan.href}
-        className="mt-auto rounded-lg border border-brand-deep/40 px-4 py-3 text-center font-semibold text-brand-deep transition duration-300 hover:border-brand-deep hover:bg-brand-deep hover:text-white"
+        className="mt-auto rounded-lg border border-brand-deep/40 px-4 py-3 text-center font-semibold text-brand-deep transition duration-200 hover:border-brand-deep hover:bg-brand-deep hover:text-white"
       >
         {plan.cta}
       </a>
@@ -129,7 +129,7 @@ function EnterpriseBand({ plan }: { plan: Plan }) {
       </div>
       <Link
         href={plan.href}
-        className="rounded-lg bg-white px-6 py-3.5 text-center font-semibold whitespace-nowrap text-brand-deep transition duration-300 hover:-translate-y-0.5 hover:bg-lavender"
+        className="rounded-lg bg-white px-6 py-3.5 text-center font-semibold whitespace-nowrap text-brand-deep transition duration-200 hover:-translate-y-0.5 hover:bg-lavender"
       >
         {plan.cta}
       </Link>

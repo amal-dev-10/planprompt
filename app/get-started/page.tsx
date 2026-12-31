@@ -29,7 +29,7 @@ export default function GetStartedPage() {
       <section className="bg-paper-soft py-14 md:py-20">
         <div className="mx-auto grid max-w-6xl gap-6 px-5 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
           {/* Path 1: self-serve, unchanged from today: straight to app sign-up. */}
-          <div data-reveal className="rounded-2xl bg-brand-deep p-7 text-white shadow-xl md:p-8 lg:sticky lg:top-28">
+          <div className="rounded-2xl bg-brand-deep p-7 text-white shadow-xl md:p-8 lg:sticky lg:top-28">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">For individual financial professionals</p>
             <h2 className="mt-3 font-heading text-3xl font-medium">Start now</h2>
             <p className="mt-3 leading-relaxed text-heather">
@@ -45,15 +45,15 @@ export default function GetStartedPage() {
             </ul>
             <a
               href={APP_SIGNUP_URL}
-              className="group mt-8 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-white px-6 py-3.5 font-semibold text-brand-deep transition duration-300 hover:-translate-y-0.5 hover:bg-lavender"
+              className="group mt-8 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-white px-6 py-3.5 font-semibold text-brand-deep transition duration-200 hover:-translate-y-0.5 hover:bg-lavender"
             >
               Create your account
-              <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+              <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1">→</span>
             </a>
           </div>
 
           {/* Path 2: talk to the team. */}
-          <div id="talk" data-reveal style={{ "--d": 2 } as React.CSSProperties} className="scroll-mt-32 rounded-2xl bg-white p-7 shadow-xl shadow-brand/10 ring-1 ring-line md:p-8">
+          <div id="talk" className="scroll-mt-32 rounded-2xl bg-white p-7 shadow-xl shadow-brand/10 ring-1 ring-line md:p-8">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-(--tier-accent-ink)">
               For teams, firms and platforms
             </p>

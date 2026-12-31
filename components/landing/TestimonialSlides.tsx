@@ -9,29 +9,26 @@ const DURATION = 7000;
 const COUNT = TESTIMONIALS.length;
 
 /**
- * The testimonials as a slideshow: swipe, arrows or dots. It moves on by itself
- * while on screen, waits while the pointer or focus is on it, and stops for good
- * once the visitor takes over. With reduced motion it never moves by itself.
+ * The testimonials, one at a time. Quotes fade into each other in place, so the
+ * text never moves sideways. The only thing on the site that moves by itself: it
+ * plays while on screen, waits while the pointer is on the quote, and has a pause
+ * button. Arrows, dots and swipes also pause it. With reduced motion it starts paused.
  */
 export function TestimonialSlides() {
   const rootRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
+  const touchX = useRef<number | null>(null);
   const [active, setActive] = useState(0);
   const [visible, setVisible] = useState(false);
   const [held, setHeld] = useState(false);
-  const [stopped, setStopped] = useState(false);
+  /** null until the visitor presses pause or play, or picks a quote. */
+  const [choice, setChoice] = useState<"play" | "pause" | null>(null);
   const reduced = usePrefersReducedMotion();
-  const playing = visible && !held && !stopped && !reduced;
+  const on = choice === null ? !reduced : choice === "play";
+  const playing = on && visible && !held;
 
   function show(i: number) {
-    const track = trackRef.current;
-    if (!track) return;
-    track.scrollTo({ left: ((i + COUNT) % COUNT) * track.clientWidth, behavior: reduced ? "instant" : "smooth" });
-  }
-
-  function choose(i: number) {
-    setStopped(true);
-    show(i);
+    setChoice("pause");
+    setActive((i + COUNT) % COUNT);
   }
 
   useEffect(() => {
@@ -44,10 +41,7 @@ export function TestimonialSlides() {
 
   useEffect(() => {
     if (!playing) return;
-    const timer = setTimeout(() => {
-      const track = trackRef.current;
-      track?.scrollTo({ left: ((active + 1) % COUNT) * track.clientWidth, behavior: "smooth" });
-    }, DURATION);
+    const timer = setTimeout(() => setActive((active + 1) % COUNT), DURATION);
     return () => clearTimeout(timer);
   }, [playing, active]);
 
@@ -55,22 +49,21 @@ export function TestimonialSlides() {
     "flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-line bg-white text-lg text-ink transition hover:border-(--tier-accent) hover:text-(--tier-accent-ink)";
 
   return (
-    <div
-      ref={rootRef}
-      role="region"
-      aria-roledescription="carousel"
-      aria-label="Testimonials"
-      onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)}
-      onPointerLeave={() => setHeld(false)}
-      onFocus={() => setHeld(true)}
-      onBlur={() => setHeld(false)}
-    >
+    <div ref={rootRef} role="region" aria-roledescription="carousel" aria-label="Testimonials">
       <div
-        ref={trackRef}
-        onPointerDown={() => setStopped(true)}
-        onWheel={(e) => Math.abs(e.deltaX) > Math.abs(e.deltaY) && setStopped(true)}
-        onScroll={(e) => setActive(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
-        className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="grid"
+        aria-live={on ? "off" : "polite"}
+        onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)}
+        onPointerLeave={() => setHeld(false)}
+        onTouchStart={(e) => {
+          touchX.current = e.touches[0].clientX;
+        }}
+        onTouchEnd={(e) => {
+          if (touchX.current === null) return;
+          const moved = e.changedTouches[0].clientX - touchX.current;
+          touchX.current = null;
+          if (Math.abs(moved) > 48) show(active + (moved < 0 ? 1 : -1));
+        }}
       >
         {TESTIMONIALS.map((t, i) => (
           <figure
@@ -78,8 +71,12 @@ export function TestimonialSlides() {
             role="group"
             aria-roledescription="slide"
             aria-label={`${i + 1} of ${COUNT}`}
+            aria-hidden={i !== active}
             inert={i !== active}
-            className={`flex w-full shrink-0 snap-center snap-always flex-col items-center justify-center px-1 text-center transition-opacity duration-500 ${i === active ? "" : "opacity-30"}`}
+            // The old quote fades out before the new one fades in, so two never overlap.
+            className={`flex flex-col items-center justify-center px-1 text-center transition-opacity duration-300 [grid-area:1/1] ${
+              i === active ? "delay-300" : "opacity-0"
+            }`}
           >
             <span aria-hidden="true" className="block h-14 font-heading text-8xl leading-none text-gold-deep">
               “
@@ -94,7 +91,7 @@ export function TestimonialSlides() {
       </div>
 
       <div className="mt-8 flex items-center justify-center gap-4">
-        <button type="button" aria-label="Previous testimonial" onClick={() => choose(active - 1)} className={arrow}>
+        <button type="button" aria-label="Previous testimonial" onClick={() => show(active - 1)} className={arrow}>
           <span aria-hidden="true">←</span>
         </button>
         <div className="flex">
@@ -104,17 +101,27 @@ export function TestimonialSlides() {
               type="button"
               aria-label={`Show testimonial ${i + 1}`}
               aria-current={i === active}
-              onClick={() => choose(i)}
+              onClick={() => show(i)}
               className="group flex h-11 cursor-pointer items-center px-1.5"
             >
               <span
-                className={`h-2.5 rounded-full transition-all duration-300 ${i === active ? "w-7 bg-(--tier-accent)" : "w-2.5 bg-ink/25 group-hover:bg-ink/45"}`}
+                className={`h-2.5 rounded-full transition-all duration-200 ${i === active ? "w-7 bg-(--tier-accent)" : "w-2.5 bg-ink/25 group-hover:bg-ink/45"}`}
               />
             </button>
           ))}
         </div>
-        <button type="button" aria-label="Next testimonial" onClick={() => choose(active + 1)} className={arrow}>
+        <button type="button" aria-label="Next testimonial" onClick={() => show(active + 1)} className={arrow}>
           <span aria-hidden="true">→</span>
+        </button>
+        <button
+          type="button"
+          aria-label={on ? "Pause testimonials" : "Play testimonials"}
+          onClick={() => setChoice(on ? "pause" : "play")}
+          className={arrow}
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            {on ? <path d="M4 3h3v10H4zM9 3h3v10H9z" /> : <path d="M5 3l8 5-8 5z" />}
+          </svg>
         </button>
       </div>
     </div>

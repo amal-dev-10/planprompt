@@ -62,6 +62,18 @@ export const TEAM: TeamMember[] = [
     bio: "Esther leads product at PlanPrompt, building AI products and tools that combine behavioural finance, psychometrics and hyper-personalised insights to help advisers understand their clients and grow their practice. With a background in product management, full-stack engineering and business strategy across fintech, data intelligence and agentic AI systems, she brings a cross-disciplinary perspective that drives business and product outcomes.",
   },
   {
+    name: "Dr Sebastian Kürten",
+    role: "Technical Consultant",
+    photo: "/team/sebastian-kurten.jpg",
+    bio: "Assistant Professor at Utrecht University. Expert in computational social science, behavioural statistics and risk analytics.",
+  },
+  {
+    name: "Dr Camilo A. Cárdenas-Hurtado",
+    role: "Statistical Consultant",
+    photo: "/team/camilo-cardenas-hurtado.jpg",
+    bio: "LSE-trained statistician specialising in psychometrics and latent-variable modelling. Ensures academic rigour, validity and transparency across all PlanPrompt models.",
+  },
+  {
     name: "CA Siddhi Baralawala",
     role: "Training Coordination & MFD Support",
     photo: "/team/siddhi-baralawala.jpg",

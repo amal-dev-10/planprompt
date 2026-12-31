@@ -61,7 +61,7 @@ export function CollaboratorStory() {
           {COLLAB_CHAT.slice(0, count).map((m, i) => {
             const mine = m.from === "adviser";
             return (
-              <li key={i} className={`enter flex items-end gap-2 ${mine ? "flex-row-reverse" : ""}`}>
+              <li key={i} className={`fade-in flex items-end gap-2 ${mine ? "flex-row-reverse" : ""}`}>
                 <Avatar who={m.from} small />
                 <div
                   className={`max-w-[80%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
@@ -103,8 +103,8 @@ export function CollaboratorStory() {
         <div className="mt-5 grid grid-cols-[1fr_1.4fr_1fr] items-stretch gap-2 text-center">
           <Column title="Meera" items={COLLAB_ALIGNMENT.meera} who="meera" />
           <div
-            className={`rounded-2xl bg-(--tier-accent) p-3 text-white shadow-lg shadow-(--tier-accent)/25 transition-all duration-700 ${
-              finished ? "scale-100 opacity-100" : "scale-95 opacity-60"
+            className={`rounded-2xl bg-(--tier-accent) p-3 text-white shadow-lg shadow-(--tier-accent)/25 transition-opacity duration-300 ${
+              finished ? "opacity-100" : "opacity-60"
             }`}
           >
             <p className="text-xs font-semibold uppercase tracking-wider text-white/80">Shared</p>

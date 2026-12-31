@@ -42,15 +42,15 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
             <Link href="/events" className="text-sm font-medium text-ink-muted transition hover:text-ink">
               ← All events
             </Link>
-            <div className="enter mt-6 flex flex-wrap items-center gap-2">
+            <div className="mt-6 flex flex-wrap items-center gap-2">
               <FormatBadge format={event.format} />
               {past && <span className="rounded-full bg-line px-2.5 py-1 text-xs font-semibold text-ink-muted">Past event</span>}
               {event.sample && <SampleBadge />}
             </div>
-            <h1 className="enter mt-4 font-heading text-4xl leading-[1.1] font-medium text-ink md:text-5xl" style={{ "--i": 1 } as React.CSSProperties}>
+            <h1 className="mt-4 font-heading text-4xl leading-[1.1] font-medium text-ink md:text-5xl">
               {event.title}
             </h1>
-            <p className="enter mt-4 text-xl leading-relaxed text-ink-muted" style={{ "--i": 2 } as React.CSSProperties}>
+            <p className="mt-4 text-xl leading-relaxed text-ink-muted">
               {event.summary}
             </p>
 

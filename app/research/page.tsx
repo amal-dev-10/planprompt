@@ -27,7 +27,7 @@ export default function ResearchPage() {
       </PageHero>
 
       <section className="bg-paper-soft py-14 md:py-20">
-        <div className="mx-auto max-w-6xl px-5" data-reveal>
+        <div className="mx-auto max-w-6xl px-5">
           <Bookshelf
             books={RESEARCH.map((p) => ({
               slug: p.slug,

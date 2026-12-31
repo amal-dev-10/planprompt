@@ -50,7 +50,7 @@ export function Bookshelf({ books }: { books: ShelfBook[] }) {
 
   return (
     <div>
-      <div className="overflow-x-auto pt-6 pb-2">
+      <div className="overflow-x-auto pt-6 pb-2" data-reveal>
         <ul
           aria-label="Research library"
           onKeyDown={onKeyDown}
@@ -61,7 +61,7 @@ export function Bookshelf({ books }: { books: ShelfBook[] }) {
             return (
               <li
                 key={book.slug}
-                className={`relative h-[23rem] shrink-0 transition-[width] duration-500 sm:h-[25rem] ${EASE} ${
+                className={`relative h-[23rem] shrink-0 transition-[width] duration-400 sm:h-[25rem] ${EASE} ${
                   isActive ? "w-56 sm:w-80" : "w-11 sm:w-14"
                 }`}
               >
@@ -73,8 +73,8 @@ export function Bookshelf({ books }: { books: ShelfBook[] }) {
                   aria-current={isActive ? "true" : undefined}
                   tabIndex={isActive ? -1 : 0}
                   inert={isActive}
-                  className={`group absolute inset-0 flex flex-col items-center overflow-hidden rounded-[3px] px-1 py-4 text-white shadow-[inset_-6px_0_10px_-6px_rgba(0,0,0,.45),inset_4px_0_6px_-4px_rgba(255,255,255,.2)] outline-offset-4 transition duration-300 ${EASE} ${
-                    isActive ? "pointer-events-none opacity-0" : "opacity-100 hover:-translate-y-3 focus-visible:-translate-y-3"
+                  className={`group absolute inset-0 flex flex-col items-center overflow-hidden rounded-[3px] px-1 py-4 text-white shadow-[inset_-6px_0_10px_-6px_rgba(0,0,0,.45),inset_4px_0_6px_-4px_rgba(255,255,255,.2)] outline-offset-4 transition duration-200 ${EASE} ${
+                    isActive ? "pointer-events-none opacity-0" : "opacity-100 hover:-translate-y-0.5 hover:brightness-110 focus-visible:-translate-y-0.5"
                   }`}
                   style={{ backgroundColor: book.color }}
                 >
@@ -93,7 +93,7 @@ export function Bookshelf({ books }: { books: ShelfBook[] }) {
                 <div
                   inert={!isActive}
                   aria-hidden={!isActive}
-                  className={`absolute inset-0 flex flex-col overflow-hidden rounded-r-md rounded-l-[3px] p-5 text-white shadow-2xl shadow-black/30 transition duration-500 sm:p-7 ${EASE} ${
+                  className={`absolute inset-0 flex flex-col overflow-hidden rounded-r-md rounded-l-[3px] p-5 text-white shadow-2xl shadow-black/30 transition duration-400 sm:p-7 ${EASE} ${
                     isActive ? "translate-y-0 opacity-100 delay-150" : "pointer-events-none translate-y-2 opacity-0"
                   }`}
                   style={{ backgroundColor: book.color }}

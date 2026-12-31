@@ -48,7 +48,7 @@ export function ResearchDownload({ slug, title }: { slug: string; title: string 
         </p>
         <a
           href={href}
-          className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand-deep px-6 py-3.5 font-semibold text-white shadow-sm transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:brightness-110"
+          className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand-deep px-6 py-3.5 font-semibold text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:brightness-110"
         >
           Download PDF <span aria-hidden="true">↓</span>
         </a>

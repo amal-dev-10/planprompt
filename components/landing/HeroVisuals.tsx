@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import { ANALYST_HERO, CHART, COLLAB_ALIGNMENT, PLANNER_FILE, PLANNER_STEPS } from "@/lib/showcase";
 import type { PageContent } from "@/lib/tiers";
 import { CountUp } from "./motion";
@@ -8,8 +7,6 @@ import { CountUp } from "./motion";
  * language: numbers for Analysts, a checklist for Planners, a signal for
  * Adventurers and people for Collaborators. All data is illustrative.
  */
-
-const step = (i: number) => ({ "--i": i }) as CSSProperties;
 
 function Card({ children }: { children: React.ReactNode }) {
   return (
@@ -50,7 +47,7 @@ export function DataCard() {
               <div className="h-3 flex-1">
                 <div
                   className="grow-x h-full rounded-r-[4px]"
-                  style={{ width: `${s.value}%`, background: CHART.behavioural, animationDelay: `${700 + i * 120}ms` }}
+                  style={{ width: `${s.value}%`, background: CHART.behavioural, animationDelay: `${i * 80}ms` }}
                 />
               </div>
               <span className="w-7 text-right text-sm font-semibold tabular-nums">{s.value}</span>
@@ -96,7 +93,7 @@ export function FileCard() {
         {PLANNER_STEPS.map((s, i) => {
           const ok = i < doneCount;
           return (
-            <li key={s.record} className="enter flex items-center gap-3 text-sm" style={step(5 + i)}>
+            <li key={s.record} className="flex items-center gap-3 text-sm">
               <span
                 aria-hidden="true"
                 className={`flex size-5 items-center justify-center rounded border text-[11px] font-bold ${
@@ -117,7 +114,7 @@ export function FileCard() {
       <div className="mt-5 flex items-center gap-3">
         <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-paper-soft ring-1 ring-line">
           <div
-            className="grow-x h-full rounded-full bg-(--tier-accent) [animation-delay:900ms]"
+            className="grow-x h-full rounded-full bg-(--tier-accent)"
             style={{ width: `${(doneCount / PLANNER_STEPS.length) * 100}%` }}
           />
         </div>
@@ -146,22 +143,21 @@ export function SignalCard({ content }: { content: PageContent }) {
         </div>
       </div>
       <div className="mt-3 h-2 overflow-hidden rounded-full bg-paper-soft ring-1 ring-line">
-        <div className="grow-x h-full rounded-full bg-(--tier-accent) [animation-delay:600ms]" style={{ width: `${c.risk}%` }} />
+        <div className="grow-x h-full rounded-full bg-(--tier-accent)" style={{ width: `${c.risk}%` }} />
       </div>
       <p className="mt-6 text-xs font-semibold uppercase tracking-wider text-ink-muted">Ready for</p>
       <ul className="mt-2 flex flex-wrap gap-2">
-        {ready.map((r, i) => (
+        {ready.map((r) => (
           <li
             key={r}
-            className="enter flex items-center gap-1.5 rounded-full bg-lavender px-3 py-1.5 text-sm font-medium text-brand-deep"
-            style={step(6 + i)}
+            className="flex items-center gap-1.5 rounded-full bg-lavender px-3 py-1.5 text-sm font-medium text-brand-deep"
           >
             <span aria-hidden="true">✓</span>
             {r}
           </li>
         ))}
       </ul>
-      <div className="enter mt-5 rounded-xl bg-(--tier-tint) p-4" style={step(9)}>
+      <div className="mt-5 rounded-xl bg-(--tier-tint) p-4">
         <p className="text-xs font-semibold uppercase tracking-wider text-(--tier-accent-ink)">How to pitch it</p>
         <p className="mt-1 text-sm leading-relaxed">{c.adviserNote}</p>
       </div>
@@ -186,11 +182,10 @@ export function FamilyCard({ content }: { content: PageContent }) {
       </div>
       <p className="mt-6 text-xs font-semibold uppercase tracking-wider text-ink-muted">Goals they share</p>
       <ul className="mt-2 space-y-2">
-        {COLLAB_ALIGNMENT.shared.map((g, i) => (
+        {COLLAB_ALIGNMENT.shared.map((g) => (
           <li
             key={g}
-            className="enter flex items-center gap-3 rounded-xl bg-paper-soft px-3 py-2.5 text-sm font-medium ring-1 ring-line"
-            style={step(5 + i)}
+            className="flex items-center gap-3 rounded-xl bg-paper-soft px-3 py-2.5 text-sm font-medium ring-1 ring-line"
           >
             <span aria-hidden="true" className="text-base">♥</span>
             {g}
@@ -205,7 +200,7 @@ export function FamilyCard({ content }: { content: PageContent }) {
         <span className="text-ink-muted">How they decide</span>
         <span className="font-medium">{c.decisionStyle}</span>
       </div>
-      <div className="enter mt-4 rounded-xl bg-(--tier-tint) p-4" style={step(9)}>
+      <div className="mt-4 rounded-xl bg-(--tier-tint) p-4">
         <p className="text-xs font-semibold uppercase tracking-wider text-(--tier-accent-ink)">Financial professional note</p>
         <p className="mt-1 text-sm leading-relaxed">{c.adviserNote}</p>
       </div>

@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import { FAQS } from "@/lib/faqs";
 import { RESEARCH } from "@/lib/research";
 import { SIGNUP_URL, STEPS, type PageContent } from "@/lib/tiers";
@@ -7,9 +6,6 @@ import { Logo } from "./Header";
 import { MarketFallGraph } from "./MarketFallGraph";
 import { SameScoreDemo } from "./SameScoreDemo";
 import { TestimonialSlides } from "./TestimonialSlides";
-
-/** Stagger index for [data-reveal] elements (steps of 90ms). */
-const d = (n: number) => ({ "--d": n }) as CSSProperties;
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
@@ -37,7 +33,7 @@ function SectionIntro({
   children?: React.ReactNode;
 }) {
   return (
-    <div className="max-w-2xl" data-reveal>
+    <div className="max-w-2xl">
       <Eyebrow>{eyebrow}</Eyebrow>
       <Heading>{heading}</Heading>
       {children && <p className="mt-4 text-lg leading-relaxed text-ink-muted">{children}</p>}
@@ -45,7 +41,7 @@ function SectionIntro({
   );
 }
 
-/** "A risk score isn't a person", told through the interactive demo. */
+/** "A risk score isn't a person", told by two clients and one market fall. */
 export function Problem() {
   return (
     <section id="problem" className="scroll-mt-20 bg-white py-20 md:py-28">
@@ -53,12 +49,12 @@ export function Problem() {
         <SectionIntro eyebrow="The problem" heading="A risk score tells you how much risk. Not why.">
           Two clients with the same score can want completely different things
           from their money, and react in opposite ways when the Sensex falls 20%.
-          Watch what the score leaves out.
+          Here is what the score leaves out.
         </SectionIntro>
-        <div className="mt-12" data-reveal style={d(2)}>
+        <div className="mt-12">
           <SameScoreDemo />
         </div>
-        <div className="mt-16 md:mt-20" data-reveal>
+        <div className="mt-16 md:mt-20">
           <MarketFallGraph />
         </div>
       </div>
@@ -74,7 +70,7 @@ export function Dimensions() {
           Click through each dimension to see what PlanPrompt asks and what you
           get back.
         </SectionIntro>
-        <div className="mt-12" data-reveal style={d(2)}>
+        <div className="mt-12">
           <DimensionExplorer />
         </div>
       </div>
@@ -94,13 +90,12 @@ export function HowItWorks() {
             aria-hidden="true"
             data-reveal="draw"
             className="absolute inset-x-0 top-6 hidden h-0.5 bg-(--tier-accent) lg:block"
-            style={d(2)}
           />
           <ol className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
             {STEPS.map((s, i) => (
-              <li key={s.title} data-reveal style={d(2 + i * 3)}>
+              <li key={s.title}>
                 <div className="group">
-                  <span className="relative flex size-12 items-center justify-center rounded-full bg-(--tier-accent) font-heading text-lg font-medium text-white ring-8 ring-white transition-transform duration-300 group-hover:scale-110">
+                  <span className="relative flex size-12 items-center justify-center rounded-full bg-(--tier-accent) font-heading text-lg font-medium text-white ring-8 ring-white">
                     {i + 1}
                   </span>
                   <h3 className="mt-6 text-xl font-semibold">{s.title}</h3>
@@ -122,22 +117,17 @@ export function ForYou({ content }: { content: PageContent }) {
   return (
     <section id="for-you" className="scroll-mt-32 bg-(--tier-tint) py-20 md:py-28">
       <div className="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-[0.8fr_1.2fr]">
-        <div className="lg:sticky lg:top-36 lg:self-start" data-reveal="left">
+        <div className="lg:sticky lg:top-36 lg:self-start">
           <Eyebrow>{f.eyebrow}</Eyebrow>
           <Heading>{f.heading}</Heading>
           <p className="mt-4 text-lg leading-relaxed text-ink-muted">{f.intro}</p>
         </div>
         <div className="space-y-4">
           {f.points.map((p, i) => (
-            <div key={p.title} data-reveal style={d(1 + i * 2)}>
-              <div className="group relative overflow-hidden rounded-2xl bg-white p-6 shadow-sm ring-1 ring-line transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-(--tier-accent)/10 hover:ring-(--tier-accent)/30">
-                {/* Accent bar slides in on hover */}
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-y-0 left-0 w-1 origin-top scale-y-0 bg-(--tier-accent) transition-transform duration-300 group-hover:scale-y-100"
-                />
+            <div key={p.title}>
+              <div className="group relative overflow-hidden rounded-2xl bg-white p-6 shadow-sm ring-1 ring-line transition duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-(--tier-accent)/10 hover:ring-(--tier-accent)/30">
                 <h3 className="flex items-center gap-3 text-lg font-semibold">
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-(--tier-tint) text-sm font-semibold text-(--tier-accent-ink) transition-colors duration-300 group-hover:bg-(--tier-accent) group-hover:text-white">
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-(--tier-tint) text-sm font-semibold text-(--tier-accent-ink) transition-colors duration-200 group-hover:bg-(--tier-accent) group-hover:text-white">
                     {i + 1}
                   </span>
                   {p.title}
@@ -156,10 +146,10 @@ export function Testimonials() {
   return (
     <section id="testimonials" className="scroll-mt-20 bg-white py-20 md:py-28">
       <div className="mx-auto max-w-5xl px-5">
-        <div className="text-center" data-reveal>
+        <div className="text-center">
           <Heading>Testimonials</Heading>
         </div>
-        <div className="mt-10" data-reveal style={d(2)}>
+        <div className="mt-10">
           <TestimonialSlides />
         </div>
       </div>
@@ -171,11 +161,11 @@ export function Faq() {
   return (
     <section id="faq" className="scroll-mt-20 bg-white py-20 md:py-28">
       <div className="mx-auto max-w-3xl px-5">
-        <div className="text-center" data-reveal>
+        <div className="text-center">
           <Eyebrow>Frequently asked questions</Eyebrow>
           <Heading>The things financial professionals actually ask.</Heading>
         </div>
-        <div className="mt-10 divide-y divide-line rounded-2xl bg-white ring-1 ring-line" data-reveal style={d(2)}>
+        <div className="mt-10 divide-y divide-line rounded-2xl bg-white ring-1 ring-line">
           {FAQS.map((f) => (
             <details key={f.q} className="group px-6 py-5">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-ink">
@@ -200,7 +190,7 @@ export function Cta({ content }: { content: PageContent }) {
   const c = content.cta;
   return (
     <section id="get-started" className="scroll-mt-32 bg-white pb-24">
-      <div className="mx-auto max-w-6xl px-5" data-reveal="scale">
+      <div className="mx-auto max-w-6xl px-5">
         <div className="rounded-2xl bg-brand-deep px-8 py-16 text-center text-white md:px-16">
           <h2 className="mx-auto max-w-2xl font-heading text-3xl leading-tight font-medium md:text-4xl">
             {c.heading}
@@ -208,10 +198,10 @@ export function Cta({ content }: { content: PageContent }) {
           <p className="mx-auto mt-4 max-w-xl text-lg text-heather">{c.sub}</p>
           <a
             href={SIGNUP_URL}
-            className="group mt-8 inline-flex items-center gap-2 rounded-lg bg-white px-7 py-3.5 font-semibold text-brand-deep transition duration-300 hover:-translate-y-0.5 hover:bg-lavender"
+            className="group mt-8 inline-flex items-center gap-2 rounded-lg bg-white px-7 py-3.5 font-semibold text-brand-deep transition duration-200 hover:-translate-y-0.5 hover:bg-lavender"
           >
             {c.button}
-            <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+            <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
           </a>
         </div>
       </div>

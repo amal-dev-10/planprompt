@@ -19,15 +19,13 @@ export function AdventurerMatch() {
           { value: 7, suffix: " min", label: "for a client to finish" },
           { value: 16, suffix: "", label: "financial archetypes" },
           { value: 4, suffix: "", label: "behavioural dimensions" },
-        ].map((f, i) => (
+        ].map((f) => (
           <div
             key={f.label}
-            data-reveal="scale"
-            style={{ "--d": i * 2 } as React.CSSProperties}
             className="rounded-2xl bg-brand-deep p-4 text-white sm:p-6"
           >
             <p className="text-4xl font-semibold tracking-tight sm:text-6xl">
-              <CountUp value={f.value} suffix={f.suffix} duration={1100} />
+              <CountUp value={f.value} suffix={f.suffix} />
             </p>
             <p className="mt-1 text-xs text-heather sm:text-sm">{f.label}</p>
           </div>
@@ -77,12 +75,11 @@ export function AdventurerMatch() {
                   <span className="ml-auto tabular-nums text-ink-muted">{clients.length}</span>
                 </h3>
                 <ul className="mt-3 space-y-2">
-                  {clients.map((c, i) => (
+                  {clients.map((c) => (
                     <li
-                      // Re-keyed per idea so the cards animate in on every switch
+                      // Re-keyed per idea so the cards fade in on every switch
                       key={`${ideaIndex}-${c.client}`}
-                      className="enter rounded-xl bg-white p-3 shadow-sm ring-1 ring-line"
-                      style={{ "--i": i } as React.CSSProperties}
+                      className="fade-in rounded-xl bg-white p-3 shadow-sm ring-1 ring-line"
                     >
                       <p className="text-sm font-semibold">{c.client}</p>
                       <p className="text-xs text-ink-muted">{c.why}</p>

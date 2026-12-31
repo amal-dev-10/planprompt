@@ -32,12 +32,12 @@ export default function AboutPage() {
 
       <section id="story" className="scroll-mt-32 bg-(--tier-tint) py-16 md:py-24">
         <div className="mx-auto max-w-6xl px-5">
-          <h2 className={headingClass} data-reveal>
+          <h2 className={headingClass}>
             Why they started PlanPrompt
           </h2>
           <div className="mt-10 grid gap-8 md:grid-cols-3">
-            {STORY.map((s, i) => (
-              <div key={s.title} data-reveal style={{ "--d": i * 2 } as React.CSSProperties}>
+            {STORY.map((s) => (
+              <div key={s.title}>
                 <h3 className="text-xl font-semibold text-ink">{s.title}</h3>
                 <p className="mt-2 leading-relaxed text-ink-muted">{s.body}</p>
               </div>
@@ -48,7 +48,7 @@ export default function AboutPage() {
 
       <section id="timeline" className="scroll-mt-32 bg-white py-16 md:py-24">
         <div className="mx-auto max-w-6xl px-5">
-          <h2 className={headingClass} data-reveal>
+          <h2 className={headingClass}>
             From measuring risk to understanding people
           </h2>
           <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-0">
@@ -70,16 +70,14 @@ export default function AboutPage() {
 
       <section id="team" className="scroll-mt-32 bg-(--tier-tint) py-16 md:py-24">
         <div className="mx-auto max-w-6xl px-5">
-          <h2 className={`${headingClass} mx-auto text-center text-balance`} data-reveal>
+          <h2 className={`${headingClass} mx-auto text-center text-balance`}>
             Depth across behavioural finance, statistics, data science, product and strategy
           </h2>
           {/* Flex rather than grid, so a part-filled last row stays centred. */}
           <ul className="mt-10 flex flex-wrap justify-center gap-6">
-            {TEAM.map((m, i) => (
+            {TEAM.map((m) => (
               <li
                 key={m.name}
-                data-reveal
-                style={{ "--d": i % 3 } as React.CSSProperties}
                 className="w-full md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]"
               >
                 <TeamCard member={m} />

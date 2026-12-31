@@ -15,7 +15,7 @@ export function Logo({ reversed }: { reversed?: boolean }) {
 }
 
 const linkClass =
-  "relative whitespace-nowrap text-[15px] text-ink-muted transition-colors after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-(--tier-accent) after:transition-transform after:duration-300 hover:text-ink hover:after:scale-x-100 aria-[current=page]:text-ink aria-[current=page]:after:scale-x-100";
+  "relative whitespace-nowrap text-[15px] text-ink-muted transition-colors after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-(--tier-accent) after:transition-transform after:duration-200 hover:text-ink hover:after:scale-x-100 aria-[current=page]:text-ink aria-[current=page]:after:scale-x-100";
 
 /**
  * `active`: the visitor's adviser type on landing pages (null on the general page).
@@ -60,7 +60,7 @@ export function Header({ active, current }: { active?: TierSlug | null; current?
           )}
           <Link
             href={SIGNUP_URL}
-            className="rounded-lg bg-brand-deep px-3 py-2.5 whitespace-nowrap sm:px-5 text-sm font-semibold text-white shadow-sm transition duration-300 hover:-translate-y-0.5 hover:shadow-md hover:brightness-110"
+            className="rounded-lg bg-brand-deep px-3 py-2.5 whitespace-nowrap sm:px-5 text-sm font-semibold text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md hover:brightness-110"
           >
             Get started
           </Link>

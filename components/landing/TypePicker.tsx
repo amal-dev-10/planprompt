@@ -117,51 +117,43 @@ export function TypePicker() {
               <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
             </svg>
           </button>
-          <p className="enter text-xs font-semibold uppercase tracking-[0.2em] text-gold-ink" style={{ "--i": 0 } as React.CSSProperties}>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-ink">
             Personalise your visit
           </p>
           <h2
             id="picker-title"
-            className="enter mt-2 font-heading text-2xl font-medium sm:text-3xl"
-            style={{ "--i": 1 } as React.CSSProperties}
+            className="mt-2 font-heading text-2xl font-medium sm:text-3xl"
           >
             Which one sounds most like you?
           </h2>
-          <p className="enter mt-2 text-ink-muted" style={{ "--i": 2 } as React.CSSProperties}>
+          <p className="mt-2 text-ink-muted">
             Pick one and we&apos;ll tailor the site to how you advise.
           </p>
         </div>
 
         <ul className="grid grid-cols-2 gap-3 p-5 sm:gap-4 sm:p-8 md:grid-cols-4">
-          {TIER_GROUPS.map((g, i) => {
+          {TIER_GROUPS.map((g) => {
             const s = CARD[g.card];
             const isChosen = chosen === g.slug;
             const faded = chosen !== null && !isChosen;
             return (
               <li
                 key={g.slug}
-                className="enter"
-                style={{ "--i": 3 + i } as React.CSSProperties}
               >
                 <button
                   type="button"
                   onClick={() => choose(g.slug)}
                   disabled={chosen !== null}
                   aria-label={`${g.pick.line} ${g.name}: ${g.pick.detail}`}
-                  className={`group relative flex h-full w-full flex-col overflow-hidden rounded-2xl p-4 text-left transition duration-500 ease-[cubic-bezier(.2,.8,.2,1)] sm:p-5 ${s.card} ${
+                  className={`group relative flex h-full w-full flex-col overflow-hidden rounded-2xl p-4 text-left transition duration-200 sm:p-5 ${s.card} ${
                     isChosen
                       ? "z-10 scale-[1.04] shadow-2xl ring-4 ring-gold"
                       : faded
                         ? "scale-95 opacity-30"
-                        : "hover:-translate-y-1.5 hover:shadow-xl hover:shadow-black/20 focus-visible:-translate-y-1.5"
+                        : "hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/20 focus-visible:-translate-y-0.5"
                   }`}
                 >
-                  {/* Shine sweep on hover */}
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-white/25 transition-transform duration-700 ease-out group-hover:translate-x-[400%]"
-                  />
-                  <AnimalIcon name={g.pick.icon} className="hover-wiggle h-10 w-14 sm:h-14 sm:w-20" />
+                  <AnimalIcon name={g.pick.icon} className="h-10 w-14 sm:h-14 sm:w-20" />
                   <span className="mt-3 block font-heading text-base leading-snug font-medium sm:mt-4 sm:text-xl">
                     “{g.pick.line}”
                   </span>
@@ -171,7 +163,7 @@ export function TypePicker() {
                   </span>
 
                   {isChosen && (
-                    <span className="enter absolute top-3 right-3 flex size-8 items-center justify-center rounded-full bg-gold text-sm font-bold text-ink shadow-lg">
+                    <span className="absolute top-3 right-3 flex size-8 items-center justify-center rounded-full bg-gold text-sm font-bold text-ink shadow-lg">
                       ✓
                     </span>
                   )}
@@ -183,7 +175,7 @@ export function TypePicker() {
 
         <div className="flex min-h-12 items-center justify-center px-6 pb-5 text-sm sm:min-h-14 sm:pb-8" aria-live="polite">
           {chosen ? (
-            <p className="enter flex items-center gap-2 font-medium text-brand">
+            <p className="flex items-center gap-2 font-medium text-brand">
               <span className="size-4 animate-spin rounded-full border-2 border-brand/25 border-t-brand" aria-hidden="true" />
               Tailoring your page…
             </p>

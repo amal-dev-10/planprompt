@@ -34,12 +34,12 @@ export function PageHero({
   return (
     <section className="relative isolate overflow-hidden bg-brand-deep text-white">
       <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
-        <p className="enter text-xs font-semibold uppercase tracking-[0.2em] text-gold">{eyebrow}</p>
-        <h1 className="enter mt-4 max-w-3xl font-heading text-4xl leading-[1.1] font-medium md:text-5xl" style={{ "--i": 1 } as React.CSSProperties}>
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">{eyebrow}</p>
+        <h1 className="mt-4 max-w-3xl font-heading text-4xl leading-[1.1] font-medium md:text-5xl">
           {title}
         </h1>
         {children && (
-          <div className="enter mt-5 max-w-2xl text-lg leading-relaxed text-heather" style={{ "--i": 2 } as React.CSSProperties}>
+          <div className="mt-5 max-w-2xl text-lg leading-relaxed text-heather">
             {children}
           </div>
         )}
